@@ -52,6 +52,10 @@
       .item span { font-size: 14px; line-height: 20px; color: var(--muted); }
       .arrow { flex: none; font-size: 20px; line-height: 20px; color: var(--muted); transition: transform 0.15s, color 0.15s; }
       a:hover .arrow { color: var(--text); transform: translateX(4px); }
+      .qr { position: fixed; right: 24px; bottom: 24px; z-index: 10; margin: 0; padding: 12px; width: 112px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 24px rgba(22, 23, 23, 0.12); display: block; transition: transform 0.15s; }
+      .qr:hover { background: #fff; transform: translateY(-2px); }
+      .qr img { display: block; width: 100%; height: auto; }
+      @media (max-width: 960px) { .qr { display: none; } } /* the QR is for opening the site on a phone */
       @media (max-width: 960px) {
         body { padding: 56px 24px; }
         main { grid-template-columns: minmax(0, 520px); gap: 64px; }
@@ -60,6 +64,9 @@
     </style>
   </head>
   <body>
+    <a class="qr" href="https://jordialonso1.github.io/prototypes-jordi/" aria-label="Scan to open the prototypes on your phone">
+      <img src="./thumbnails/site-qr.svg" alt="QR code for https://jordialonso1.github.io/prototypes-jordi/" width="88" height="88" />
+    </a>
     <main>
       <section>
       <h1>Prototypes</h1>
