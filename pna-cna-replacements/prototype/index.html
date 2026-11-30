@@ -256,6 +256,8 @@
     /* ---- Nav bar (status bar 62 + 52 row = 114) ---- */
     .navbar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 114px; background: var(--background-color-primary); }
     .status-bar { position: absolute; top: 0; left: 0; width: 100%; height: 62px; pointer-events: none; }
+    .navbar { transition: box-shadow .15s; clip-path: inset(0 -12px -12px -12px); }
+    .navbar.is-raised { box-shadow: 0 0 2px 0 var(--elevation-shadow-basic-color), 0 0 8px 0 var(--elevation-shadow-raised-color); }
     .navbar__row { position: absolute; top: 52px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: center; }
     .navbar__back { position: absolute; left: var(--spacing-m); top: 6px; }
     .navbar__title { margin: 0; }
@@ -282,12 +284,58 @@
     .item-row--action:focus-visible { outline: 2px solid var(--border-color-active); outline-offset: 4px; border-radius: var(--cornerRadius-m); }
     .pv-frame { position: absolute; inset: 0; z-index: 20; width: 100%; height: 100%; border: 0; background: #fff; }
     .pv-frame[hidden] { display: none; }
+
+    /* ---- Replacement sheet: the shared pintxo-modal-sheet plus a carousel of similar products ---- */
+    /* Snackbar placement and animation; the look is pintxo-snackbar. Dismisses itself after 4 seconds. */
+    .snackbar { position: absolute; left: var(--spacing-m); right: var(--spacing-m); bottom: 118px; z-index: 20; /* footer (94px) + 24px */ opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .snackbar.is-visible { opacity: 1; transform: none; }
+    .msheet { z-index: 15; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .msheet.is-open { opacity: 1; pointer-events: auto; }
+    .msheet[hidden] { display: none; }
+    .msheet__sheet { transform: translateY(24px); transition: transform .2s; }
+    .msheet.is-open .msheet__sheet { transform: none; }
+    .rrow { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 0; cursor: pointer; }
+    .rrow__body { display: flex; align-items: flex-start; gap: var(--spacing-m); }
+    .rrow__img { position: relative; flex: none; width: 112px; height: 112px; border-radius: var(--cornerRadius-m); overflow: hidden; }
+    .rrow__img > img { width: 100%; height: 100%; object-fit: cover; }
+    .rrow__img::after { content: ''; position: absolute; inset: 0; background: var(--elevation-shadow-basic-color); border-radius: inherit; }
+    .rrow.is-selected .rrow__img::after { box-shadow: inset 0 0 0 2px var(--text-color-primary); background: none; }
+    .rrow__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+    .rrow__head { display: flex; gap: var(--spacing-xs); align-items: flex-start; }
+    .rrow__name { flex: 1; min-width: 0; margin: 0; }
+    .rrow__price { flex: none; margin: 0; }
+    .rrow__text { margin: 0; min-height: 60px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    .rrow__foot { display: flex; justify-content: flex-end; }
     .section-header__sub a { cursor: pointer; }
     .item-row__body { display: flex; align-items: flex-start; gap: var(--spacing-m); }
     .thumb { position: relative; flex: none; width: 64px; height: 64px; border-radius: var(--cornerRadius-m); overflow: hidden; }
-    .thumb--l { width: 112px; height: 112px; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .thumb::after { content: ''; position: absolute; inset: 0; background: var(--elevation-shadow-basic-color); }
+    /* itemTileRowCompact, out of stock: 64px image with the disabled overlay (31:27205) */
+    .item-row--oos .thumb::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(255, 255, 255, 0.57); }
+    /* Explorations - Iteration 1: "Replace" secondary button, counter right next to it */
+    .oos-replace { display: none; }
+    /* Explorations - Iteration 2: section with a carousel of unavailable items (Figma 135:10978) */
+    .na-section { align-self: stretch; margin: 0 calc(-1 * var(--spacing-m)) var(--spacing-m); display: flex; flex-direction: column; }
+    .na-section__curve { display: block; width: 100%; flex: none; }
+    .na-section__curve--top { height: 9.589px; margin-bottom: -1px; }
+    .na-section__curve--bottom { height: 8px; }
+    .na-section__body { background: var(--background-color-critical); padding: var(--spacing-m) 0; display: flex; flex-direction: column; gap: var(--spacing-m); }
+    .na-section__main { display: flex; flex-direction: column; gap: var(--spacing-s); }
+    .na-section__header { padding: 0 var(--spacing-m); }
+    .na-section__title { margin: 0; padding: var(--spacing-xxs) 0; font-weight: 700; }
+    .na-section__sub { margin: 0; padding: 0 var(--spacing-m); color: var(--text-color-primary); }
+    .na-carousel { display: flex; gap: 12px; padding: 0 var(--spacing-m); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--spacing-m); scrollbar-width: none; }
+    .na-carousel::-webkit-scrollbar { display: none; }
+    .na-card { flex: none; width: calc((100% + 2 * var(--spacing-m)) * 0.85); scroll-snap-align: start; }
+    .na-card { display: flex; flex-direction: column; }
+    .na-card .item-row--oos { display: flex; flex-direction: column; flex: 1; gap: var(--spacing-s); }
+    .na-card .item-row__footer { margin-top: auto; }
+    .na-card .item-row__footer { align-items: center; justify-content: flex-end; gap: var(--spacing-xs); }
+    .na-card .oos-replace { display: inline-flex; }
+    [data-option='explorations-1'] .item-row--oos:has(+ .item-row:not(.item-row--oos)) { margin-bottom: var(--spacing-m); } /* 2x the gap between the other items, after the last unavailable one */
+    [data-option='explorations-1'] .item-row--oos .oos-replace { display: inline-flex; }
+    [data-option='explorations-1'] .item-row--oos .item-row__footer { justify-content: flex-end; align-items: center; gap: var(--spacing-xs); }
     .item-row__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
     .item-row__head { display: flex; align-items: flex-start; gap: var(--spacing-xs); }
     .item-row__name { flex: 1; margin: 0; min-width: 0; }
@@ -570,7 +618,7 @@
           <header class="section-header"><h2 class="section-header__title pintxo-typography-title3">Out of stock</h2></header>
           <article class="item-row item-row--compact item-row--oos">
             <div class="item-row__body">
-              <div class="thumb thumb--l"><img src="assets/item-plate.jpg" alt="" /></div>
+              <div class="thumb"><img src="assets/item-plate.jpg" alt="" /></div>
               <div class="item-row__info">
                 <p class="item-row__flag pintxo-typography-caption-emphasis">Out of stock</p>
                 <div class="item-row__head">
@@ -619,10 +667,36 @@
     </section>
 
 
+    <div class="pintxo-snackbar snackbar" id="snackbar" role="status" aria-live="polite">
+      <img class="pintxo-snackbar__icon" src="../../shared-design-system/pintxo/assets/icon-check-circle-24.svg" width="24" height="24" alt="" />
+      <p class="pintxo-snackbar__text" id="snackbar-text"></p>
+    </div>
+
+    <div class="pintxo-modal msheet" id="replace-sheet" hidden>
+      <div class="pintxo-modal-sheet msheet__sheet" role="dialog" aria-modal="true" aria-labelledby="rs-title">
+        <div class="pintxo-modal-sheet__top">
+          <div class="pintxo-modal-sheet__header">
+            <h2 class="pintxo-modal-sheet__title" id="rs-title">Select a replacement option</h2>
+            <button type="button" class="pintxo-icon-button" id="rs-close" aria-label="Close"><img src="assets/icon-cross-24.svg" width="24" height="24" alt="" /></button>
+          </div>
+          <div class="pintxo-modal-sheet__body">
+            <p class="pintxo-modal-sheet__description" id="rs-sub"></p>
+          </div>
+        </div>
+        <div class="pintxo-modal-sheet__scroll" id="rs-list"></div>
+        <div class="pintxo-modal-sheet__footer">
+          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="rs-confirm" disabled>Select as replacement</button>
+          <button type="button" class="pintxo-button pintxo-button--m pintxo-button--block" id="rs-store">Go to the store</button>
+        </div>
+      </div>
+    </div>
+
     <iframe class="pv-frame" id="pv-frame" title="Product view" hidden></iframe>
     <iframe class="pv-frame" id="sv-frame" title="Store view" hidden></iframe>
 
+    <script src="../../shared-design-system/pintxo/modal-sheet.js"></script>
     <script src="catalog.js"></script>
+    <script src="store-view/store-catalog.js"></script>
     <script>
       /* Cart state + rendering for each version, using real Honest Greens products
          from catalog.js. The static placeholder markup stays as the fallback if the
@@ -640,7 +714,7 @@
             cna:     { items: [{ id: '42247726041', qty: 1, missing: true, sel: {
                 '¿Qué probarás hoy?': ['Fresa'], 'Dame doble': ['Extra Matcha'], 'Esto es la leche': [],
                 'Añade extra protein foam': [], 'Añade un house-made flavour': ['Vainilla'] } }, { id: '42274330448', qty: 1 }], tiles: TILES },
-            pna:     { items: [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], oos: '42359521787', tiles: TILES }
+            pna:     { items: [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], oos: '42359521787', oosMany: ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
           };
         }
         var STATE = initialState();
@@ -683,7 +757,29 @@
         }
         function oos(p) {
           return '<article class="item-row item-row--compact item-row--oos" data-id="' + p.id + '"><div class="item-row__body">' +
-            '<div class="thumb thumb--l"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
+            '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
+            '<div class="item-row__info"><p class="item-row__flag pintxo-typography-caption-emphasis">' + (document.documentElement.dataset.option === 'explorations-1' ? 'Not available' : 'Out of stock') + '</p>' +
+            '<div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
+            '<p class="item-row__price pintxo-typography-body2">' + money(p.price) + '</p></div>' + desc(p) +
+            '</div></div>' +
+            '<div class="item-row__footer"><div class="pintxo-counter">' +
+            '<button type="button" class="pintxo-counter__button" data-act="oos-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
+            '<span class="pintxo-counter__label">1</span>' +
+            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
+            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></article>';
+        }
+        var naCardH = 0;
+        function isIter2() { return document.documentElement.dataset.option === 'explorations-2'; }
+        function oosKey() { return isIter2() ? 'oosMany' : 'oos1'; }
+        function isExpl() { return (document.documentElement.dataset.option || '').indexOf('explorations') === 0; }
+        /* Removes an unavailable item from whichever list the current option uses. */
+        function dropOos(st, oid) {
+          if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
+          else st.oos = null;
+        }
+        function oosCard(p) {
+          return '<article class="pintxo-card na-card" data-id="' + p.id + '"><div class="item-row--oos"><div class="item-row__body">' +
+            '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
             '<div class="item-row__info"><p class="item-row__flag pintxo-typography-caption-emphasis">Out of stock</p>' +
             '<div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(p.price) + '</p></div>' + desc(p) +
@@ -692,7 +788,15 @@
             '<button type="button" class="pintxo-counter__button" data-act="oos-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
             '<span class="pintxo-counter__label">1</span>' +
             '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
-            '</div></div></article>';
+            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></div></article>';
+        }
+        function naSection(ids) {
+          var n = ids.length;
+          return '<section class="na-section"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top.svg" alt="" />' +
+            '<div class="na-section__body"><div class="na-section__main"><header class="na-section__header">' +
+            '<h2 class="na-section__title pintxo-typography-body1-emphasis" style="font-weight:700">' + n + (n === 1 ? ' item is not available' : ' items are not available') + '</h2></header>' +
+            '<p class="na-section__sub pintxo-typography-body2">Replace them with similar items. If you don’t, you won’t be charged for them.</p>' +
+            '<div class="na-carousel">' + ids.map(function (i) { return oosCard(P[i]); }).join('') + '</div></div></div></section>';
         }
         function tile(p) {
           return '<article class="tile" data-id="' + p.id + '"><div class="tile__img"><img src="' + esc(p.image) + '" alt="" loading="lazy" />' +
@@ -717,7 +821,7 @@
           if (!el) return;
           var stack = el.querySelector('.stack--end');
           var addBtn = stack.querySelector(':scope > .pintxo-button');
-          stack.querySelectorAll(':scope > .item-row').forEach(function (r) { r.remove(); });
+          stack.querySelectorAll(':scope > .item-row, :scope > .na-section').forEach(function (r) { r.remove(); });
           var total = 0, count = 0, anyMissing = false;
           st.items.forEach(function (it) {
             total += unit(it) * it.qty; count += it.qty;
@@ -728,15 +832,53 @@
           sub.querySelector('.count').textContent = count + (count === 1 ? ' product from' : ' products from');
           sub.querySelector('a').textContent = C.store;
           addBtn.disabled = false;
-          var o = el.querySelector('.item-row--oos');
+          var o = el.querySelector('.stack:not(.stack--end) .item-row--oos');
           if (o) {
-            o.closest('.stack').hidden = !st.oos;
-            if (st.oos) o.outerHTML = oos(P[st.oos]);
+            var inList = document.documentElement.dataset.option === 'explorations-1';
+            var oosStack = o.closest('.stack');
+            if (isIter2()) {
+              /* Explorations - Iteration 2: the unavailable items move into a section with a carousel, where the banner was. */
+              oosStack.hidden = true;
+            } else if (inList) {
+              /* Explorations - Iteration 1: out-of-stock items lead the cart list, no section title. */
+              oosStack.hidden = true;
+              var banner = stack.querySelector(':scope > .pintxo-banner');
+              if (banner && st.oos1 && st.oos1.length) {
+                banner.insertAdjacentHTML('afterend', st.oos1.map(function (i) { return oos(P[i]); }).join(''));
+              }
+            } else {
+              oosStack.hidden = !st.oos;
+              if (st.oos) o.outerHTML = oos(P[st.oos]);
+            }
           }
           el.querySelector('.tiles').innerHTML = st.tiles.map(function (t) { return tile(P[t]); }).join('');
           el.querySelector('.footer__total').textContent = money(total);
           var orig = el.querySelector('.footer__original');
           if (orig) orig.remove(); /* the API has no original prices */
+          if (id === 'pna') {
+            /* Explorations - Iteration 1: the banner explains the logic and nudges to replace. */
+            var pnaDesc = el.querySelector('.pintxo-banner__description');
+            var pnaBanner = el.querySelector('.pintxo-banner');
+            var pnaTitle = el.querySelector('.pintxo-banner__title');
+            if (pnaBanner) ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { pnaBanner.style[k] = ''; });
+            if (pnaTitle) {
+              var nNA = (st.oos1 || []).length; /* number of unavailable items in the list */
+              pnaTitle.textContent = document.documentElement.dataset.option === 'explorations-1'
+                ? nNA + (nNA === 1 ? ' item is not available' : ' items are not available')
+                : 'Some items are not available';
+            }
+            if (isIter2()) {
+              pnaBanner.hidden = true;
+              if (st.oosMany && st.oosMany.length) pnaBanner.insertAdjacentHTML('beforebegin', naSection(st.oosMany));
+              /* Cards keep the height of the tallest one seen, so they don't shrink as items are removed. */
+              var cards = el.querySelectorAll('.na-card');
+              cards.forEach(function (c) { naCardH = Math.max(naCardH, c.getBoundingClientRect().height); });
+              cards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
+            } else if (pnaBanner) pnaBanner.hidden = document.documentElement.dataset.option === 'explorations-1' ? !(st.oos1 && st.oos1.length) : !st.oos; /* the banner only makes sense while an item is unavailable */
+            if (pnaDesc) pnaDesc.textContent = document.documentElement.dataset.option === 'explorations-1'
+              ? 'You won’t be charged. Replace them with similar items?'
+              : 'You won’t be charged for them';
+          }
           if (id === 'cna') {
             var banner = el.querySelector('.pintxo-banner');
             if (banner) banner.hidden = !anyMissing;
@@ -747,7 +889,8 @@
         /* Product view overlay (copy of the shared screen, see product-view/): opened from a
            cart row that needs action, closed on confirm or X. */
         var frame = document.getElementById('pv-frame');
-        function closeProduct() { frame.hidden = true; frame.removeAttribute('src'); }
+        var pvMode = 'cna';
+        function closeProduct() { frame.hidden = true; frame.removeAttribute('src'); pvMode = 'cna'; }
         /* Store view overlay (copy of the shared screen, see store-view/): the PNA cart's way
            to add products from the store's catalog. */
         var storeFrame = document.getElementById('sv-frame');
@@ -760,6 +903,152 @@
           storeFrame.src = 'store-view/index.html?cart=' + encodeURIComponent(JSON.stringify(counts)) + '&n=' + n + '&t=' + t.toFixed(2);
           storeFrame.hidden = false;
         }
+
+        /* Explorations - Iteration 1: "Replace" opens a modal sheet with similar products
+           (same section of the same store catalog) for the unavailable item. */
+        var sheet = document.getElementById('replace-sheet');
+        var sheetFor = null, sheetProducts = {}, sheetQty = {}, sheetSel = {};
+        function closeSheet() { sheet.classList.remove('is-open'); setTimeout(function () { if (!sheet.classList.contains('is-open')) sheet.hidden = true; }, 200); }
+        var sheetOos = null;
+        function openSheet(id, oid) {
+          var st = STATE[id];
+          sheetOos = oid || st.oos;
+          var bad = P[sheetOos];
+          sheetFor = id; sheetProducts = {}; sheetQty = {}; sheetSel = {};
+          var sec = ((window.STORE_CATALOG || {}).sections || []).filter(function (s) {
+            return s.products.some(function (p) { return p.id === sheetOos; });
+          })[0];
+          var inCart = st.items.map(function (i) { return i.id; });
+          var hidden = (isExpl() ? st[oosKey()] || [] : [st.oos]).concat(inCart);
+          var list = (sec ? sec.products : []).filter(function (p) { return hidden.indexOf(p.id) < 0; }).slice(0, 8);
+          list.forEach(function (p) { sheetProducts[p.id] = p; });
+          document.getElementById('rs-sub').textContent = '1x ' + bad.name;
+          document.getElementById('rs-list').innerHTML = list.map(function (p) {
+            return '<article class="rrow" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Open ' + esc(p.name) + '"><div class="rrow__body">' +
+              '<div class="rrow__img"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
+              '<div class="rrow__info"><div class="rrow__head"><p class="rrow__name pintxo-typography-body1">' + esc(p.name) + '</p><p class="rrow__price pintxo-typography-body2">' + money(p.price) + '</p></div>' +
+              (p.description ? '<p class="rrow__text pintxo-typography-body2">' + esc(p.description) + '</p>' : '') + '</div></div>' +
+              '<div class="rrow__foot"></div></article>';
+          }).join('');
+          list.forEach(function (p) { paintRow(p.id); });
+          paintConfirm();
+          sheet.hidden = false;
+          rsUI.reset();
+          requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-open'); }); });
+        }
+        /* Each row has a Pintxo counter: collapsed "+" at 0, then trash/minus - n - plus. "+" adds one, or opens
+           the product view when the product has customisations. Tapping the rest of the row opens the product view. */
+        function hasCustomisations(id) { var cp = C.products[id]; return !!(cp && cp.customizations && cp.customizations.length); }
+        function paintRow(id) {
+          var n = sheetQty[id] || 0, row = document.querySelector('#rs-list .rrow[data-id="' + id + '"]');
+          if (!row) return;
+          row.classList.toggle('is-selected', n > 0);
+          row.querySelector('.rrow__foot').innerHTML = n
+            ? '<div class="pintxo-counter"><button type="button" class="pintxo-counter__button" data-act="dec" aria-label="' + (n === 1 ? 'Remove' : 'Remove one') + '">' + (n === 1 ? icon('trash-16', 16) : icon('minus-24', 24)) + '</button>' +
+              '<span class="pintxo-counter__label">' + n + '</span>' +
+              '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more">' + icon('plus-16', 16) + '</button></div>'
+            : '<div class="pintxo-counter pintxo-counter--collapsed"><button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add ' + esc(sheetProducts[id].name) + '">' + icon('plus-16', 16) + '</button></div>';
+        }
+        function paintConfirm() {
+          document.getElementById('rs-confirm').disabled = !Object.keys(sheetQty).some(function (k) { return sheetQty[k] > 0; });
+        }
+        function pickRow(e) {
+          var t = e.target.closest('.rrow');
+          if (!t) return;
+          var id = t.dataset.id, b = e.target.closest('.pintxo-counter__button');
+          if (!b) { if (!e.target.closest('.pintxo-counter')) openReplaceProduct(id); return; }
+          if (b.dataset.act === 'inc') {
+            if (hasCustomisations(id)) { openReplaceProduct(id); return; }
+            sheetQty[id] = (sheetQty[id] || 0) + 1;
+          } else {
+            sheetQty[id] = Math.max(0, (sheetQty[id] || 0) - 1);
+            if (!sheetQty[id]) delete sheetQty[id];
+          }
+          paintRow(id); paintConfirm();
+        }
+        var snackTimer = null;
+        function showSnackbar(text) {
+          var sb = document.getElementById('snackbar');
+          document.getElementById('snackbar-text').textContent = text;
+          sb.classList.add('is-visible');
+          clearTimeout(snackTimer);
+          snackTimer = setTimeout(function () { sb.classList.remove('is-visible'); }, 4000);
+        }
+        /* Adds everything picked in the sheet to the cart and drops the unavailable item. */
+        function applyReplacement() {
+          var sid = sheetFor, oid = sheetOos, qty = sheetQty, prods = sheetProducts, sel = sheetSel;
+          var st = STATE[sid];
+          closeSheet();
+          /* Give the sheet time to leave, then animate the unavailable item out so the change is noticed,
+             then update the cart and show the snackbar. */
+          setTimeout(function () {
+            var el = document.querySelector('.screen[data-screen="' + sid + '"] [data-id="' + oid + '"].item-row--oos, .screen[data-screen="' + sid + '"] .na-card[data-id="' + oid + '"]');
+            if (el) leave(el, st);
+            setTimeout(function () {
+              dropOos(st, oid);
+              Object.keys(qty).forEach(function (id) {
+                if (!P[id]) P[id] = prods[id];
+                var ex = st.items.filter(function (i) { return i.id === id; })[0];
+                if (ex) ex.qty += qty[id];
+                else st.items.push({ id: id, qty: qty[id], sel: sel[id] || {} });
+              });
+              render(sid);
+              setTimeout(function () { showSnackbar('The unavailable item has been replaced'); }, 250);
+            }, el ? 400 : 0);
+          }, 400);
+        }
+        /* The element that eases out for an unavailable item: its row or card, or the whole section for the last card. */
+        function leaving(el) {
+          var sec = el.classList.contains('na-card') && el.closest('.na-section');
+          return sec && sec.querySelectorAll('.na-card').length === 1 ? sec : el;
+        }
+        /* Eases out the element of an unavailable item; in Iteration 1 the banner goes with the last row. */
+        function leave(el, st) {
+          collapseOut(leaving(el));
+          if (document.documentElement.dataset.option === 'explorations-1' && (st.oos1 || []).length === 1) {
+            var bn = el.closest('.screen').querySelector('.stack--end > .pintxo-banner');
+            if (bn) collapseOut(bn);
+          }
+        }
+        /* Collapses a list row (height) or a carousel card (width) while fading it out. */
+        function collapseOut(el) {
+          var card = el.classList.contains('na-card'), r = el.getBoundingClientRect();
+          el.style.overflow = 'hidden';
+          if (card) {
+            /* Freeze the content width so the text doesn't reflow while the card narrows, and stop snapping. */
+            var inner = el.firstElementChild;
+            if (inner) { inner.style.width = inner.getBoundingClientRect().width + 'px'; inner.style.flex = 'none'; }
+            el.parentElement.style.scrollSnapType = 'none';
+            el.style.minWidth = '0';
+          }
+          el.style.transition = 'opacity .35s, ' + (card ? 'width .3s, margin-right .3s, padding .3s' : 'height .35s, margin .35s, padding .35s');
+          if (card) el.style.width = r.width + 'px'; else el.style.height = r.height + 'px';
+          void el.offsetHeight;
+          el.style.opacity = '0';
+          if (card) { el.style.width = '0px'; el.style.marginRight = '-12px'; el.style.paddingLeft = el.style.paddingRight = '0px'; }
+          else { el.style.height = '0px'; el.style.paddingTop = el.style.paddingBottom = '0px'; el.style.marginTop = 'calc(-1 * var(--spacing-m))'; el.style.marginBottom = '0px'; }
+        }
+        function openReplaceProduct(pid) {
+          pvMode = 'replace';
+          frame.src = 'product-view/index.html?id=' + encodeURIComponent(pid) + '&cta=' + encodeURIComponent('Select as replacement');
+          frame.hidden = false;
+        }
+        var rsList = document.getElementById('rs-list');
+        var rsUI = PintxoModalSheet.init(sheet.querySelector('.pintxo-modal-sheet'));
+        document.getElementById('rs-list').addEventListener('click', pickRow);
+        document.getElementById('rs-list').addEventListener('keydown', function (e) {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rrow')) { e.preventDefault(); openReplaceProduct(e.target.dataset.id); }
+        });
+        document.getElementById('rs-confirm').addEventListener('click', function () {
+          applyReplacement();
+        });
+        document.getElementById('rs-store').addEventListener('click', function () {
+          var id = sheetFor || 'pna';
+          closeSheet();
+          openStore(id);
+        });
+        document.getElementById('rs-close').addEventListener('click', closeSheet);
+        sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
         function openProduct(it) {
           frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {}));
           frame.hidden = false;
@@ -767,6 +1056,15 @@
         window.addEventListener('message', function (e) {
           if (e.origin !== window.location.origin || !e.data) return;
           if (e.data.type === 'pv-close') closeProduct();
+          if (e.data.type === 'pv-confirm' && pvMode === 'replace') {
+            if (sheetProducts[e.data.id]) {
+              sheetQty[e.data.id] = (sheetQty[e.data.id] || 0) + 1;
+              sheetSel[e.data.id] = e.data.sel;
+              closeProduct();
+              applyReplacement();
+            }
+            return;
+          }
           if (e.data.type === 'pv-confirm') {
             var it = STATE.cna.items.filter(function (i) { return i.id === e.data.id; })[0];
             if (it) { it.sel = e.data.sel; delete it.missing; }
@@ -785,7 +1083,7 @@
             var ri = rs.items.filter(function (i) { return i.id === e.data.id; })[0];
             if (ri) { ri.qty--; if (ri.qty < 1) rs.items.splice(rs.items.indexOf(ri), 1); render(storeFor); }
           }
-          if (e.data.type === 'reset-screen' || e.data.type === 'goto-screen') { closeProduct(); closeStore(); }
+          if (e.data.type === 'reset-screen' || e.data.type === 'goto-screen') { closeProduct(); closeStore(); sheet.hidden = true; sheet.classList.remove('is-open'); }
         });
 
         /* Restores a version to its original cart (the wrapper's Reset button posts this). */
@@ -794,12 +1092,15 @@
           var fresh = initialState()[id];
           STATE[id].items = fresh.items;
           STATE[id].oos = fresh.oos;
+          STATE[id].oosMany = fresh.oosMany; naCardH = 0; STATE[id].oos1 = fresh.oos1;
           render(id);
         }
         window.addEventListener('message', function (e) {
           if (e.origin !== window.location.origin) return;
           if (e.data && e.data.type === 'reset-screen') resetVersion(e.data.screen);
         });
+
+        document.addEventListener('optionchange', function () { Object.keys(STATE).forEach(render); });
 
         Object.keys(STATE).forEach(function (id) {
           var el = document.querySelector('.screen[data-screen="' + id + '"]');
@@ -828,21 +1129,38 @@
               if (!it) return;
               it.qty += act === 'inc' ? 1 : -1;
               if (it.qty < 1) st.items.splice(st.items.indexOf(it), 1);
+            } else if (b.classList.contains('oos-replace')) {
+              openSheet(id, article.dataset.id);
+              return;
             } else if (act === 'oos-remove') {
-              st.oos = null;
+              if (article.dataset.leaving) return;
+              article.dataset.leaving = '1';
+              leave(article, st);
+              setTimeout(function () { dropOos(st, article.dataset.id); render(id); }, 400);
+              return;
             } else if (act === 'tile-add') {
               addItem(st, article.dataset.id);
             } else if (b.classList.contains('pintxo-button') && b.textContent.trim() === 'Add more items') {
               openStore(id);
               return;
             } else if (b.getAttribute('aria-label') === 'Empty cart') {
-              st.items = []; st.oos = null;
+              st.items = []; st.oos = null; st.oosMany = []; st.oos1 = [];
             } else return;
             render(id);
           });
           render(id);
         });
       })();
+    </script>
+
+    <script>
+      /* Raised shadow under the navbar once the content starts scrolling beneath it. */
+      document.addEventListener('scroll', function (e) {
+        var t = e.target;
+        if (!t || !t.classList || !t.classList.contains('scroll')) return;
+        var nb = t.parentElement.querySelector('.navbar');
+        if (nb) nb.classList.toggle('is-raised', t.scrollTop > 0);
+      }, true);
     </script>
 
     <script>
@@ -858,7 +1176,7 @@
           if (e.origin !== window.location.origin) return;
           if (e.data && e.data.type === 'goto-screen') show(e.data.screen);
           /* Which design option is being shown ("live" = how the app behaves today). Later options hook in here. */
-          if (e.data && e.data.type === 'goto-option') document.documentElement.dataset.option = e.data.option;
+          if (e.data && e.data.type === 'goto-option') { document.documentElement.dataset.option = e.data.option; document.dispatchEvent(new Event('optionchange')); }
         });
         show(new URLSearchParams(window.location.search).get('screen') || 'regular');
       })();

@@ -15,7 +15,7 @@ export const SCREENS: LibraryScreen[] = [
   { id: 'home-page', title: 'Home page', src: './screens/home-page/index.html' },
   { id: 'food-wall', title: 'Food wall', src: './screens/food-wall/index.html' },
   { id: 'store-view', title: 'Store view', src: './screens/store-view/index.html' },
-  { id: 'product-view', title: 'Product view', src: './screens/product-view/index.html' },
+  { id: 'product-view', title: 'Product view', src: './screens/product-view/index.html?id=42247726041' },
   { id: 'otp', title: 'OTP', src: './screens/otp/index.html' },
   { id: 'cart', title: 'Cart', src: './screens/cart/index.html' },
 ]

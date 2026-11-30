@@ -113,3 +113,11 @@
     render(id);
   });
 })();
+
+/* Raised shadow under the navbar once the content starts scrolling beneath it. */
+document.addEventListener('scroll', function (e) {
+  var t = e.target;
+  if (!t || !t.classList || !t.classList.contains('scroll')) return;
+  var nb = t.parentElement.querySelector('.navbar');
+  if (nb) nb.classList.toggle('is-raised', t.scrollTop > 0);
+}, true);

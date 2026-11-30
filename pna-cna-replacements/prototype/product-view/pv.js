@@ -6,7 +6,15 @@
   var C = window.CATALOG;
   var q = new URLSearchParams(window.location.search);
   var P = C && C.products[q.get('id')];
+  /* Products that are not in the cart's catalog (e.g. replacement options from the store catalog)
+     are looked up in the full store catalog; they have no customisation sections. */
+  if (!P && window.STORE_CATALOG) {
+    window.STORE_CATALOG.sections.some(function (s) {
+      return s.products.some(function (p) { if (p.id === q.get('id')) { P = p; return true; } });
+    });
+  }
   if (!P) return;
+  if (q.get('cta')) document.getElementById('pv-confirm').textContent = q.get('cta');
 
   var sel = {};
   try { sel = JSON.parse(q.get('sel') || '{}') || {}; } catch (e) { sel = {}; }

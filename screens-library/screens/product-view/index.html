@@ -10,12 +10,16 @@
   <link rel="stylesheet" href="./screen.css" />
 </head>
 <body>
+  <!--
+    Static by default (Avocado supergreen). Add ?id=<product id> to render a product with its
+    customisation sections and a confirm button (see pv.js). Example: ?id=42247726041
+  -->
   <div class="prototype-viewport">
 
 <section class="screen is-active" id="screen-product-view" data-screen="product-view" aria-label="Product view">
 
       <!-- Fixed nav over the product image -->
-      <div class="pv-nav">
+      <div class="pv-nav" id="pv-nav">
         <div class="pintxo-status-bar">
           <div class="pintxo-status-bar__time">9:41</div>
           <div class="pintxo-status-bar__levels">
@@ -25,11 +29,12 @@
           </div>
         </div>
         <div class="pv-nav__row">
-          <button class="pintxo-icon-button pintxo-icon-button--floating" type="button" aria-label="Back"><img src="assets/icons/nav-back.svg" alt="" /></button>
+          <button class="pintxo-icon-button pintxo-icon-button--floating" id="pv-back" type="button" aria-label="Back"><img src="assets/icons/nav-back.svg" alt="" /></button>
+          <p class="pv-nav__title pintxo-typography-body1-emphasis" id="pv-nav-title"></p>
         </div>
       </div>
 
-      <div class="screen__scroll">
+      <div class="screen__scroll" id="pv-scroll">
 
         <div class="pv-image">
           <img class="pv-image__photo" src="assets/img/avocado-supergreen.png" alt="Avocado supergreen" />
@@ -56,6 +61,7 @@
               </div>
             </div>
           </div>
+          <div class="cz-list" id="pv-sections"></div>
           <div data-ai-label="Footer banner for multiple generated content" data-ai-content="product-view" class="sv-notice">
             <img src="assets/icons/ai-sparkle-banner.svg" alt="" />
             <p data-ai-content-copy>Images, descriptions, dietary tags and translations are generated with AI</p>
@@ -65,11 +71,14 @@
       </div>
 
       <footer class="pv-footer">
-        <button class="pv-footer__btn" type="button">Add · 9,90€</button>
+        <button class="pv-footer__btn" id="pv-confirm" type="button">Add · 9,90€</button>
       </footer>
     </section>
 
   </div>
   <script src="../_base/base.js"></script>
+  <script src="./catalog.js"></script>
+  <script src="../store-view/store-catalog.js"></script>
+  <script src="./pv.js"></script>
 </body>
 </html>

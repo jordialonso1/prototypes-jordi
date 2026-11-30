@@ -271,12 +271,18 @@
   <main class="lib">
     <h1 class="lib__title">Component library</h1>
     <p class="lib__intro">The Pintxo components in <code>shared-design-system/pintxo/</code> that prototypes can reuse. They are plain CSS: link <code>pintxo.css</code> from an HTML prototype. When you add a component to the shared folder, add its examples here too.</p>
-    <nav class="lib__toc" aria-label="Components"><a href="#button">Button</a><a href="#icon-button">Icon button</a><a href="#counter">Counter</a><a href="#banner">Banner</a><a href="#icon-blob">Icon blob</a><a href="#radio-button">Radio button</a><a href="#checkbox">Checkbox</a><a href="#tag">Tag</a><a href="#section-header">Section header</a><a href="#status-bar">Status bar</a><a href="#text-field">Text field</a><a href="#text-button">Text button</a><a href="#button-group">Button group</a><a href="#home-indicator">Home indicator</a><a href="#chip">Chip</a><a href="#list-item">List item</a><a href="#tab-bar">Tab bar</a><a href="#segmented-control">Segmented control</a><a href="#card">Card</a><a href="#expander">Expander</a><a href="#toggle">Toggle</a><a href="#chip-group">Chip group</a><a href="#divider-footer">Divider, curve, footer</a></nav>
+    <nav class="lib__toc" aria-label="Components"><a href="#button">Button</a><a href="#icon-button">Icon button</a><a href="#counter">Counter</a><a href="#banner">Banner</a><a href="#icon-blob">Icon blob</a><a href="#radio-button">Radio button</a><a href="#checkbox">Checkbox</a><a href="#tag">Tag</a><a href="#section-header">Section header</a><a href="#status-bar">Status bar</a><a href="#text-field">Text field</a><a href="#text-button">Text button</a><a href="#button-group">Button group</a><a href="#home-indicator">Home indicator</a><a href="#chip">Chip</a><a href="#list-item">List item</a><a href="#tab-bar">Tab bar</a><a href="#segmented-control">Segmented control</a><a href="#card">Card</a><a href="#expander">Expander</a><a href="#toggle">Toggle</a><a href="#chip-group">Chip group</a><a href="#divider-footer">Divider, curve, footer</a><a href="#modal-sheet">Modal sheet</a><a href="#snackbar">Snackbar</a></nav>
     <section class="comp" id="button">
       <header class="comp__head"><h2 class="comp__name">Button</h2><span class="comp__tag">pintxo.css</span></header>
       <p class="comp__desc">Pintxo pill button. Neutral by default, <code>--primary</code> for the main action. Sizes <code>--s</code> 40px, <code>--m</code> 48px, <code>--l</code> 64px. Add <code>--trailing-icon</code> when an icon follows the label, <code>--block</code> for full width. The <code>disabled</code> attribute greys it.</p>
       <p class="comp__where">File: <code>shared-design-system/pintxo/pintxo.css</code></p>
       <div class="demos"><figure class="demo">
+          <div class="demo__preview"><button class="pintxo-button pintxo-button--secondary pintxo-button--s">Replace</button></div>
+          <figcaption><span class="demo__label">Secondary s</span><details><summary>HTML</summary><pre><code>&lt;button class="pintxo-button pintxo-button--secondary pintxo-button--s"&gt;Replace&lt;/button&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview"><button class="pintxo-button pintxo-button--secondary pintxo-button--m">Replace item</button></div>
+          <figcaption><span class="demo__label">Secondary m</span><details><summary>HTML</summary><pre><code>&lt;button class="pintxo-button pintxo-button--secondary pintxo-button--m"&gt;Replace item&lt;/button&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
           <div class="demo__preview"><button class="pintxo-button pintxo-button--s">Add more items</button></div>
           <figcaption><span class="demo__label">Neutral s</span><details><summary>HTML</summary><pre><code>&lt;button class="pintxo-button pintxo-button--s"&gt;Add more items&lt;/button&gt;</code></pre></details></figcaption>
         </figure><figure class="demo">
@@ -621,6 +627,48 @@
           <div class="demo__preview"><div style="width:100%"><img class="pintxo-curve" src="../shared-design-system/pintxo/assets/curve.svg" alt="" /><div style="height:48px;background:var(--background-color-secondary)"></div></div></div>
           <figcaption><span class="demo__label">Curve + sheet</span><details><summary>HTML</summary><pre><code>&lt;div style="width:100%"&gt;&lt;img class="pintxo-curve" src="../shared-design-system/pintxo/assets/curve.svg" alt="" /&gt;&lt;div style="height:48px;background:var(--background-color-secondary)"&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details></figcaption>
         </figure></div>
+    </section><section class="comp" id="modal-sheet">
+      <header class="comp__head"><h2 class="comp__name">Modal sheet</h2><span class="comp__tag">pintxo.css</span></header>
+      <p class="comp__desc"><code>pintxo-modal</code> is the dimmed scrim (it fills the nearest positioned parent), <code>pintxo-modal-sheet</code> the white sheet: header with title and close button, body (description or any content) and a footer with stacked buttons. Title: 25 characters on one line, 40 on two. Figma: modalSheet.</p>
+      <p class="comp__where">File: <code>shared-design-system/pintxo/pintxo.css</code></p>
+      <div class="demos"><figure class="demo">
+          <div class="demo__preview" style="position:relative;height:320px;width:360px;overflow:hidden"><div class="pintxo-modal"><div class="pintxo-modal-sheet"><div class="pintxo-modal-sheet__header"><h2 class="pintxo-modal-sheet__title">Title</h2><button class="pintxo-icon-button" aria-label="Close"><img src="../shared-design-system/pintxo/assets/icon-cross-24.svg" width="24" height="24" alt="" /></button></div><div class="pintxo-modal-sheet__body"><p class="pintxo-modal-sheet__description">Description</p></div><div class="pintxo-modal-sheet__footer"><button class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block">Primary</button><button class="pintxo-button pintxo-button--m pintxo-button--block">Neutral</button></div></div></div></div>
+          <figcaption><span class="demo__label">Title, description, two buttons</span><details><summary>HTML</summary><pre><code>&lt;div class="pintxo-modal"&gt;
+  &lt;div class="pintxo-modal-sheet" role="dialog" aria-labelledby="t"&gt;
+    &lt;div class="pintxo-modal-sheet__header"&gt;
+      &lt;h2 class="pintxo-modal-sheet__title" id="t"&gt;Title&lt;/h2&gt;
+      &lt;button class="pintxo-icon-button" aria-label="Close"&gt;&lt;img src="icon-cross-24.svg" width="24" height="24" alt="" /&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="pintxo-modal-sheet__body"&gt;&lt;p class="pintxo-modal-sheet__description"&gt;Description&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="pintxo-modal-sheet__footer"&gt;
+      &lt;button class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block"&gt;Primary&lt;/button&gt;
+      &lt;button class="pintxo-button pintxo-button--m pintxo-button--block"&gt;Neutral&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="position:relative;height:560px;width:360px;overflow:hidden"><div class="pintxo-modal"><div class="pintxo-modal-sheet" id="demo-scroll-sheet" style="--pintxo-modal-scroll-max:150px"><div class="pintxo-modal-sheet__top"><div class="pintxo-modal-sheet__header"><h2 class="pintxo-modal-sheet__title">Select an option</h2><button class="pintxo-icon-button" aria-label="Close"><img src="../shared-design-system/pintxo/assets/icon-cross-24.svg" width="24" height="24" alt="" /></button></div><div class="pintxo-modal-sheet__body"><p class="pintxo-modal-sheet__description">Scroll the list</p></div></div><div class="pintxo-modal-sheet__scroll"><div style="padding:16px 0;font-size:16px;line-height:20px">Option 1</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 2</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 3</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 4</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 5</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 6</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 7</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 8</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 9</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 10</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 11</div><div style="padding:16px 0;font-size:16px;line-height:20px">Option 12</div></div><div class="pintxo-modal-sheet__footer"><button class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block">Confirm</button></div></div></div></div>
+          <figcaption><span class="demo__label">Scrollable list (needs modal-sheet.js)</span><details><summary>HTML</summary><pre><code>&lt;script src="../shared-design-system/pintxo/modal-sheet.js"&gt;&lt;/script&gt;
+&lt;div class="pintxo-modal-sheet" id="sheet"&gt;
+  &lt;div class="pintxo-modal-sheet__top"&gt;header + &lt;div class="pintxo-modal-sheet__body"&gt;description&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="pintxo-modal-sheet__scroll"&gt;rows&lt;/div&gt;
+  &lt;div class="pintxo-modal-sheet__footer"&gt;button&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;PintxoModalSheet.init(document.getElementById('sheet')).reset()&lt;/script&gt;</code></pre></details></figcaption>
+        </figure></div>
+    </section><section class="comp" id="snackbar">
+      <header class="comp__head"><h2 class="comp__name">Snackbar</h2><span class="comp__tag">pintxo.css</span></header>
+      <p class="comp__desc">Positive confirmation pill with a check icon and up to two lines of text (33 characters per line). It has no position of its own: place it above the footer, fade it in and remove it after 4 seconds. Figma: snackbar.</p>
+      <p class="comp__where">File: <code>shared-design-system/pintxo/pintxo.css</code></p>
+      <div class="demos"><figure class="demo">
+          <div class="demo__preview" style="padding:32px 16px;width:360px;background:var(--background-color-primary)"><div class="pintxo-snackbar" role="status"><img class="pintxo-snackbar__icon" src="../shared-design-system/pintxo/assets/icon-check-circle-24.svg" width="24" height="24" alt="" /><p class="pintxo-snackbar__text">The unavailable item has been replaced</p></div></div>
+          <figcaption><span class="demo__label">Positive</span><details><summary>HTML</summary><pre><code>&lt;div class="pintxo-snackbar" role="status"&gt;
+  &lt;img class="pintxo-snackbar__icon" src="icon-check-circle-24.svg" width="24" height="24" alt="" /&gt;
+  &lt;p class="pintxo-snackbar__text"&gt;The unavailable item has been replaced&lt;/p&gt;
+&lt;/div&gt;</code></pre></details></figcaption>
+        </figure></div>
     </section></main>
+<script src="../shared-design-system/pintxo/modal-sheet.js"></script>
+<script>PintxoModalSheet.init(document.getElementById("demo-scroll-sheet")).reset();</script>
 </body>
 </html>

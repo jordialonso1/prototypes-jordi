@@ -16,6 +16,8 @@ img { display: block; }
 /* ---- Nav bar (status bar 62 + 52 row = 114) ---- */
 .navbar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 114px; background: var(--background-color-primary); }
 .status-bar { position: absolute; top: 0; left: 0; width: 100%; height: 62px; pointer-events: none; }
+.navbar { transition: box-shadow .15s; clip-path: inset(0 -12px -12px -12px); }
+.navbar.is-raised { box-shadow: 0 0 2px 0 var(--elevation-shadow-basic-color), 0 0 8px 0 var(--elevation-shadow-raised-color); }
 .navbar__row { position: absolute; top: 52px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: center; }
 .navbar__back { position: absolute; left: var(--spacing-m); top: 6px; }
 .navbar__title { margin: 0; }
