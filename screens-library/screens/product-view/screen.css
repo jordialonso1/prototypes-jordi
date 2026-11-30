@@ -93,3 +93,27 @@ img { display: block; }
       border-radius: 896px; background: var(--component-button-background-color-primary-enabled); color: #fff;
       display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap;
     }
+
+/* =====================================================================
+   DATA-DRIVEN MODE (?id=...): customisation sections, nav title on scroll, confirm footer.
+   Everything is scoped to .is-dynamic so the static page keeps its look.
+   Reference: Figma 68:9526 (Customisations not available, including change flow)
+   ===================================================================== */
+.screen.is-dynamic { overflow: hidden; }
+.pv-nav { transition: background-color .15s ease; }
+.pv-nav.is-scrolled { background: #fff; box-shadow: 0 1px 0 var(--border-color-secondary); }
+.pv-nav__row { position: relative; }
+.pv-nav__title { position: absolute; left: 72px; right: 72px; top: 0; height: 40px; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; transition: opacity .15s ease; pointer-events: none; }
+.pv-nav.is-scrolled .pv-nav__title { opacity: 1; }
+.cz-list { display: none; }
+.is-dynamic .cz-list { display: flex; flex-direction: column; gap: 8px; }
+.is-dynamic .pv-info { gap: 24px; padding-bottom: 24px; }
+.is-dynamic .pv-name-price .pintxo-tag, .is-dynamic .pv-price__was, .is-dynamic .pv-tags, .is-dynamic .pv-counter-wrap, .is-dynamic .pv-image__ai, .is-dynamic .sv-notice { display: none; }
+.is-dynamic .pv-footer { box-shadow: 0 -1px 0 var(--border-color-secondary); }
+.is-dynamic .pv-footer__btn { min-height: 48px; font-size: 16px; }
+.cz .pintxo-section-header { align-items: flex-start; padding: 16px 0 8px; }
+.cz__opt { width: 100%; justify-content: space-between; padding: 12px 0; cursor: pointer; }
+.cz__opt.is-disabled { cursor: default; }
+.cz__text { min-width: 0; display: flex; flex-direction: column; }
+.cz__name { font-size: 14px; line-height: 20px; }
+.cz__price { font-size: 12px; line-height: 16px; color: var(--text-color-secondary); }
