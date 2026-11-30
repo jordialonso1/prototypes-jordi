@@ -22,7 +22,7 @@ Link it after the boilerplate styles (adjust the `../` count to the prototype's 
 
 | Component | Classes | Notes |
 |---|---|---|
-| Button | `pintxo-button`, `--primary`, `--s` `--m` `--l`, `--trailing-icon`, `--block` | Neutral by default; `disabled` attribute greys it |
+| Button | `pintxo-button`, `--primary`, `--secondary`, `--s` `--m` `--l`, `--trailing-icon`, `--block` | Neutral by default; `--secondary` is the light green one; `disabled` attribute greys it |
 | Icon button | `pintxo-icon-button`, `--s` (32px), `--xs` (24px), `--transparent`, `--floating` | 40px with 24px icon by default |
 | Counter | `pintxo-counter`, `__button`, `__label`, `--l`, `--collapsed` | xs (32px) by default; `--l` is the 48px one; `--collapsed` is only the trailing "+" (neutral) |
 | Banner | `pintxo-banner[data-style]`, `__content`, `__title`, `__description`, `__accessory`, `__blob`, `__art` | neutral, positive, critical, warning, marketing, loyalty, promotion (with illustration) |
@@ -45,6 +45,8 @@ Link it after the boilerplate styles (adjust the `../` count to the prototype's 
 | Toggle switch | `pintxo-toggle[aria-checked]` | 48 x 32; sync `aria-checked` in JS |
 | Chip group | `pintxo-chip-group` + `pintxo-chip[data-variant="contrast"][aria-checked]` | Single selection, selected chip is yellow |
 | Divider / curve / footer | `pintxo-divider`, `pintxo-curve`, `pintxo-footer` | Hairline, wavy sheet edge, bottom action bar |
+| Modal sheet | `pintxo-modal` (scrim), `pintxo-modal-sheet`, `__header`, `__title`, `__body`, `__description`, `__footer` | Bottom sheet with title + close, description or custom content and stacked buttons; the prototype handles open/close. Scrollable variant (`__top`, `__scroll`, `__footer` + `modal-sheet.js`): the sheet rises when the list scrolls and shows elevation only where content is hidden |
+| Snackbar | `pintxo-snackbar`, `__icon`, `__text` | Positive pill with check icon (`pintxo/assets/icon-check-circle-24.svg`); no position of its own, show it and remove it after 4 seconds |
 
 Usage examples are in the comment above each component in `pintxo.css`. When a prototype needs a new variant, add it there instead of writing local CSS. Used so far by `pna-cna-replacements`; `ai-label-prototype` and `signup-login-flow` still have their own copies.
 

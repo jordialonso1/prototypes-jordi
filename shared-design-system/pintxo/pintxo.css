@@ -49,6 +49,18 @@
 .pintxo-button--primary:active:not(:disabled) {
   background: var(--component-button-background-color-primary-hover);
 }
+/* Secondary: light green (uds-react component.button.*.secondary; the fallbacks are
+   green91 / green85 / green75 / green18, so no boilerplate change is needed). */
+.pintxo-button--secondary {
+  background: var(--component-button-background-color-secondary-enabled, rgba(224, 240, 237, 1));
+  color: var(--component-button-text-color-secondary-enabled, rgba(3, 89, 73, 1));
+}
+.pintxo-button--secondary:hover:not(:disabled) {
+  background: var(--component-button-background-color-secondary-hover, rgba(198, 235, 228, 1));
+}
+.pintxo-button--secondary:active:not(:disabled) {
+  background: var(--component-button-background-color-secondary-pressed, rgba(162, 221, 210, 1));
+}
 .pintxo-button--s { min-height: var(--component-button-minHeight-s); padding: 0 var(--spacing-s); }
 .pintxo-button--m {
   min-height: var(--component-button-minHeight-m);
@@ -796,3 +808,98 @@ button.pintxo-card, .pintxo-card[role='radio'] { width: 100%; border: 0; font: i
    Bottom bar for the main action: 12px / 16px padding. */
 .pintxo-curve { display: block; width: 100%; height: 8px; }
 .pintxo-footer { display: flex; justify-content: center; padding: var(--spacing-s) var(--spacing-m); }
+
+/* ---- Modal sheet (Figma modalSheet 134:75930) ---------------------------
+   <div class="pintxo-modal">                      scrim, fills the nearest positioned ancestor
+     <div class="pintxo-modal-sheet" role="dialog" aria-labelledby="t">
+       <div class="pintxo-modal-sheet__header">
+         <h2 class="pintxo-modal-sheet__title" id="t">Title</h2>
+         <button class="pintxo-icon-button" aria-label="Close"><img src="icon-cross-24.svg" alt="" /></button>
+       </div>
+       <div class="pintxo-modal-sheet__body"><p class="pintxo-modal-sheet__description">Description</p> ...content</div>
+       <div class="pintxo-modal-sheet__footer"> primary + neutral pintxo-button--m--block </div>
+     </div>
+   </div>
+   Title 24/28 bold (25 characters on one line, 40 on two), description 16/20, white sheet with the
+   24px curved top edge (assets/modal-top.svg) and the 32px bottom safe area. Opening / closing is up to the prototype. */
+.pintxo-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--component-modal-scrim, rgba(22, 23, 23, 0.49));
+  container-type: size; /* lets the expanded sheet size itself against the scrim (cqh), not the browser window */
+}
+.pintxo-modal-sheet {
+  position: relative;
+  background: var(--background-color-primary);
+  padding-bottom: 32px;
+}
+/* .topArea: the 24px asymmetric curve (Figma modalTop) sitting on top of the sheet */
+.pintxo-modal-sheet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 24px;
+  margin-bottom: -1px;
+  background: url('assets/modal-top.svg') center / 100% 100% no-repeat;
+}
+.pintxo-modal-sheet__header { display: flex; align-items: center; gap: var(--spacing-xs); padding: 12px var(--spacing-m) var(--spacing-xs); }
+.pintxo-modal-sheet__title { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 28px; font-weight: 700; color: var(--text-color-primary); }
+.pintxo-modal-sheet__body { padding: var(--spacing-m) var(--spacing-m) 0; }
+.pintxo-modal-sheet__description { margin: 0; font-size: 16px; line-height: 20px; font-weight: 400; color: var(--text-color-primary); }
+.pintxo-modal-sheet__footer { display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--spacing-m) var(--spacing-m) 0; }
+.pintxo-modal-sheet__body + .pintxo-modal-sheet__footer { padding-top: 32px; }
+
+/* Scrollable variant: a long list between a fixed top (header + description) and a fixed footer.
+     <div class="pintxo-modal-sheet" id="sheet">
+       <div class="pintxo-modal-sheet__top"> header + optional body with the description </div>
+       <div class="pintxo-modal-sheet__scroll"> rows </div>
+       <div class="pintxo-modal-sheet__footer"> button </div>
+     </div>
+   Call PintxoModalSheet.init(sheetElement) (modal-sheet.js) and the sheet behaves like this:
+   - scrolling the list lifts the sheet up (class is-expanded) until it nearly fills the screen;
+     scrolling back to the top collapses it again. The curved top edge stays on top.
+   - the top and the footer get the raised elevation only while content is hidden behind them
+     (classes has-top-shadow / has-bottom-shadow, set from the scroll position).
+   Collapsed list height: --pintxo-modal-scroll-max (default 340px). */
+.pintxo-modal-sheet__top,
+.pintxo-modal-sheet__footer { position: relative; z-index: 2; background: var(--background-color-primary); transition: box-shadow .15s; }
+.pintxo-modal-sheet__top { clip-path: inset(0 -12px -12px -12px); }
+.pintxo-modal-sheet__top > .pintxo-modal-sheet__body { padding-bottom: var(--spacing-s); }
+.pintxo-modal-sheet__scroll {
+  max-height: var(--pintxo-modal-scroll-max, 340px);
+  padding: 0 var(--spacing-m);
+  overflow-y: auto;
+  scrollbar-width: none;
+  transition: max-height .3s ease;
+}
+.pintxo-modal-sheet__scroll::-webkit-scrollbar { display: none; }
+.pintxo-modal-sheet.is-expanded .pintxo-modal-sheet__scroll { max-height: calc(100svh - 336px); max-height: calc(100cqh - 336px); }
+.pintxo-modal-sheet__scroll + .pintxo-modal-sheet__footer { padding-top: var(--spacing-m); clip-path: inset(-12px -12px 0 -12px); }
+.pintxo-modal-sheet.has-top-shadow .pintxo-modal-sheet__top,
+.pintxo-modal-sheet.has-bottom-shadow .pintxo-modal-sheet__footer {
+  box-shadow: 0 0 2px 0 var(--elevation-shadow-basic-color), 0 0 8px 0 var(--elevation-shadow-raised-color);
+}
+
+/* ---- Snackbar (Figma snackbar 20:18071, style positive) -------------------
+   Pill with a 24px icon and one or two lines of text (33 characters per line, no button).
+   Position it yourself (e.g. absolute, above the footer), show it with a fade and remove it after 4 seconds.
+   Usage:
+     <div class="pintxo-snackbar" role="status">
+       <img class="pintxo-snackbar__icon" src="icon-check-circle-24.svg" width="24" height="24" alt="" />
+       <p class="pintxo-snackbar__text">The unavailable item has been replaced</p>
+     </div> */
+.pintxo-snackbar {
+  display: flex; align-items: center; gap: var(--spacing-s); box-sizing: border-box;
+  padding: var(--spacing-m); border-radius: 100px;
+  background: var(--background-color-positive); color: var(--text-color-primary);
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  box-shadow: 0 0 2px 0 var(--elevation-shadow-basic-color), 0 0 24px 0 var(--elevation-shadow-floating-color);
+}
+.pintxo-snackbar__icon { flex: none; display: block; }
+.pintxo-snackbar__text { margin: 0; }
