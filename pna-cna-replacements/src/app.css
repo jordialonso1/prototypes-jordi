@@ -7,15 +7,18 @@ body {
   height: 100svh;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 280px) auto; /* sidebar + device, left-aligned; centred again on large screens */
+  justify-content: start;
   align-items: start;
   gap: 24px;
+  column-gap: 96px;
   padding: 64px 48px 32px;
   background: var(--bg);
 }
 
 .page__side {
   grid-column: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -36,6 +39,7 @@ body {
 }
 
 .page__select {
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -48,7 +52,7 @@ body {
 .page__select select {
   font: inherit;
   width: 280px;
-  max-width: 100%;
+  max-width: 100%; /* shrinks with the column so it never runs under the device */
   -webkit-appearance: none;
   appearance: none;
   padding: 10px 44px 10px 16px;
@@ -138,6 +142,13 @@ body {
   z-index: 1;
 }
 
+@media (min-width: 1400px) {
+  .page {
+    grid-template-columns: 1fr auto 1fr;
+    justify-content: normal;
+  }
+}
+
 @media (max-width: 900px) {
   .page {
     grid-template-columns: 1fr;
@@ -178,4 +189,54 @@ body {
   height: 18px;
   margin: 0;
   accent-color: var(--text);
+}
+
+/* What the selected Version changes compared to Currently live: under the buttons on wide screens, below the device on narrow ones. */
+.page__changes {
+  max-width: 340px;
+  color: var(--text);
+}
+
+.page__changes-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.page__changes ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.page__changes-side {
+  margin-top: 8px;
+}
+
+.page__changes-below {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .page {
+    height: auto;
+    min-height: 100svh;
+    overflow-y: auto;
+  }
+
+  .page__changes-side {
+    display: none;
+  }
+
+  .page__changes-below {
+    display: block;
+    grid-column: 1;
+    width: min(358px, 100%);
+  }
 }
