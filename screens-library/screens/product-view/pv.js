@@ -118,7 +118,13 @@
 
   var scroller = document.getElementById('pv-scroll');
   var nav = document.getElementById('pv-nav');
-  function onScroll() { nav.classList.toggle('is-scrolled', scroller.scrollTop > 330); }
+  var backBtn = document.getElementById('pv-back');
+  function onScroll() {
+    var scrolled = scroller.scrollTop > 330;
+    nav.classList.toggle('is-scrolled', scrolled);
+    /* Floating (white, bordered) over the photo; neutral once the nav bar is solid. */
+    backBtn.classList.toggle('pintxo-icon-button--floating', !scrolled);
+  }
   scroller.addEventListener('scroll', onScroll, { passive: true });
 
   function send(msg) { window.parent.postMessage(msg, window.location.origin); }

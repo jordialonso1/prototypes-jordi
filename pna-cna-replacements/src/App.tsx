@@ -58,6 +58,7 @@ export default function App() {
   const slotRef = useRef<HTMLDivElement>(null)
   const [option, setOption] = useState<OptionId>('live')
   const [useCase, setUseCase] = useState<UseCaseId>('regular')
+  const [manyPnas, setManyPnas] = useState(false)
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
@@ -72,6 +73,13 @@ export default function App() {
   const postOption = useCallback((next: OptionId) => {
     frameRef.current?.contentWindow?.postMessage(
       { type: 'goto-option', option: next },
+      window.location.origin,
+    )
+  }, [])
+
+  const postMany = useCallback((value: boolean) => {
+    frameRef.current?.contentWindow?.postMessage(
+      { type: 'set-many', value },
       window.location.origin,
     )
   }, [])
@@ -185,7 +193,7 @@ export default function App() {
           <h1 className="page__title">PNA / CNA replacements</h1>
         </header>
         <label className="page__select">
-          <span>Option</span>
+          <span>Version</span>
           <select
             value={option}
             onChange={(e) => {
@@ -218,6 +226,19 @@ export default function App() {
             ))}
           </select>
         </label>
+        {useCase === 'pna' && option !== 'live' && (
+          <label className="page__check">
+            <input
+              type="checkbox"
+              checked={manyPnas}
+              onChange={(e) => {
+                setManyPnas(e.target.checked)
+                postMany(e.target.checked)
+              }}
+            />
+            Many PNAs scenario
+          </label>
+        )}
         <div className="page__actions">
           <button type="button" className="page__reset" onClick={() => reset(useCase)}>
             Reset
@@ -243,6 +264,7 @@ export default function App() {
             src={PROTOTYPE_URL}
             onLoad={() => {
               postOption(option)
+              postMany(manyPnas)
               post(useCase)
             }}
           />

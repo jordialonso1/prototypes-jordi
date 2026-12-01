@@ -32,6 +32,7 @@ Link it after the boilerplate styles (adjust the `../` count to the prototype's 
 | Tag | `pintxo-tag[data-style][data-variant]`, `pintxo-tag-group` | neutral, positive, critical, warning, contrast, promotion, loyalty, sponsored; primary or secondary. Contrast needs `data-variant="primary"`. Group joins promotion + loyalty |
 | Section header | `pintxo-section-header`, `__text`, `__title`, `__description`, `__trailing` | Description and trailing slot optional; `data-state="error"` reds the description |
 | Status bar | `pintxo-status-bar`, `__time`, `__levels`, `--compact` | 62px iOS bar (54px with `--compact`); icons in `pintxo/assets/status-bar-*.svg` |
+| Progress indicator | `pintxo-progress-indicator[data-size][data-style][data-animated]` | Native `<progress>`; size m (4px, default) or l (8px); positive, warning, critical, persistentLight (white); optional loading shimmer. From Figma `barProgressIndicator` |
 | Text field | `pintxo-text-field`, `__label`, `__control` | 56px input with label; optional trailing icon; focus border green |
 | Text button | `pintxo-text-button` | Borderless 14/20 secondary action, optional 16px icon |
 | Button group | `pintxo-button-group` | Buttons share the row equally; also icon-only sign-in buttons |

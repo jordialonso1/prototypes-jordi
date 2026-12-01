@@ -55,6 +55,7 @@ img { display: block; }
       border-radius: 896px; width: 40px; height: 40px;
     }
 .icon-btn--floating { background: #fff; border: 1px solid var(--border-color-primary); }
+.icon-btn--floating.is-neutral { background: var(--background-color-secondary); border-color: transparent; } /* same as .pintxo-icon-button */
 .icon-btn img { width: 24px; height: 24px; }
 .store-tile__ai { position: absolute; right: 7px; bottom: 7px; width: 16px; height: 16px; }
 .store-tile__fav { width: 20px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; }
@@ -138,3 +139,6 @@ img { display: block; }
 .cz__price { font-size: 12px; line-height: 16px; color: var(--text-color-secondary); }
 
 .pv-footer { box-shadow: 0 -1px 0 var(--border-color-secondary); }
+.pv-footer--progress { flex-direction: column; gap: 12px; padding-top: 8px; } /* progress bar, 12px, button */
+.pv-progress { display: flex; align-items: center; gap: 8px; } /* progress bar + "X missing" tag */
+.pv-progress .pintxo-progress-indicator { flex: 1; min-width: 0; }

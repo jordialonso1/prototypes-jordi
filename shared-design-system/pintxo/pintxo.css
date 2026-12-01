@@ -903,3 +903,30 @@ button.pintxo-card, .pintxo-card[role='radio'] { width: 100%; border: 0; font: i
 }
 .pintxo-snackbar__icon { flex: none; display: block; }
 .pintxo-snackbar__text { margin: 0; }
+
+/* ---- Progress indicator (Figma barProgressIndicator, 28:8906) -------------
+   <progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="positive" aria-label="Customizations completed"></progress>
+   Mirrors uds-react ProgressIndicator (native <progress>). data-size: m (4px, default) or l (8px).
+   data-style: positive (green, default), warning, critical, persistentLight (white, for dark surfaces or photos).
+   data-animated="true" adds the loading shimmer over the filled part. Pill ends (radius 8). */
+.pintxo-progress-indicator {
+  --pintxo-progress-color: rgba(0, 158, 129, 1);
+  --pintxo-progress-track: rgba(242, 242, 243, 1);
+  appearance: none; -webkit-appearance: none;
+  position: relative; display: block; width: 100%; height: 4px; border: 0; overflow: hidden;
+  border-radius: 8px; background: var(--pintxo-progress-track); color: var(--pintxo-progress-color);
+}
+.pintxo-progress-indicator[data-size='l'] { height: 8px; }
+.pintxo-progress-indicator[data-style='warning'] { --pintxo-progress-color: rgba(255, 192, 66, 1); }
+.pintxo-progress-indicator[data-style='critical'] { --pintxo-progress-color: rgba(212, 22, 22, 1); }
+.pintxo-progress-indicator[data-style='persistentLight'] { --pintxo-progress-color: #fff; --pintxo-progress-track: rgba(255, 255, 255, 0.44); }
+.pintxo-progress-indicator::-webkit-progress-bar { background: var(--pintxo-progress-track); border-radius: 8px; }
+.pintxo-progress-indicator::-webkit-progress-value { background: var(--pintxo-progress-color); border-radius: 8px; transition: width .3s ease; }
+.pintxo-progress-indicator::-moz-progress-bar { background: var(--pintxo-progress-color); border-radius: 8px; }
+.pintxo-progress-indicator[data-animated='true']::after {
+  content: ''; position: absolute; top: 0; left: 0; height: 100%; border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 90%, #fff 100%);
+  animation: pintxo-progress-slide 1.5s ease-in-out infinite;
+}
+@keyframes pintxo-progress-slide { from { width: 0; } to { width: var(--pintxo-progress-value, 100%); } }
+@media (prefers-reduced-motion: reduce) { .pintxo-progress-indicator[data-animated='true']::after { animation: none; } }
