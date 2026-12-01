@@ -27,10 +27,64 @@ const USE_CASES = [
 
 type UseCaseId = (typeof USE_CASES)[number]['id']
 
+/* What each Version changes compared to "Currently live", for the Version + Use case being shown. */
+type Change = string | { text: string; bold: true }
+const bold = (text: string): Change => ({ text, bold: true })
+
+function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Change[] {
+  if (option === 'live') {
+    return ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.']
+  }
+  if (useCase === 'regular') return ['No changes: the regular cart is the same as in Currently live.']
+  if (useCase === 'cna') {
+    const flow = [
+      'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
+      'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
+      'The footer shows a progress bar with an “X missing” tag, which becomes “All good” with a tick when done.',
+    ]
+    if (option === 'explorations-1') {
+      return [
+        bold('Critical banner “Customizations not available” instead of the yellow “Missing selections”.'),
+        bold('Each affected product is flagged “Customization not available” and has a Review button.'),
+        bold('Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation.'),
+        bold('When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.'),
+        ...flow,
+      ]
+    }
+    return [
+      bold('A critical section with a carousel at the top of the cart replaces the banner; each card has a Review button.'),
+      bold('A reviewed product leaves the section and fades into the list below; the last one collapses the section and shows the snackbar “All customizations reviewed”.'),
+      ...flow,
+    ]
+  }
+  const copy = bold('When every product is unavailable the copy is shortened to “Replace them with similar items?”.')
+  const many = manyPnas
+    ? [
+        bold('A “Similar stores” carousel appears before “You might also like”.'),
+        copy,
+      ]
+    : []
+  if (option === 'explorations-1') {
+    return [
+      bold('Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.'),
+      bold('The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”'),
+      bold('The banner goes away with the last unavailable product.'),
+      'Replace opens the replacement sheet.',
+      ...many,
+    ]
+  }
+  return [
+    bold('A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.'),
+    bold('The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.'),
+    bold('Titles of unavailable products use the primary text colour.'),
+    ...many,
+  ]
+}
+
 /* Full screen (to test on a phone): the prototype fills the whole screen. Holding two fingers
-   for 2 seconds leaves it. The touches that matter happen inside the iframes (the cart and the
+   for 1 second leaves it. The touches that matter happen inside the iframes (the cart and the
    store / product views it opens, all same-origin), so the listeners go into each of them. */
-const EXIT_HOLD_MS = 2000
+const EXIT_HOLD_MS = 1000
 const FULLSCREEN_STYLE_ID = 'fs-style'
 const FULLSCREEN_CSS =
   '.prototype-viewport{max-width:none!important;max-height:none!important;height:100dvh!important;min-height:100dvh!important}'
@@ -186,6 +240,21 @@ export default function App() {
     }
   }, [])
 
+  const changesList = (
+    <section className="page__changes" aria-label="Changes compared to Currently live">
+      <h2 className="page__changes-title">
+        {option === 'live' ? 'Currently live' : 'Changes vs Currently live'}
+      </h2>
+      <ul>
+        {changesFor(option, useCase, manyPnas).map((c) => (
+          <li key={typeof c === 'string' ? c : c.text}>
+            {typeof c === 'string' ? c : <strong>{c.text}</strong>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+
   return (
     <main className="page">
       <aside className="page__side" ref={sideRef}>
@@ -247,6 +316,7 @@ export default function App() {
             Full screen
           </button>
         </div>
+        <div className="page__changes-side">{changesList}</div>
       </aside>
       <div
         className={fullscreen ? 'device-slot device-slot--fs' : 'device-slot'}
@@ -269,8 +339,10 @@ export default function App() {
             }}
           />
         </div>
-        {fullscreen && hint && <div className="fs-hint">Hold two fingers for 2 seconds to exit</div>}
+        {fullscreen && hint && <div className="fs-hint">Hold two fingers for 1 second to exit</div>}
       </div>
+
+      <div className="page__changes-below">{changesList}</div>
     </main>
   )
 }
