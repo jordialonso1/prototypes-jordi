@@ -336,6 +336,9 @@
     .na-card .item-row__footer { margin-top: auto; }
     .na-card .item-row__footer { align-items: center; justify-content: flex-end; gap: var(--spacing-xs); }
     .na-card .oos-replace { display: inline-flex; }
+    /* CNA Iteration 2: the same carousel card for a product with unavailable customisations */
+    .na-card .item-row--cna { display: flex; flex-direction: column; flex: 1; gap: var(--spacing-s); }
+    .na-card .cna-review { display: inline-flex; }
     [data-option='explorations-1'] .item-row--oos:has(+ .item-row:not(.item-row--oos)) { margin-bottom: var(--spacing-m); } /* 2x the gap between the other items, after the last unavailable one */
     [data-option='explorations-1'] .item-row--oos .oos-replace { display: inline-flex; }
     [data-option='explorations-1'] .item-row--oos .item-row__footer { justify-content: flex-end; align-items: center; gap: var(--spacing-xs); }
@@ -353,6 +356,33 @@
     .item-row--oos .item-row__name { font-weight: 500; }
     [data-option^='explorations'] .item-row--oos .item-row__head .item-row__name { color: var(--text-color-primary); } /* Iterations 1 and 2: the title of an unavailable item is not disabled */
     .item-row__footer { display: flex; justify-content: flex-end; }
+
+    /* ---- Similar stores carousel (store tiles as in the Food wall screen) ---- */
+    .sim-stores { align-self: stretch; }
+    .sim-carousel { display: flex; gap: var(--spacing-s); margin: 0 calc(-1 * var(--spacing-m)); padding: 0 var(--spacing-m); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--spacing-m); scrollbar-width: none; }
+    .sim-carousel::-webkit-scrollbar { display: none; }
+    .sim-tile { flex: none; width: 291px; scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--spacing-xs); }
+    .sim-tile__image { position: relative; height: 160px; border-radius: var(--cornerRadius-m); overflow: hidden; background: var(--background-color-secondary); }
+    .sim-tile__image > img.sim-tile__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sim-tile__top { position: absolute; left: 0; right: 0; top: 0; padding: var(--spacing-xs); display: flex; align-items: flex-start; gap: var(--spacing-xxs); }
+    .sim-tile__tags { flex: 1; min-width: 0; display: flex; }
+    .sim-tile__heart { flex: none; width: 32px; height: 32px; border-radius: 896px; background: #fff; border: 1px solid var(--border-color-primary); display: flex; align-items: center; justify-content: center; }
+    .sim-tile__heart img { width: 24px; height: 24px; }
+    .sim-tile__trust { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--spacing-m) var(--spacing-xs) var(--spacing-xs); background: linear-gradient(to top, rgba(22, 23, 23, 0.75) 24%, rgba(22, 23, 23, 0) 100%); display: flex; align-items: center; gap: var(--spacing-xxs); color: #fff; font-size: 12px; line-height: 16px; font-weight: 500; }
+    .sim-tile__medal { position: relative; width: 16px; height: 16px; flex: none; }
+    .sim-tile__medal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sim-tile__desc { display: flex; flex-direction: column; gap: var(--spacing-xxs); }
+    .sim-tile__name { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sim-tile__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xxs); }
+    .sim-tile__rating { display: flex; align-items: center; gap: var(--spacing-xxs); font-size: 12px; line-height: 16px; }
+    .sim-tile__rating .blob16 { position: relative; width: 16px; height: 16px; flex: none; }
+    .sim-tile__rating .blob16 img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sim-tile__rating b { font-weight: 500; width: 27px; }
+    .sim-tile__rating span.n { color: var(--text-color-secondary); }
+    .sim-tile__dot { font-size: 12px; line-height: 16px; }
+    .sim-tile__meta { display: flex; align-items: center; gap: var(--spacing-xxs); min-height: 20px; font-size: 14px; line-height: 20px; }
+    .sim-tile__meta img { width: 16px; height: 16px; }
+    .sim-tile__sponsored { font-size: 12px; line-height: 16px; }
 
     /* ---- Upsell tiles ---- */
     .tiles { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-s); }
@@ -725,7 +755,7 @@
                   'Dame doble': [], 'Esto es la leche': [], 'Añade Proteina': [], 'Añade Colágeno': [],
                   'Añade extra protein foam': [], 'Añade un house-made flavour': ['Caramelo Salado'] } },
                 { id: '42274330448', qty: 1 }], tiles: TILES },
-            pna:     { items: [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], oos: '42359521787', oosMany: ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
+            pna:     { items: manyOn() ? [] : [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], /* Many PNAs scenario: only unavailable products in the cart */ oos: '42359521787', oosMany: manyOn() ? ['42359521787', '42336174195'] : ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
           };
         }
         var STATE = initialState();
@@ -787,6 +817,28 @@
           if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
           else st.oos = null;
         }
+        /* Many PNAs scenario (Explorations only): only two unavailable items, no other product in the cart, and a "Similar stores" carousel. */
+        function manyOn() { return isExpl() && document.documentElement.dataset.many === 'true'; }
+        /* Store tiles follow the Figma storeTile (155:12464); photos are real products of each store (Glovo catalog). Ratings, fees and times are placeholders. */
+        var SIMILAR = [
+          { name: 'Healthy Poke', img: 'https://resizer.deliverect.com/VwNrOoZMyUJwb78_F2LzmekDVo5QLvfbnZVxBXII64E/rt:fill/w:1024/h:1024/g:ce/el:0/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2lrb25hLWJ1Y2tldC1wcm9kdWN0aW9uL2ltYWdlcy81ZmM3OWI5ZTJlYzVlMmVmNzZiZjQyZmIvSEVBTFRIWSUyMFNBTE1PTi02YTlmZTNjZTZmM2FmOTRkMjgwMDBjOTYucG5n', trust: 'Healthy', rating: '98%', n: '413', time: '20-30min', fee: '2,49€', sponsored: true },
+          { name: 'Secrets', img: 'https://glovo.dhmedia.io/image/menus-glovo/products/a554bab0f0e202231b55bd982b5530f466ada478925849c853b9c1ef5e9f9bed', trust: 'Burgers', rating: '96%', n: '1.2k', time: '15-25min', fee: '1,99€' },
+          { name: 'Enlagloria', img: 'https://content.sinqro.com/e42e797779_e42e794686_28731792416844ELG_poke_bowl_2.jpg', trust: 'Poke', rating: '91%', n: '2.3k', time: '25-35min', fee: '2,49€' }
+        ];
+        function similarStores() {
+          return '<div class="stack sim-stores"><header class="section-header"><h2 class="section-header__title pintxo-typography-title3">Similar stores</h2></header>' +
+            '<div class="sim-carousel">' + SIMILAR.map(function (t) {
+              return '<article class="sim-tile" role="link" tabindex="0" aria-label="' + esc(t.name) + '"><div class="sim-tile__image"><img class="sim-tile__photo" src="' + t.img + '" alt="" loading="lazy" />' +
+                '<div class="sim-tile__top"><div class="sim-tile__tags"><span class="pintxo-tag pintxo-typography-caption-emphasis" data-style="neutral" data-variant="primary">Only on Glovo</span></div>' +
+                '<div class="sim-tile__heart"><img src="assets/stores/heart.svg" alt="" /></div></div>' +
+                '<div class="sim-tile__trust"><span class="sim-tile__medal"><img src="assets/stores/medal-blob.svg" alt="" /><img src="assets/stores/medal.svg" alt="" /></span>Most popular in “' + esc(t.trust) + '”</div></div>' +
+                '<div class="sim-tile__desc"><p class="sim-tile__name">' + esc(t.name) + '</p>' +
+                '<div class="sim-tile__status"><div class="sim-tile__rating"><span class="blob16"><img src="assets/stores/blob-green.svg" alt="" /><img src="assets/stores/thumb-up.svg" alt="" /></span><b>' + t.rating + '</b><span class="n">(' + t.n + ')</span></div>' +
+                '<span class="sim-tile__dot">•</span><span class="sim-tile__meta"><img src="assets/stores/fee-rider.svg" alt="" />' + t.fee + '</span>' +
+                '<span class="sim-tile__dot">•</span><span class="sim-tile__meta">' + t.time + '</span>' +
+                (t.sponsored ? '<span class="sim-tile__dot">•</span><span class="sim-tile__sponsored">Sponsored</span>' : '') + '</div></div></article>';
+            }).join('') + '</div></div>';
+        }
         function oosCard(p) {
           return '<article class="pintxo-card na-card" data-id="' + p.id + '"><div class="item-row--oos"><div class="item-row__body">' +
             '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
@@ -800,13 +852,34 @@
             '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
             '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></div></article>';
         }
-        function naSection(ids) {
+        function naSection(ids, allPna) {
           var n = ids.length;
           return '<section class="na-section"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top.svg" alt="" />' +
             '<div class="na-section__body"><div class="na-section__main"><header class="na-section__header">' +
             '<h2 class="na-section__title pintxo-typography-body1-emphasis" style="font-weight:700">' + n + (n === 1 ? ' item is not available' : ' items are not available') + '</h2></header>' +
-            '<p class="na-section__sub pintxo-typography-body2">Replace them with similar items. If you don’t, you won’t be charged for them.</p>' +
+            '<p class="na-section__sub pintxo-typography-body2">' + (allPna ? 'Replace them with similar items?' : 'Replace them with similar items. If you don’t, you won’t be charged for them.') + '</p>' +
             '<div class="na-carousel">' + ids.map(function (i) { return oosCard(P[i]); }).join('') + '</div></div></div></section>';
+        }
+        /* CNA Iteration 2: products with unavailable customisations lead the cart in a carousel section. */
+        function cnaCard(it) {
+          var p = P[it.id];
+          return '<article class="pintxo-card na-card" data-id="' + p.id + '"><div class="item-row--cna item-row--action" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Review ' + esc(p.name) + '"><div class="item-row__body">' +
+            '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
+            '<div class="item-row__info"><div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
+            '<p class="item-row__price pintxo-typography-body2">' + money(unit(it) * it.qty) + '</p></div>' +
+            '</div></div>' +
+            '<div class="item-row__footer"><div class="pintxo-counter">' +
+            '<button type="button" class="pintxo-counter__button" data-act="cna-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
+            '<span class="pintxo-counter__label">' + it.qty + '</span>' +
+            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
+            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s cna-review">Review</button></div></div></article>';
+        }
+        function cnaSection(items) {
+          return '<section class="na-section"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top.svg" alt="" />' +
+            '<div class="na-section__body"><div class="na-section__main"><header class="na-section__header">' +
+            '<h2 class="na-section__title pintxo-typography-body1-emphasis" style="font-weight:700">Customizations not available</h2></header>' +
+            '<p class="na-section__sub pintxo-typography-body2">Review items to replace customizations</p>' +
+            '<div class="na-carousel">' + items.map(cnaCard).join('') + '</div></div></div></section>';
         }
         function tile(p) {
           return '<article class="tile" data-id="' + p.id + '"><div class="tile__img"><img src="' + esc(p.image) + '" alt="" loading="lazy" />' +
@@ -836,6 +909,7 @@
           st.items.forEach(function (it) {
             total += unit(it) * it.qty; count += it.qty;
             if (it.missing) anyMissing = true;
+            if (id === 'cna' && isIter2() && it.missing) return; /* shown in the section at the top */
             addBtn.insertAdjacentHTML('beforebegin', row(it, id === 'pna'));
           });
           var sub = el.querySelector('.section-header__sub');
@@ -861,6 +935,10 @@
               if (st.oos) o.outerHTML = oos(P[st.oos]);
             }
           }
+          if (id === 'pna') {
+            var oldSim = el.querySelector('.sim-stores'); if (oldSim) oldSim.remove();
+            if (manyOn()) el.querySelector('.tiles').closest('.stack').insertAdjacentHTML('beforebegin', similarStores());
+          }
           el.querySelector('.tiles').innerHTML = st.tiles.map(function (t) { return tile(P[t]); }).join('');
           el.querySelector('.footer__total').textContent = money(total);
           var orig = el.querySelector('.footer__original');
@@ -879,17 +957,28 @@
             }
             if (isIter2()) {
               pnaBanner.hidden = true;
-              if (st.oosMany && st.oosMany.length) pnaBanner.insertAdjacentHTML('beforebegin', naSection(st.oosMany));
+              if (st.oosMany && st.oosMany.length) pnaBanner.insertAdjacentHTML('beforebegin', naSection(st.oosMany, !st.items.length));
               /* Cards keep the height of the tallest one seen, so they don't shrink as items are removed. */
               var cards = el.querySelectorAll('.na-card');
               cards.forEach(function (c) { naCardH = Math.max(naCardH, c.getBoundingClientRect().height); });
               cards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
             } else if (pnaBanner) pnaBanner.hidden = document.documentElement.dataset.option === 'explorations-1' ? !(st.oos1 && st.oos1.length) : !st.oos; /* the banner only makes sense while an item is unavailable */
             if (pnaDesc) pnaDesc.textContent = document.documentElement.dataset.option === 'explorations-1'
-              ? 'You won’t be charged. Replace them with similar items?'
+              ? (st.items.length ? 'Replace them with similar items. If you don’t, you won’t be charged for them.' : 'Replace them with similar items?') /* all products are unavailable */
               : 'You won’t be charged for them';
           }
-          if (id === 'cna') {
+          if (id === 'cna' && isIter2()) {
+            /* Explorations - Iteration 2: the banner is replaced by a section with a carousel at the top. */
+            var cb = el.querySelector('.pintxo-banner');
+            if (cb) {
+              cb.hidden = true;
+              var pendingItems = st.items.filter(function (i) { return i.missing; });
+              if (pendingItems.length) cb.insertAdjacentHTML('beforebegin', cnaSection(pendingItems));
+              var ccards = el.querySelectorAll('.na-card');
+              ccards.forEach(function (c) { naCardH = Math.max(naCardH, c.getBoundingClientRect().height); });
+              ccards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
+            }
+          } else if (id === 'cna') {
             var banner = el.querySelector('.pintxo-banner');
             if (banner) {
               banner.hidden = !anyMissing;
@@ -1090,6 +1179,24 @@
           if (e.data.type === 'pv-confirm') {
             var before = null;
             var it = STATE.cna.items.filter(function (i) { return i.id === e.data.id; })[0];
+            if (it && isIter2()) {
+              /* Iteration 2: the card leaves the section, the product joins the list below it. */
+              var card = document.querySelector('.screen[data-screen="cna"] .na-card[data-id="' + it.id + '"]');
+              closeProduct();
+              setTimeout(function () {
+                if (card) collapseOut(leaving(card));
+                setTimeout(function () {
+                  it.sel = e.data.sel; delete it.missing;
+                  var pend2 = STATE.cna.items.filter(function (i) { return i.missing; });
+                  STATE.cna.items = pend2.concat([it], STATE.cna.items.filter(function (i) { return !i.missing && i !== it; }));
+                  render('cna');
+                  var nr = document.querySelector('.screen[data-screen="cna"] .item-row[data-id="' + it.id + '"]');
+                  if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity .4s ease, transform .4s ease'; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 450); } /* fades in from the top */
+                  if (!pend2.length) setTimeout(function () { showSnackbar('All customizations reviewed'); }, 150);
+                }, 400);
+              }, 250);
+              return;
+            }
             if (it) {
               it.sel = e.data.sel; delete it.missing;
               if (isExpl()) { /* Iteration 1: CNA products stay on top; the completed one goes right after the last pending one. */
@@ -1162,7 +1269,10 @@
         });
 
         var cnaExpl = isExpl();
+        var lastMany = manyOn();
+        function refreshPna() { var f = initialState().pna; STATE.pna.items = f.items; STATE.pna.oos1 = f.oos1; STATE.pna.oosMany = f.oosMany; naCardH = 0; }
         document.addEventListener('optionchange', function () {
+          if (manyOn() !== lastMany) { lastMany = manyOn(); refreshPna(); }
           if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
           Object.keys(STATE).forEach(render);
         });
@@ -1196,6 +1306,13 @@
               if (it.qty < 1) st.items.splice(st.items.indexOf(it), 1);
             } else if (b.classList.contains('oos-replace')) {
               openSheet(id, article.dataset.id);
+              return;
+            } else if (act === 'cna-remove') {
+              var cardEl = b.closest('.na-card');
+              if (!cardEl || cardEl.dataset.leaving) return;
+              cardEl.dataset.leaving = '1';
+              collapseOut(leaving(cardEl));
+              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); }, 400);
               return;
             } else if (act === 'oos-remove') {
               if (article.dataset.leaving) return;
@@ -1241,6 +1358,7 @@
           if (e.origin !== window.location.origin) return;
           if (e.data && e.data.type === 'goto-screen') show(e.data.screen);
           /* Which design option is being shown ("live" = how the app behaves today). Later options hook in here. */
+          if (e.data && e.data.type === 'set-many') { document.documentElement.dataset.many = e.data.value ? 'true' : 'false'; document.dispatchEvent(new Event('optionchange')); }
           if (e.data && e.data.type === 'goto-option') { document.documentElement.dataset.option = e.data.option; document.dispatchEvent(new Event('optionchange')); }
         });
         show(new URLSearchParams(window.location.search).get('screen') || 'regular');

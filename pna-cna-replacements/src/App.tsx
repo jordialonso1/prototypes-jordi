@@ -58,6 +58,7 @@ export default function App() {
   const slotRef = useRef<HTMLDivElement>(null)
   const [option, setOption] = useState<OptionId>('live')
   const [useCase, setUseCase] = useState<UseCaseId>('regular')
+  const [manyPnas, setManyPnas] = useState(false)
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
@@ -72,6 +73,13 @@ export default function App() {
   const postOption = useCallback((next: OptionId) => {
     frameRef.current?.contentWindow?.postMessage(
       { type: 'goto-option', option: next },
+      window.location.origin,
+    )
+  }, [])
+
+  const postMany = useCallback((value: boolean) => {
+    frameRef.current?.contentWindow?.postMessage(
+      { type: 'set-many', value },
       window.location.origin,
     )
   }, [])
@@ -194,7 +202,7 @@ export default function App() {
               postOption(next)
             }}
           >
-            {OPTIONS.filter((o) => o.id !== 'explorations-2' || useCase !== 'cna').map((o) => (
+            {OPTIONS.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.label}
               </option>
@@ -208,11 +216,6 @@ export default function App() {
             onChange={(e) => {
               const next = e.target.value as UseCaseId
               setUseCase(next)
-              /* CNA only has Iteration 1 for now: leave Iteration 2 when switching to it. */
-              if (next === 'cna' && option === 'explorations-2') {
-                setOption('explorations-1')
-                postOption('explorations-1')
-              }
               post(next)
             }}
           >
@@ -223,6 +226,19 @@ export default function App() {
             ))}
           </select>
         </label>
+        {useCase === 'pna' && option !== 'live' && (
+          <label className="page__check">
+            <input
+              type="checkbox"
+              checked={manyPnas}
+              onChange={(e) => {
+                setManyPnas(e.target.checked)
+                postMany(e.target.checked)
+              }}
+            />
+            Many PNAs scenario
+          </label>
+        )}
         <div className="page__actions">
           <button type="button" className="page__reset" onClick={() => reset(useCase)}>
             Reset
@@ -248,6 +264,7 @@ export default function App() {
             src={PROTOTYPE_URL}
             onLoad={() => {
               postOption(option)
+              postMany(manyPnas)
               post(useCase)
             }}
           />
