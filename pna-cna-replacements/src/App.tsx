@@ -40,23 +40,33 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
     const flow = [
       'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
       'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
-      'The footer shows a progress bar with an “X missing” tag, which becomes “All good” with a tick when done.',
+      'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
+    ]
+    const checkout = [
+      bold('Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'),
     ]
     if (option === 'explorations-1') {
       return [
         bold('Critical banner “Customizations not available” instead of the yellow “Missing selections”.'),
-        bold('Each affected product is flagged “Customization not available” and has a Review button.'),
-        bold('Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation.'),
+        bold('Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.'),
+        bold('Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.'),
         bold('When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.'),
+        ...checkout,
         ...flow,
       ]
     }
     return [
-      bold('A critical section with a carousel at the top of the cart replaces the banner; each card has a Review button.'),
-      bold('A reviewed product leaves the section and fades into the list below; the last one collapses the section and shows the snackbar “All customizations reviewed”.'),
+      bold('A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.'),
+      bold('A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed”.'),
+      ...checkout,
       ...flow,
     ]
   }
+  const checkout = bold('Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).')
+  const replaced = [
+    bold('The replacement sheet is titled “Select a replacement”, shows the unavailable product in its header and opens expanded with a 40px gap on top.'),
+    bold('After a replacement the snackbar offers Undo, which restores the cart.'),
+  ]
   const copy = bold('When every product is unavailable the copy is shortened to “Replace them with similar items?”.')
   const many = manyPnas
     ? [
@@ -69,14 +79,18 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       bold('Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.'),
       bold('The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”'),
       bold('The banner goes away with the last unavailable product.'),
+      checkout,
       'Replace opens the replacement sheet.',
+      ...replaced,
       ...many,
     ]
   }
   return [
     bold('A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.'),
     bold('The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.'),
-    bold('Titles of unavailable products use the primary text colour.'),
+    bold('Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.'),
+    checkout,
+    ...replaced,
     ...many,
   ]
 }
