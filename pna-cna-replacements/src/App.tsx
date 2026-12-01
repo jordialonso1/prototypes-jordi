@@ -185,7 +185,7 @@ export default function App() {
           <h1 className="page__title">PNA / CNA replacements</h1>
         </header>
         <label className="page__select">
-          <span>Option</span>
+          <span>Version</span>
           <select
             value={option}
             onChange={(e) => {
@@ -194,7 +194,7 @@ export default function App() {
               postOption(next)
             }}
           >
-            {OPTIONS.map((o) => (
+            {OPTIONS.filter((o) => o.id !== 'explorations-2' || useCase !== 'cna').map((o) => (
               <option key={o.id} value={o.id}>
                 {o.label}
               </option>
@@ -208,6 +208,11 @@ export default function App() {
             onChange={(e) => {
               const next = e.target.value as UseCaseId
               setUseCase(next)
+              /* CNA only has Iteration 1 for now: leave Iteration 2 when switching to it. */
+              if (next === 'cna' && option === 'explorations-2') {
+                setOption('explorations-1')
+                postOption('explorations-1')
+              }
               post(next)
             }}
           >

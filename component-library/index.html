@@ -271,7 +271,7 @@
   <main class="lib">
     <h1 class="lib__title">Component library</h1>
     <p class="lib__intro">The Pintxo components in <code>shared-design-system/pintxo/</code> that prototypes can reuse. They are plain CSS: link <code>pintxo.css</code> from an HTML prototype. When you add a component to the shared folder, add its examples here too.</p>
-    <nav class="lib__toc" aria-label="Components"><a href="#button">Button</a><a href="#icon-button">Icon button</a><a href="#counter">Counter</a><a href="#banner">Banner</a><a href="#icon-blob">Icon blob</a><a href="#radio-button">Radio button</a><a href="#checkbox">Checkbox</a><a href="#tag">Tag</a><a href="#section-header">Section header</a><a href="#status-bar">Status bar</a><a href="#text-field">Text field</a><a href="#text-button">Text button</a><a href="#button-group">Button group</a><a href="#home-indicator">Home indicator</a><a href="#chip">Chip</a><a href="#list-item">List item</a><a href="#tab-bar">Tab bar</a><a href="#segmented-control">Segmented control</a><a href="#card">Card</a><a href="#expander">Expander</a><a href="#toggle">Toggle</a><a href="#chip-group">Chip group</a><a href="#divider-footer">Divider, curve, footer</a><a href="#modal-sheet">Modal sheet</a><a href="#snackbar">Snackbar</a></nav>
+    <nav class="lib__toc" aria-label="Components"><a href="#button">Button</a><a href="#icon-button">Icon button</a><a href="#counter">Counter</a><a href="#banner">Banner</a><a href="#icon-blob">Icon blob</a><a href="#radio-button">Radio button</a><a href="#checkbox">Checkbox</a><a href="#tag">Tag</a><a href="#section-header">Section header</a><a href="#status-bar">Status bar</a><a href="#text-field">Text field</a><a href="#text-button">Text button</a><a href="#button-group">Button group</a><a href="#home-indicator">Home indicator</a><a href="#chip">Chip</a><a href="#list-item">List item</a><a href="#tab-bar">Tab bar</a><a href="#segmented-control">Segmented control</a><a href="#card">Card</a><a href="#expander">Expander</a><a href="#toggle">Toggle</a><a href="#chip-group">Chip group</a><a href="#divider-footer">Divider, curve, footer</a><a href="#modal-sheet">Modal sheet</a><a href="#snackbar">Snackbar</a><a href="#progress-indicator">Progress indicator</a></nav>
     <section class="comp" id="button">
       <header class="comp__head"><h2 class="comp__name">Button</h2><span class="comp__tag">pintxo.css</span></header>
       <p class="comp__desc">Pintxo pill button. Neutral by default, <code>--primary</code> for the main action. Sizes <code>--s</code> 40px, <code>--m</code> 48px, <code>--l</code> 64px. Add <code>--trailing-icon</code> when an icon follows the label, <code>--block</code> for full width. The <code>disabled</code> attribute greys it.</p>
@@ -666,6 +666,29 @@
   &lt;img class="pintxo-snackbar__icon" src="icon-check-circle-24.svg" width="24" height="24" alt="" /&gt;
   &lt;p class="pintxo-snackbar__text"&gt;The unavailable item has been replaced&lt;/p&gt;
 &lt;/div&gt;</code></pre></details></figcaption>
+        </figure></div>
+    </section><section class="comp" id="progress-indicator">
+      <header class="comp__head"><h2 class="comp__name">Progress indicator</h2><span class="comp__tag">pintxo.css</span></header>
+      <p class="comp__desc">Native <code>&lt;progress&gt;</code> bar, from the Figma <code>barProgressIndicator</code>. Size <code>m</code> (4px, default) or <code>l</code> (8px); style positive (default), warning, critical or persistentLight (white, for dark surfaces); <code>data-animated="true"</code> adds the loading shimmer.</p>
+      <p class="comp__where">File: <code>shared-design-system/pintxo/pintxo.css</code></p>
+      <div class="demos"><figure class="demo">
+          <div class="demo__preview" style="width:240px"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="positive" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Medium (default), positive</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="positive" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="width:240px"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="l" data-style="positive" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Large, positive</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="l" data-style="positive" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="width:240px"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="warning" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Medium, warning</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="warning" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="width:240px"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="critical" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Medium, critical</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="critical" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="width:240px;background:#161617;padding:16px;box-sizing:content-box"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="persistentLight" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Persistent light (on dark)</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="m" data-style="persistentLight" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
+        </figure><figure class="demo">
+          <div class="demo__preview" style="width:240px"><progress class="pintxo-progress-indicator" value="40" max="100" data-size="l" data-style="positive" data-animated="true" aria-label="Progress"></progress></div>
+          <figcaption><span class="demo__label">Loading animation</span><details><summary>HTML</summary><pre><code>&lt;progress class="pintxo-progress-indicator" value="40" max="100" data-size="l" data-style="positive" data-animated="true" aria-label="Progress"&gt;&lt;/progress&gt;</code></pre></details></figcaption>
         </figure></div>
     </section></main>
 <script src="../shared-design-system/pintxo/modal-sheet.js"></script>

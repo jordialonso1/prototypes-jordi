@@ -137,7 +137,103 @@ window.CATALOG = {
    "price": 6.25,
    "image": "https://hnst-files.s3-eu-west-1.amazonaws.com/products/medium/f1938aad-54a6-4c0f-bafb-9eae2e2015ca.PNG",
    "requiredChoices": [],
-   "selected": []
+   "selected": [],
+   "customizations": [
+       {
+           "title": "Dame doble",
+           "min": 0,
+           "max": 5,
+           "options": [
+               {
+                   "name": "Extra Matcha",
+                   "price": 1.25
+               }
+           ]
+       },
+       {
+           "title": "Esto es la leche",
+           "min": 1,
+           "max": 1,
+           "options": [
+               {
+                   "name": "Vaca",
+                   "price": 0.0
+               },
+               {
+                   "name": "Avena",
+                   "price": 0.25
+               },
+               {
+                   "name": "Soja",
+                   "price": 0.25
+               },
+               {
+                   "name": "Almendra",
+                   "price": 0.25
+               },
+               {
+                   "name": "Alta Proteina Sin Lactosa",
+                   "price": 0.0
+               }
+           ]
+       },
+       {
+           "title": "Añade Proteina",
+           "min": 0,
+           "max": 5,
+           "options": [
+               {
+                   "name": "Extra Proteína Vegetal (25g)",
+                   "price": 1.45
+               }
+           ]
+       },
+       {
+           "title": "Añade Colágeno",
+           "min": 0,
+           "max": 5,
+           "options": [
+               {
+                   "name": "Colágeno",
+                   "price": 1.45
+               }
+           ]
+       },
+       {
+           "title": "Añade extra protein foam",
+           "min": 0,
+           "max": 5,
+           "options": [
+               {
+                   "name": "Protein Matcha Cold Foam",
+                   "price": 1.95
+               },
+               {
+                   "name": "Protein Cold Foam",
+                   "price": 1.95
+               }
+           ]
+       },
+       {
+           "title": "Añade un house-made flavour",
+           "min": 0,
+           "max": 99,
+           "options": [
+               {
+                   "name": "Vainilla",
+                   "price": 0.45
+               },
+               {
+                   "name": "Caramelo Salado",
+                   "price": 0.75
+               },
+               {
+                   "name": "Chocolate",
+                   "price": 0.45
+               }
+           ]
+       }
+   ]
   },
   "42247726041": {
    "id": "42247726041",

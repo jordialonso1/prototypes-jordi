@@ -315,6 +315,9 @@
     .item-row--oos .thumb::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(255, 255, 255, 0.57); }
     /* Explorations - Iteration 1: "Replace" secondary button, counter right next to it */
     .oos-replace { display: none; }
+    .row-review { display: none; }
+    [data-option='explorations-1'] .item-row--action .row-review { display: inline-flex; }
+    [data-option='explorations-1'] .item-row--action .item-row__footer { justify-content: flex-end; align-items: center; gap: var(--spacing-xs); }
     /* Explorations - Iteration 2: section with a carousel of unavailable items (Figma 135:10978) */
     .na-section { align-self: stretch; margin: 0 calc(-1 * var(--spacing-m)) var(--spacing-m); display: flex; flex-direction: column; }
     .na-section__curve { display: block; width: 100%; flex: none; }
@@ -348,6 +351,7 @@
     .item-row--oos .item-row__info > * , .item-row--oos .item-row__head * { color: var(--text-color-disabled); }
     .item-row--oos .item-row__flag { color: var(--text-color-critical); }
     .item-row--oos .item-row__name { font-weight: 500; }
+    [data-option^='explorations'] .item-row--oos .item-row__head .item-row__name { color: var(--text-color-primary); } /* Iterations 1 and 2: the title of an unavailable item is not disabled */
     .item-row__footer { display: flex; justify-content: flex-end; }
 
     /* ---- Upsell tiles ---- */
@@ -706,14 +710,21 @@
         if (!C) return;
         var P = C.products;
         var TILES = ['42320609711', '42333383578', '42320609716', '42374661323', '42287289486', '42247726007'];
+        function isExpl() { return (document.documentElement.dataset.option || '').indexOf('explorations') === 0; }
         function initialState() {
           return {
             regular: { items: [{ id: '42274330448', qty: 1 }, { id: '42336174195', qty: 1 }], tiles: TILES },
-            /* Fruit Matcha Latte: the milk it was ordered with is no longer available, so that
-               section comes back empty in the product view; the other choices are kept. */
-            cna:     { items: [{ id: '42247726041', qty: 1, missing: true, sel: {
-                '¿Qué probarás hoy?': ['Fresa'], 'Dame doble': ['Extra Matcha'], 'Esto es la leche': [],
-                'Añade extra protein foam': [], 'Añade un house-made flavour': ['Vainilla'] } }, { id: '42274330448', qty: 1 }], tiles: TILES },
+            /* Two products with unavailable customisations (same in every version): the latte has two (flavour and
+               milk), Black Sesame one (milk). Iteration 1 lists the sections (the product view walks through them);
+               Currently live only flags the product. */
+            cna:     { items: [
+                { id: '42247726041', qty: 1, missing: isExpl() ? ['¿Qué probarás hoy?', 'Esto es la leche'] : true, sel: {
+                  '¿Qué probarás hoy?': [], 'Dame doble': ['Extra Matcha'], 'Esto es la leche': [],
+                  'Añade extra protein foam': [], 'Añade un house-made flavour': ['Vainilla'] } },
+                { id: '42374661319', qty: 1, missing: isExpl() ? ['Esto es la leche'] : true, sel: {
+                  'Dame doble': [], 'Esto es la leche': [], 'Añade Proteina': [], 'Añade Colágeno': [],
+                  'Añade extra protein foam': [], 'Añade un house-made flavour': ['Caramelo Salado'] } },
+                { id: '42274330448', qty: 1 }], tiles: TILES },
             pna:     { items: [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], oos: '42359521787', oosMany: ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
           };
         }
@@ -740,7 +751,7 @@
         function row(it, compact) {
           var p = P[it.id];
           var info = it.missing
-            ? '<div class="item-row__warning pintxo-typography-body2"><img src="assets/icon-warning-critical.svg" width="16" height="14.6" alt="" /><p>Action required</p></div>'
+            ? '<div class="item-row__warning pintxo-typography-body2"><img src="assets/icon-warning-critical.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? 'Customization not available' : 'Action required') + '</p></div>'
             : itemDesc(it);
           var left = it.qty > 1
             ? '<button type="button" class="pintxo-counter__button" data-act="dec" aria-label="Remove one">' + icon('minus-24', 16) + '</button>'
@@ -753,7 +764,7 @@
             '<div class="item-row__footer"><div class="pintxo-counter">' + left +
             '<span class="pintxo-counter__label">' + it.qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more"' + (it.missing ? ' disabled' : '') + '>' + icon('plus-16', 16) + '</button>' +
-            '</div></div></article>';
+            '</div>' + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Review</button>' : '') + '</div></article>';
         }
         function oos(p) {
           return '<article class="item-row item-row--compact item-row--oos" data-id="' + p.id + '"><div class="item-row__body">' +
@@ -771,7 +782,6 @@
         var naCardH = 0;
         function isIter2() { return document.documentElement.dataset.option === 'explorations-2'; }
         function oosKey() { return isIter2() ? 'oosMany' : 'oos1'; }
-        function isExpl() { return (document.documentElement.dataset.option || '').indexOf('explorations') === 0; }
         /* Removes an unavailable item from whichever list the current option uses. */
         function dropOos(st, oid) {
           if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
@@ -881,7 +891,18 @@
           }
           if (id === 'cna') {
             var banner = el.querySelector('.pintxo-banner');
-            if (banner) banner.hidden = !anyMissing;
+            if (banner) {
+              banner.hidden = !anyMissing;
+              /* Iteration 1: critical banner. "Currently live" is never touched. */
+              var bStyle = isExpl() ? 'critical' : 'warning';
+              banner.dataset.style = bStyle;
+              var blob = banner.querySelector('.pintxo-icon-blob');
+              if (blob) blob.dataset.style = bStyle;
+              /* Iteration 1 copy; "Currently live" keeps its own. */
+              var bt = banner.querySelector('.pintxo-banner__title'), bd = banner.querySelector('.pintxo-banner__description');
+              if (bt) bt.textContent = !isExpl() ? 'Missing selections' : 'Customizations not available';
+              if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Review items to replace customizations';
+            }
           }
           el.querySelector('.footer__cta').disabled = !count || anyMissing;
         }
@@ -1050,7 +1071,8 @@
         document.getElementById('rs-close').addEventListener('click', closeSheet);
         sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
         function openProduct(it) {
-          frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {}));
+          frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
+            (isExpl() && Array.isArray(it.missing) ? '&miss=' + encodeURIComponent(JSON.stringify(it.missing)) : '');
           frame.hidden = false;
         }
         window.addEventListener('message', function (e) {
@@ -1066,10 +1088,49 @@
             return;
           }
           if (e.data.type === 'pv-confirm') {
+            var before = null;
             var it = STATE.cna.items.filter(function (i) { return i.id === e.data.id; })[0];
-            if (it) { it.sel = e.data.sel; delete it.missing; }
+            if (it) {
+              it.sel = e.data.sel; delete it.missing;
+              if (isExpl()) { /* Iteration 1: CNA products stay on top; the completed one goes right after the last pending one. */
+                var pend = STATE.cna.items.filter(function (i) { return i.missing; });
+                var rest = STATE.cna.items.filter(function (i) { return !i.missing && i !== it; });
+                var before = {};
+                [].forEach.call(document.querySelectorAll('.screen[data-screen="cna"] .item-row[data-id]'), function (r) { before[r.dataset.id] = r.getBoundingClientRect().top; });
+                STATE.cna.items = pend.concat([it], rest);
+              }
+            }
             closeProduct();
             render('cna');
+            var allDone = isExpl() && !STATE.cna.items.some(function (i) { return i.missing; });
+            if (allDone) { /* keep the banner for a moment so it can animate out */
+              var cnaBanner = document.querySelector('.screen[data-screen="cna"] .stack--end > .pintxo-banner');
+              if (cnaBanner) {
+                cnaBanner.hidden = false;
+                setTimeout(function () {
+                  collapseOut(cnaBanner);
+                  setTimeout(function () {
+                    cnaBanner.hidden = true;
+                    ['transition', 'height', 'opacity', 'overflow', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom'].forEach(function (k) { cnaBanner.style[k] = ''; });
+                  }, 450);
+                }, 250);
+              }
+              setTimeout(function () { showSnackbar('All customizations reviewed'); }, 500);
+            }
+            if (before) { /* the rows glide from where they were to the new order, once the cart is visible again */
+              var moved = [];
+              [].forEach.call(document.querySelectorAll('.screen[data-screen="cna"] .item-row[data-id]'), function (r) {
+                var dy = before[r.dataset.id] - r.getBoundingClientRect().top;
+                if (dy) { r.style.transition = 'none'; r.style.transform = 'translateY(' + dy + 'px)'; r.style.position = 'relative'; r.style.zIndex = r.dataset.id === it.id ? 2 : 1; moved.push(r); }
+              });
+              if (moved.length) {
+                void document.body.offsetHeight;
+                setTimeout(function () {
+                  moved.forEach(function (r) { r.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1)'; r.style.transform = ''; });
+                  setTimeout(function () { moved.forEach(function (r) { r.style.transition = r.style.position = r.style.zIndex = ''; }); }, 500);
+                }, 250);
+              }
+            }
           }
           if (e.data.type === 'sv-close') closeStore();
           if (e.data.type === 'sv-add') {
@@ -1100,7 +1161,11 @@
           if (e.data && e.data.type === 'reset-screen') resetVersion(e.data.screen);
         });
 
-        document.addEventListener('optionchange', function () { Object.keys(STATE).forEach(render); });
+        var cnaExpl = isExpl();
+        document.addEventListener('optionchange', function () {
+          if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
+          Object.keys(STATE).forEach(render);
+        });
 
         Object.keys(STATE).forEach(function (id) {
           var el = document.querySelector('.screen[data-screen="' + id + '"]');
