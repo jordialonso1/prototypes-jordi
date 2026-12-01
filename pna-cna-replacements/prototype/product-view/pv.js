@@ -139,10 +139,10 @@
       var cs = curSection(), lastOne = missOrder[missOrder.length - 1] === cs;
       document.getElementById('pv-confirm').textContent = missOrder.length === 1 || (lastOne && isFilled(cs)) ? 'Confirm changes' : 'Next';
     }
-    if (tag) { /* "X missing" (neutral); when nothing is missing, "All good" (positive) with a tick */
+    if (tag) { /* "X selections missing" (neutral); when nothing is missing, "All good" (positive) with a tick */
       var left = pending().length;
       tag.dataset.style = left ? 'neutral' : 'positive';
-      tag.innerHTML = left ? left + ' missing' : CHECK + 'All good';
+      tag.innerHTML = left ? left + (left === 1 ? ' selection' : ' selections') + ' missing' : CHECK + 'All good';
     }
   }
 
