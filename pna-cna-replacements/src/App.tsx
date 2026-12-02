@@ -42,7 +42,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
   }
   if (useCase === 'regular') return [{ screen: 'Cart', items: ['No changes: the regular cart is the same as in Currently live.'] }]
   if (useCase === 'both') {
-    const copy = 'Title “Some items and customizations are not available”, description “Please replace or remove them from your order.”'
+    const copy = 'Title “Some items need review”, description “Review or remove them from your order.”'
     const checkout =
       'Go to checkout keeps the “Customizations not available” sheet (the most restricting case) while anything is pending. Once only unavailable products are left it opens the PNA sheet (Continue without them / Review items); once only customizations are left it keeps the CNA sheet.'
     const fallback =
@@ -136,7 +136,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       {
         screen: 'Cart',
         items: [
-          'Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.',
+          'Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag and a Replace button.',
           'The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”',
           'The banner goes away with the last unavailable product.',
           checkout,
@@ -152,7 +152,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       items: [
         'A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.',
         'The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.',
-        'Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.',
+        'Cards are flagged “Not available” (not “Out of stock”), and pagination dots sit below the cards.',
         checkout,
         ...many,
       ],
@@ -310,13 +310,16 @@ export default function App() {
     const update = () => {
       const slot = slotRef.current
       if (!slot) return
-      const availableHeight =
-        window.innerHeight - slot.getBoundingClientRect().top - PAGE_BOTTOM_PADDING
-      /* Wide: two devices side by side next to the sidebar. Narrow: stacked, one device wide. */
-      const availableWidth =
-        window.innerWidth > 900
-          ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 48 - DEVICES_GAP) / 2
-          : window.innerWidth - PAGE_SIDE_PADDING * 2
+      /* Wide: two devices side by side next to the sidebar, fitted to the height left. Narrow: stacked, one device
+         wide, and the page scrolls, so the scale only depends on the width (it must not change while scrolling or
+         when the mobile browser bars show and hide). */
+      const wide = window.innerWidth > 900
+      const availableHeight = wide
+        ? window.innerHeight - slot.getBoundingClientRect().top - PAGE_BOTTOM_PADDING
+        : Infinity
+      const availableWidth = wide
+        ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 48 - DEVICES_GAP) / 2
+        : window.innerWidth - PAGE_SIDE_PADDING * 2
       const fit = Math.min(availableHeight / DEVICE_HEIGHT, availableWidth / DEVICE_WIDTH)
       setScale(Math.min(1, Math.max(MIN_SCALE, fit)))
     }
@@ -446,16 +449,9 @@ export default function App() {
               className="device"
               style={{ width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
             >
-              {useCase === 'both' && (
-                <div className="device__na">
-                  <p>Not defined today</p>
-                  <p>The app has no combined case for unavailable products and customizations.</p>
-                </div>
-              )}
               <iframe
                 ref={liveRef}
                 className="device__screen"
-                style={useCase === 'both' ? { display: 'none' } : undefined}
                 title="Cart prototype, Currently live"
                 src={PROTOTYPE_URL}
                 onLoad={() => {
@@ -506,6 +502,7 @@ export default function App() {
               <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
               <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
+            <span className="page__fab-label">Full screen</span>
           </button>
         </div>
       )}

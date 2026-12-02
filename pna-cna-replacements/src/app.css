@@ -128,26 +128,6 @@ body {
   box-shadow: 0 0 0 10px #202125, 0 0 0 11px var(--line), 0 24px 64px rgba(0, 0, 0, 0.35);
 }
 
-.device__na {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  padding: 32px;
-  text-align: center;
-  color: #6b6b6b;
-  font-size: 14px;
-  background: repeating-linear-gradient(135deg, #f4f4f4, #f4f4f4 12px, #efefef 12px, #efefef 24px);
-}
-.device__na p:first-child {
-  font-size: 16px;
-  font-weight: 700;
-  color: #333;
-}
-
 .device__screen {
   display: block;
   width: 100%;
@@ -360,9 +340,35 @@ body {
   display: none;
 }
 
+.page__fab-label {
+  display: none;
+}
+
 @media (hover: none) and (pointer: coarse) {
+  /* On a phone the button is a full-width bar at the bottom of the screen. */
+  .page__floating {
+    left: 16px;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
   .page__fab--fs {
-    display: grid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .page__fab-label {
+    display: inline;
+  }
+
+  .page {
+    padding-bottom: 96px;
   }
 
   .page__fab--qr,

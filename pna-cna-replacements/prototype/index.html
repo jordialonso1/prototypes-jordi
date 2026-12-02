@@ -372,7 +372,6 @@
     .item-row--oos .item-row__info > * , .item-row--oos .item-row__head * { color: var(--text-color-disabled); }
     .item-row--oos .item-row__flag { color: var(--text-color-critical); }
     .item-row--oos .item-row__name { font-weight: 500; }
-    [data-option^='explorations'] .item-row--oos .item-row__head .item-row__name { color: var(--text-color-primary); } /* Iterations 1 and 2: the title of an unavailable item is not disabled */
     .item-row__footer { display: flex; justify-content: flex-end; }
 
     /* ---- Similar stores carousel (store tiles as in the Food wall screen) ---- */
@@ -738,6 +737,15 @@
             </div>
           </div>
 
+          <!-- Currently live only: the CNA banner shows after the PNA one -->
+          <div class="pintxo-banner live-cna-banner" data-style="warning" role="status" hidden>
+            <span class="pintxo-icon-blob" data-style="warning" aria-hidden="true"></span>
+            <div class="pintxo-banner__content">
+              <p class="pintxo-banner__title">Missing selections</p>
+              <p class="pintxo-banner__description">Review before checkout</p>
+            </div>
+          </div>
+
           <article class="item-row item-row--compact">
             <div class="item-row__body">
               <div class="thumb"><img src="assets/item-plate.jpg" alt="" /></div>
@@ -999,7 +1007,7 @@
         /* PNA + CNA copy: both pending -> combined; only one left -> the copy of that case. */
         function bothCopy(st) {
           var n = (st[oosKey()] || []).length, c = st.items.filter(function (i) { return i.missing; }).length;
-          if (n && c) return { title: 'Some items and customizations are not available', sub: 'Please replace or remove them from your order.' };
+          if (n && c) return { title: 'Some items need review', sub: 'Review or remove them from your order.' };
           if (n) return { title: n + (n === 1 ? ' item is not available' : ' items are not available'), sub: 'Replace them with similar items. If you don’t, you won’t be charged for them.' };
           return { title: 'Customizations not available', sub: 'Review items to replace customizations' };
         }
@@ -1187,9 +1195,16 @@
           }
           if (id === 'both') {
             /* PNA + CNA: one critical banner (Iteration 1) or section (Iteration 2) that follows what is still pending. */
-            var bb = el.querySelector('.stack--end > .pintxo-banner');
+            var bb = el.querySelector('.stack--end > .pintxo-banner'), bb2 = el.querySelector('.stack--end > .live-cna-banner');
             ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { bb.style[k] = ''; }); /* left by the removal animation */
             var bc = bothCopy(st), pend = pendingLeft(st);
+            bb2.hidden = true;
+            if (!isExpl()) {
+              /* Currently live: today's PNA banner and today's CNA banner, one after the other. */
+              bc = { title: 'Some items are not available', sub: 'You won’t be charged for them' };
+              bb2.hidden = !anyMissing;
+              pend = st.oos ? 1 : 0;
+            }
             bb.dataset.style = 'critical';
             bb.querySelector('.pintxo-icon-blob').dataset.style = 'critical';
             bb.querySelector('.pintxo-banner__title').textContent = bc.title;
