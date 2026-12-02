@@ -360,9 +360,6 @@ export default function App() {
           <button type="button" className="page__reset" onClick={() => reset(useCase)}>
             Reset
           </button>
-          <button type="button" className="page__reset" onClick={enterFullscreen}>
-            Full screen
-          </button>
         </div>
         <div className="page__changes-side">{changesList}</div>
       </aside>
@@ -420,6 +417,21 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      {!fullscreen && (
+        <button
+          type="button"
+          className="page__fab"
+          onClick={enterFullscreen}
+          aria-label="Full screen"
+          title="Full screen"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
 
       <div className="page__changes-below">{changesList}</div>
     </main>
