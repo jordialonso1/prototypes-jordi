@@ -333,6 +333,7 @@ export default function App() {
               const next = e.target.value as UseCaseId
               setUseCase(next)
               post(next)
+              reset(next) /* changing the use case starts it from scratch, in both screens */
             }}
           >
             {USE_CASES.map((v) => (
