@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CNA/PNA '26 – Context slides</title>
+<style>
+  @font-face { font-family: 'Glovo Sans'; font-weight: 400; src: url('../prototype/_base/fonts/GlovoSans-Book.woff2') format('woff2'); }
+  @font-face { font-family: 'Glovo Sans'; font-weight: 500; src: url('../prototype/_base/fonts/GlovoSans-Medium.woff2') format('woff2'); }
+  @font-face { font-family: 'Glovo Sans'; font-weight: 700; src: url('../prototype/_base/fonts/GlovoSans-Bold.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #e5e5e8; overflow: hidden; }
+  body { font-family: 'Glovo Sans', -apple-system, 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* Two 16:9 slides (1920x1080, scaled to fit). Use ← / → or click the left/right half to move.
+     Trade Republic style: white, hairline dividers, one big bold headline per slide,
+     everything else regular/medium. Colour only on the metric arrows. */
+  .slide {
+    --muted: #5c5c61; --line: #dcdce0; --up: #00945f;
+    width: 1920px; height: 1080px; flex: none; display: none;
+    background: #fff; color: #000;
+    padding: 72px 120px 56px;
+    flex-direction: column; gap: 56px;
+    position: absolute; left: 50%; top: 50%; transform-origin: center;
+  }
+  .slide.is-active { display: flex; }
+  .eyebrow { font-size: 30px; color: var(--muted); }
+  h1 { font-size: 60px; line-height: 68px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+  h2 { font-size: 48px; line-height: 56px; font-weight: 500; color: #ff6a13; margin-top: 36px; letter-spacing: -0.01em; }
+
+  .list { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .row { flex: 1; border-top: 1px solid var(--line); padding: 44px 0; display: flex; gap: 40px; align-items: flex-start; min-height: 0; }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-size: 48px; line-height: 64px; color: var(--muted); min-width: 48px; }
+  h3 { font-size: 60px; line-height: 68px; font-weight: 500; letter-spacing: -0.01em; }
+  p { font-size: 40px; line-height: 52px; color: var(--muted); margin-top: 14px; }
+
+  .metric { display: block; padding: 28px 0; }
+  .metric h3 { font-size: 52px; line-height: 58px; }
+  .metric p { font-size: 34px; line-height: 42px; margin-top: 8px; }
+  .metric .dir { line-height: 58px; font-size: 34px; }
+  #s2 { gap: 48px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .dir { display: flex; align-items: center; gap: 12px; font-size: 40px; line-height: 68px; font-weight: 500; color: var(--up); white-space: nowrap; }
+  .dir i { font-style: normal; font-size: 52px; }
+  .subrow { display: flex; justify-content: space-between; align-items: baseline; gap: 40px; }
+  .subrow h2 { margin-top: 36px; }
+  .guard { font-size: 30px; line-height: 40px; color: var(--muted); }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 34px; color: var(--muted); }
+  .src { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; }
+  .proto { font-size: 30px; font-weight: 500; color: #fff; background: #000; text-decoration: none; padding: 14px 30px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<main class="slide is-active" id="s1">
+  <header>
+    <h1>Unnoticed missing items cost contacts, refunds and GMV</h1>
+    <h2>Problems to solve</h2>
+  </header>
+  <section class="list">
+    <div class="row"><div class="num">1</div><div>
+      <h3>Missing items go unnoticed</h3>
+      <p>A surprise after delivery that turns into contacts, refunds and compensation.</p></div></div>
+    <div class="row"><div class="num">2</div><div>
+      <h3>The Cart doesn't help fix it</h3>
+      <p>We're not guiding the user to replace products or customizations.</p></div></div>
+    <div class="row"><div class="num">3</div><div>
+      <h3>Large baskets hide the issue</h3>
+      <p>Hard to see which items are affected.</p></div></div>
+  </section>
+  <footer class="foot">
+    <span>CNA / PNA '26 &nbsp;·&nbsp; Sources: <a class="src" href="https://docs.google.com/document/d/1CzB1HcO8hmONFNCTT9isdKnAzZ4SolpRHVm4l7HBTzk/edit" target="_blank" rel="noopener">Design brief</a> · <a class="src" href="https://docs.google.com/document/d/1o5c7v0BxCKw2A7LnAxCKw8vP8Qgid-WXZFXMKm7TaQM/edit?tab=t.0" target="_blank" rel="noopener">PID</a></span>
+    <span>1 / 2</span>
+  </footer>
+</main>
+
+<main class="slide" id="s2">
+  <header>
+    <h1>Unnoticed missing items cost contacts, refunds and GMV</h1>
+    <div class="subrow"><h2>Metrics we want to impact</h2><div class="guard">Guardrails: Food Ads clicks and QC CM must not drop</div></div>
+  </header>
+  <section class="list">
+    <div class="row metric"><div class="head"><h3>Contacts</h3><div class="dir"><i>↓</i>Decrease</div></div>
+      <p>Already −2% with the persistent banner.</p></div>
+    <div class="row metric"><div class="head"><h3>Refunds &amp; compensation</h3><div class="dir"><i>↓</i>Decrease</div></div>
+      <p>Also −2% with that same banner.</p></div>
+    <div class="row metric"><div class="head"><h3>GMV not delivered</h3><div class="dir"><i>↓</i>Decrease</div></div>
+      <p>Today 5.4% of ordered value never arrives.</p></div>
+    <div class="row metric"><div class="head"><h3>Replacement adoption</h3><div class="dir"><i>↑</i>Increase</div></div>
+      <p>Items swapped in the Cart. Baseline TBD.</p></div>
+  </section>
+  <footer class="foot">
+    <span>CNA / PNA '26 &nbsp;·&nbsp; Sources: <a class="src" href="https://docs.google.com/document/d/1CzB1HcO8hmONFNCTT9isdKnAzZ4SolpRHVm4l7HBTzk/edit" target="_blank" rel="noopener">Design brief</a> · <a class="src" href="https://docs.google.com/document/d/1o5c7v0BxCKw2A7LnAxCKw8vP8Qgid-WXZFXMKm7TaQM/edit?tab=t.0" target="_blank" rel="noopener">PID</a></span>
+    <a class="proto" href="https://jordialonso1.github.io/prototypes-jordi/pna-cna-replacements/" target="_blank" rel="noopener">Open the prototype ↗</a>
+  </footer>
+</main>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    slides.forEach((s, n) => { s.classList.toggle('is-active', n === i); s.style.transform = `translate(-50%, -50%) scale(${k})`; });
+    history.replaceState(null, '', '#' + (i + 1));
+  };
+  const go = (d) => { i = Math.max(0, Math.min(slides.length - 1, i + d)); fit(); };
+  addEventListener('resize', fit);
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) go(-1);
+  });
+  addEventListener('click', (e) => { if (!e.target.closest('a')) go(e.clientX > innerWidth / 2 ? 1 : -1); });
+  fit();
+</script>
+</body>
+</html>
