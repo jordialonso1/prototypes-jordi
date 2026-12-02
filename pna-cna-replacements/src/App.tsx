@@ -80,6 +80,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
     ? [
         'A “Similar stores” carousel appears before “You might also like”.',
         'When every product is unavailable the copy is shortened to “Replace them with similar items?”.',
+        'Go to checkout stays enabled when every product is unavailable: it opens a sheet “All items are not available” (“Replace them to continue.”) with a Review items button.',
       ]
     : []
   const checkout = 'Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).'
