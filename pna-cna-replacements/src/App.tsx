@@ -179,10 +179,10 @@ export default function App() {
     )
   }, [])
 
+  /* "All products not available" applies to both screens (Currently live included). */
   const postMany = useCallback((value: boolean) => {
-    frameRef.current?.contentWindow?.postMessage(
-      { type: 'set-many', value },
-      window.location.origin,
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'set-many', value }, window.location.origin),
     )
   }, [])
 
@@ -417,6 +417,7 @@ export default function App() {
                     { type: 'goto-option', option: 'live' },
                     window.location.origin,
                   )
+                  postMany(manyPnas)
                   post(useCase)
                 }}
               />
