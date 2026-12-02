@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import QRCode from 'qrcode'
 
 const PROTOTYPE_URL = './prototype/index.html'
 const DEVICE_WIDTH = 390
@@ -6,17 +7,20 @@ const DEVICE_HEIGHT = 844
 const PAGE_BOTTOM_PADDING = 32
 const PAGE_SIDE_PADDING = 16
 const MIN_SCALE = 0.3
+const SIDEBAR_WIDTH = 280
+const DEVICES_GAP = 48
 
 /* What we are prototyping. "Currently live" is how the app behaves today; new
    design proposals get added here as further options and reuse the same screens,
    so stakeholders can compare them with the live behaviour. */
+const LIVE_LABEL = 'Currently live'
+/* "Currently live" is not a choice: it is always shown in the second screen, to the right, to compare against. */
 const OPTIONS = [
-  { id: 'live', label: 'Currently live' },
   { id: 'explorations-1', label: 'Explorations - Iteration 1' },
   { id: 'explorations-2', label: 'Explorations - Iteration 2' },
 ] as const
 
-type OptionId = (typeof OPTIONS)[number]['id']
+type OptionId = 'live' | (typeof OPTIONS)[number]['id']
 
 /* The use cases of the Cart screen that exist in the app today. */
 const USE_CASES = [
@@ -27,71 +31,94 @@ const USE_CASES = [
 
 type UseCaseId = (typeof USE_CASES)[number]['id']
 
-/* What each Version changes compared to "Currently live", for the Version + Use case being shown. */
-type Change = string | { text: string; bold: true }
-const bold = (text: string): Change => ({ text, bold: true })
+/* What each Version changes compared to "Currently live", for the Version + Use case being shown,
+   grouped by the screen that is affected (a divider per screen). */
+type ChangeGroup = { screen: string; items: string[] }
 
-function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Change[] {
+function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): ChangeGroup[] {
   if (option === 'live') {
-    return ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.']
+    return [{ screen: 'Cart', items: ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.'] }]
   }
-  if (useCase === 'regular') return ['No changes: the regular cart is the same as in Currently live.']
+  if (useCase === 'regular') return [{ screen: 'Cart', items: ['No changes: the regular cart is the same as in Currently live.'] }]
   if (useCase === 'cna') {
-    const flow = [
-      'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
-      'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
-      'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
-    ]
-    const checkout = [
-      bold('Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'),
-    ]
+    const productView: ChangeGroup = {
+      screen: 'Product view',
+      items: [
+        'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
+        'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
+        'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
+      ],
+    }
+    const checkout = 'Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'
     if (option === 'explorations-1') {
       return [
-        bold('Critical banner “Customizations not available” instead of the yellow “Missing selections”.'),
-        bold('Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.'),
-        bold('Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.'),
-        bold('When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.'),
-        ...checkout,
-        ...flow,
+        {
+          screen: 'Cart',
+          items: [
+            'Critical banner “Customizations not available” instead of the yellow “Missing selections”.',
+            'Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.',
+            'Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.',
+            'When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears; if the last ones are solved by removing the products, it says “All products are available”.',
+            checkout,
+          ],
+        },
+        productView,
       ]
     }
     return [
-      bold('A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.'),
-      bold('A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed”.'),
-      ...checkout,
-      ...flow,
+      {
+        screen: 'Cart',
+        items: [
+          'A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.',
+          'A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed” (“All products are available” if they were removed instead).',
+          checkout,
+        ],
+      },
+      productView,
     ]
   }
-  const checkout = bold('Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).')
-  const replaced = [
-    bold('The replacement sheet is titled “Select a replacement”, shows the unavailable product in its header and opens expanded with a 40px gap on top.'),
-    bold('After a replacement the snackbar offers Undo, which restores the cart.'),
-  ]
-  const copy = bold('When every product is unavailable the copy is shortened to “Replace them with similar items?”.')
   const many = manyPnas
     ? [
-        bold('A “Similar stores” carousel appears before “You might also like”.'),
-        copy,
+        'A “Similar stores” carousel appears before “You might also like”.',
+        'When every product is unavailable the copy is shortened to “Replace them with similar items?”.',
+        'Go to checkout stays enabled when every product is unavailable: it opens a sheet “All items are not available” (“Replace them to continue.”) with a Review items button.',
       ]
     : []
+  const checkout = 'Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).'
+  const replacement: ChangeGroup = {
+    screen: 'Replacement sheet',
+    items: [
+      'Replace opens the sheet, titled “Select a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
+      'After a replacement the snackbar offers Undo, which restores the cart. Once no unavailable product is left (replaced or removed) it says “All products are available”.',
+    ],
+  }
   if (option === 'explorations-1') {
     return [
-      bold('Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.'),
-      bold('The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”'),
-      bold('The banner goes away with the last unavailable product.'),
-      checkout,
-      'Replace opens the replacement sheet.',
-      ...replaced,
-      ...many,
+      {
+        screen: 'Cart',
+        items: [
+          'Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.',
+          'The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”',
+          'The banner goes away with the last unavailable product.',
+          checkout,
+          ...many,
+        ],
+      },
+      replacement,
     ]
   }
   return [
-    bold('A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.'),
-    bold('The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.'),
-    bold('Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.'),
-    checkout,
-    ...replaced,
-    ...many,
+    {
+      screen: 'Cart',
+      items: [
+        'A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.',
+        'The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.',
+        'Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.',
+        checkout,
+        ...many,
+      ],
+    },
+    replacement,
   ]
 }
 
@@ -122,19 +149,26 @@ function allWindows(win: Window, out: Window[] = []): Window[] {
    prototyped, the second the use case of the Cart screen it shows. */
 export default function App() {
   const frameRef = useRef<HTMLIFrameElement>(null)
+  const liveRef = useRef<HTMLIFrameElement>(null)
   const sideRef = useRef<HTMLElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
-  const [option, setOption] = useState<OptionId>('live')
+  const [option, setOption] = useState<OptionId>('explorations-1')
   const [useCase, setUseCase] = useState<UseCaseId>('regular')
   const [manyPnas, setManyPnas] = useState(false)
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
+  const [qr, setQr] = useState<string | null>(null) /* data URL of the QR for this page, while its popover is open */
 
+  const toggleQr = useCallback(() => {
+    if (qr) return setQr(null)
+    void QRCode.toDataURL(window.location.href, { margin: 1, width: 192 }).then(setQr)
+  }, [qr])
+
+  /* The use case drives both screens. */
   const post = useCallback((screen: UseCaseId) => {
-    frameRef.current?.contentWindow?.postMessage(
-      { type: 'goto-screen', screen },
-      window.location.origin,
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'goto-screen', screen }, window.location.origin),
     )
   }, [])
 
@@ -153,9 +187,8 @@ export default function App() {
   }, [])
 
   const reset = useCallback((screen: UseCaseId) => {
-    frameRef.current?.contentWindow?.postMessage(
-      { type: 'reset-screen', screen },
-      window.location.origin,
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'reset-screen', screen }, window.location.origin),
     )
   }, [])
 
@@ -240,7 +273,11 @@ export default function App() {
       if (!slot) return
       const availableHeight =
         window.innerHeight - slot.getBoundingClientRect().top - PAGE_BOTTOM_PADDING
-      const availableWidth = window.innerWidth - PAGE_SIDE_PADDING * 2
+      /* Wide: two devices side by side next to the sidebar. Narrow: stacked, one device wide. */
+      const availableWidth =
+        window.innerWidth > 900
+          ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 96 - DEVICES_GAP) / 2
+          : window.innerWidth - PAGE_SIDE_PADDING * 2
       const fit = Math.min(availableHeight / DEVICE_HEIGHT, availableWidth / DEVICE_WIDTH)
       setScale(Math.min(1, Math.max(MIN_SCALE, fit)))
     }
@@ -257,15 +294,18 @@ export default function App() {
   const changesList = (
     <section className="page__changes" aria-label="Changes compared to Currently live">
       <h2 className="page__changes-title">
-        {option === 'live' ? 'Currently live' : 'Changes vs Currently live'}
+        Changes vs Currently live
       </h2>
-      <ul>
-        {changesFor(option, useCase, manyPnas).map((c) => (
-          <li key={typeof c === 'string' ? c : c.text}>
-            {typeof c === 'string' ? c : <strong>{c.text}</strong>}
-          </li>
-        ))}
-      </ul>
+      {changesFor(option, useCase, manyPnas).map((g) => (
+        <div className="page__changes-group" key={g.screen}>
+          <h3 className="page__changes-screen">{g.screen}</h3>
+          <ul>
+            {g.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 
@@ -300,6 +340,7 @@ export default function App() {
               const next = e.target.value as UseCaseId
               setUseCase(next)
               post(next)
+              reset(next) /* changing the use case starts it from scratch, in both screens */
             }}
           >
             {USE_CASES.map((v) => (
@@ -309,7 +350,7 @@ export default function App() {
             ))}
           </select>
         </label>
-        {useCase === 'pna' && option !== 'live' && (
+        {useCase === 'pna' && (
           <label className="page__check">
             <input
               type="checkbox"
@@ -319,42 +360,108 @@ export default function App() {
                 postMany(e.target.checked)
               }}
             />
-            Many PNAs scenario
+            All products not available
           </label>
         )}
         <div className="page__actions">
           <button type="button" className="page__reset" onClick={() => reset(useCase)}>
             Reset
           </button>
-          <button type="button" className="page__reset" onClick={enterFullscreen}>
-            Full screen
-          </button>
         </div>
         <div className="page__changes-side">{changesList}</div>
       </aside>
-      <div
-        className={fullscreen ? 'device-slot device-slot--fs' : 'device-slot'}
-        ref={slotRef}
-        style={fullscreen ? undefined : { width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
-      >
-        <div
-          className={fullscreen ? 'device device--fs' : 'device'}
-          style={fullscreen ? undefined : { width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
-        >
-          <iframe
-            ref={frameRef}
-            className="device__screen"
-            title="Cart prototype"
-            src={PROTOTYPE_URL}
-            onLoad={() => {
-              postOption(option)
-              postMany(manyPnas)
-              post(useCase)
-            }}
-          />
+      <div className="devices">
+        <div className="device-col">
+          <p className="device-col__label">{OPTIONS.find((o) => o.id === option)?.label}</p>
+          <div
+            className={fullscreen ? 'device-slot device-slot--fs' : 'device-slot'}
+            ref={slotRef}
+            style={fullscreen ? undefined : { width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
+          >
+            <div
+              className={fullscreen ? 'device device--fs' : 'device'}
+              style={fullscreen ? undefined : { width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
+            >
+              <iframe
+                ref={frameRef}
+                className="device__screen"
+                title="Cart prototype, new iteration"
+                src={PROTOTYPE_URL}
+                onLoad={() => {
+                  postOption(option)
+                  postMany(manyPnas)
+                  post(useCase)
+                }}
+              />
+            </div>
+            {fullscreen && hint && <div className="fs-hint">Hold two fingers for 1 second to exit</div>}
+          </div>
         </div>
-        {fullscreen && hint && <div className="fs-hint">Hold two fingers for 1 second to exit</div>}
+        <div className="device-col" hidden={fullscreen}>
+          <p className="device-col__label">{LIVE_LABEL}</p>
+          <div
+            className="device-slot"
+            style={{ width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
+          >
+            <div
+              className="device"
+              style={{ width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
+            >
+              <iframe
+                ref={liveRef}
+                className="device__screen"
+                title="Cart prototype, Currently live"
+                src={PROTOTYPE_URL}
+                onLoad={() => {
+                  liveRef.current?.contentWindow?.postMessage(
+                    { type: 'goto-option', option: 'live' },
+                    window.location.origin,
+                  )
+                  post(useCase)
+                }}
+              />
+            </div>
+          </div>
+        </div>
       </div>
+
+      {!fullscreen && (
+        <div className="page__floating">
+          {qr && (
+            <div className="page__qr" role="dialog" aria-label="Open on your phone">
+              <img src={qr} width={192} height={192} alt="QR code of this page" />
+              <p>Scan to open this page on your phone</p>
+            </div>
+          )}
+          <button
+            type="button"
+            className="page__fab page__fab--qr"
+            onClick={toggleQr}
+            aria-label="Open on your phone (QR code)"
+            aria-expanded={!!qr}
+            title="Open on your phone"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="page__fab page__fab--fs"
+            onClick={enterFullscreen}
+            aria-label="Full screen"
+            title="Full screen"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      )}
 
       <div className="page__changes-below">{changesList}</div>
     </main>

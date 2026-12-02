@@ -7,7 +7,7 @@ body {
   height: 100svh;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 280px) auto; /* sidebar + device, left-aligned; centred again on large screens */
+  grid-template-columns: minmax(0, 280px) auto; /* sidebar + the two devices, left-aligned; centred again on large screens */
   justify-content: start;
   align-items: start;
   gap: 24px;
@@ -19,6 +19,12 @@ body {
 .page__side {
   grid-column: 1;
   min-width: 0;
+  /* Wide screens: the page does not scroll, so the sidebar (with the long change notes) scrolls on its own. */
+  max-height: calc(100svh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 8px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -89,8 +95,29 @@ body {
   background-color: var(--line);
 }
 
-.device-slot {
+.devices {
   grid-column: 2;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.device-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.device-col[hidden] {
+  display: none;
+}
+
+.device-col__label {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .device {
@@ -159,6 +186,8 @@ body {
   .page__side {
     grid-column: 1;
     align-items: center;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .page__header {
@@ -169,8 +198,10 @@ body {
     align-items: center;
   }
 
-  .device-slot {
+  .devices {
     grid-column: 1;
+    flex-direction: column;
+    align-items: center;
   }
 }
 
@@ -193,7 +224,7 @@ body {
 
 /* What the selected Version changes compared to Currently live: under the buttons on wide screens, below the device on narrow ones. */
 .page__changes {
-  max-width: 340px;
+  max-width: 100%; /* stays inside the 280px sidebar column, which scrolls */
   color: var(--text);
 }
 
@@ -238,5 +269,91 @@ body {
     display: block;
     grid-column: 1;
     width: min(358px, 100%);
+  }
+}
+
+/* One group per affected screen, with a divider above its title. */
+.page__changes-group {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.page__changes-screen {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Full screen: floating phone button, bottom right. */
+.page__floating {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.page__qr {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 224px;
+  padding: 16px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.1), 0 8px 32px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.page__qr img {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.page__qr p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.page__fab {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.page__fab:hover {
+  background: #2c2d2e;
+}
+
+/* Full screen is for testing on a phone: hidden on desktop. The QR is for opening the page on a phone: hidden on touch devices. */
+.page__fab--fs {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .page__fab--fs {
+    display: grid;
+  }
+
+  .page__fab--qr,
+  .page__qr {
+    display: none;
   }
 }
