@@ -27,6 +27,7 @@ const USE_CASES = [
   { id: 'regular', label: 'Regular cart' },
   { id: 'cna', label: 'Missing customisation (CNA)' },
   { id: 'pna', label: 'Out of stock (PNA)' },
+  { id: 'both', label: 'Out of stock + missing customisation (PNA + CNA)' },
 ] as const
 
 type UseCaseId = (typeof USE_CASES)[number]['id']
@@ -40,6 +41,43 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
     return [{ screen: 'Cart', items: ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.'] }]
   }
   if (useCase === 'regular') return [{ screen: 'Cart', items: ['No changes: the regular cart is the same as in Currently live.'] }]
+  if (useCase === 'both') {
+    const copy = 'Title “Some items and customizations are not available”, description “Please replace or remove them from your order.”'
+    const checkout =
+      'Go to checkout keeps the “Customizations not available” sheet (the most restricting case) while anything is pending. Once only unavailable products are left it opens the PNA sheet (Continue without them / Review items); once only customizations are left it keeps the CNA sheet.'
+    const fallback =
+      'As items are solved the copy follows what is left: only unavailable products → “N items are not available”; only customizations → “Customizations not available”; nothing left → it collapses and the snackbar says “All products are available”.'
+    const flows: ChangeGroup[] = [
+      {
+        screen: 'Replacement sheet',
+        items: ['Replace works as in the PNA use case (opens “Select a replacement”, Undo in the snackbar); the added product shows a green “Replacement” line with a tick.'],
+      },
+      {
+        screen: 'Product view',
+        items: ['Review works as in the CNA use case (walks through the missing customizations).'],
+      },
+    ]
+    return [
+      {
+        screen: 'Cart',
+        items:
+          option === 'explorations-1'
+            ? [
+                `Critical banner. ${copy}.`,
+                'Unavailable products (Replace) lead the list, followed by the products with customizations to review (Review).',
+                fallback,
+                checkout,
+              ]
+            : [
+                `Critical section with a carousel at the top. ${copy}.`,
+                'The carousel mixes “Not available” cards (Replace) and customization cards (Review); pagination dots below.',
+                fallback,
+                checkout,
+              ],
+      },
+      ...flows,
+    ]
+  }
   if (useCase === 'cna') {
     const productView: ChangeGroup = {
       screen: 'Product view',
@@ -89,6 +127,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
     screen: 'Replacement sheet',
     items: [
       'Replace opens the sheet, titled “Select a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
+      'A product added as a replacement shows a green “Replacement” line with a tick, like “Reviewed”.',
       'After a replacement the snackbar offers Undo, which restores the cart. Once no unavailable product is left (replaced or removed) it says “All products are available”.',
     ],
   }
@@ -407,9 +446,16 @@ export default function App() {
               className="device"
               style={{ width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
             >
+              {useCase === 'both' && (
+                <div className="device__na">
+                  <p>Not defined today</p>
+                  <p>The app has no combined case for unavailable products and customizations.</p>
+                </div>
+              )}
               <iframe
                 ref={liveRef}
                 className="device__screen"
+                style={useCase === 'both' ? { display: 'none' } : undefined}
                 title="Cart prototype, Currently live"
                 src={PROTOTYPE_URL}
                 onLoad={() => {
