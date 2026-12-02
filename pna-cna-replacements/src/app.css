@@ -263,3 +263,20 @@ body {
     width: min(358px, 100%);
   }
 }
+
+/* One group per affected screen, with a divider above its title. */
+.page__changes-group {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.page__changes-screen {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}

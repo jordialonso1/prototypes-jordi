@@ -30,71 +30,93 @@ const USE_CASES = [
 
 type UseCaseId = (typeof USE_CASES)[number]['id']
 
-/* What each Version changes compared to "Currently live", for the Version + Use case being shown. */
-type Change = string | { text: string; bold: true }
-const bold = (text: string): Change => ({ text, bold: true })
+/* What each Version changes compared to "Currently live", for the Version + Use case being shown,
+   grouped by the screen that is affected (a divider per screen). */
+type ChangeGroup = { screen: string; items: string[] }
 
-function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Change[] {
+function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): ChangeGroup[] {
   if (option === 'live') {
-    return ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.']
+    return [{ screen: 'Cart', items: ['Reference: how the app behaves today. Nothing is changed here, so use it to audit the current design.'] }]
   }
-  if (useCase === 'regular') return ['No changes: the regular cart is the same as in Currently live.']
+  if (useCase === 'regular') return [{ screen: 'Cart', items: ['No changes: the regular cart is the same as in Currently live.'] }]
   if (useCase === 'cna') {
-    const flow = [
-      'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
-      'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
-      'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
-    ]
-    const checkout = [
-      bold('Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'),
-    ]
+    const productView: ChangeGroup = {
+      screen: 'Product view',
+      items: [
+        'Review opens the product view on the first unavailable customization (scrolls there smoothly).',
+        'Picking an option scrolls on to the next missing one; the button says “Next” and shows the missing section in critical if it is empty.',
+        'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
+      ],
+    }
+    const checkout = 'Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'
     if (option === 'explorations-1') {
       return [
-        bold('Critical banner “Customizations not available” instead of the yellow “Missing selections”.'),
-        bold('Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.'),
-        bold('Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.'),
-        bold('When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.'),
-        ...checkout,
-        ...flow,
+        {
+          screen: 'Cart',
+          items: [
+            'Critical banner “Customizations not available” instead of the yellow “Missing selections”.',
+            'Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.',
+            'Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.',
+            'When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.',
+            checkout,
+          ],
+        },
+        productView,
       ]
     }
     return [
-      bold('A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.'),
-      bold('A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed”.'),
-      ...checkout,
-      ...flow,
+      {
+        screen: 'Cart',
+        items: [
+          'A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.',
+          'A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed”.',
+          checkout,
+        ],
+      },
+      productView,
     ]
   }
-  const checkout = bold('Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).')
-  const replaced = [
-    bold('The replacement sheet is titled “Select a replacement”, shows the unavailable product in its header and opens expanded with a 40px gap on top.'),
-    bold('After a replacement the snackbar offers Undo, which restores the cart.'),
-  ]
-  const copy = bold('When every product is unavailable the copy is shortened to “Replace them with similar items?”.')
   const many = manyPnas
     ? [
-        bold('A “Similar stores” carousel appears before “You might also like”.'),
-        copy,
+        'A “Similar stores” carousel appears before “You might also like”.',
+        'When every product is unavailable the copy is shortened to “Replace them with similar items?”.',
       ]
     : []
+  const checkout = 'Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).'
+  const replacement: ChangeGroup = {
+    screen: 'Replacement sheet',
+    items: [
+      'Replace opens the sheet, titled “Select a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
+      'After a replacement the snackbar offers Undo, which restores the cart.',
+    ],
+  }
   if (option === 'explorations-1') {
     return [
-      bold('Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.'),
-      bold('The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”'),
-      bold('The banner goes away with the last unavailable product.'),
-      checkout,
-      'Replace opens the replacement sheet.',
-      ...replaced,
-      ...many,
+      {
+        screen: 'Cart',
+        items: [
+          'Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag, a primary-colour title and a Replace button.',
+          'The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”',
+          'The banner goes away with the last unavailable product.',
+          checkout,
+          ...many,
+        ],
+      },
+      replacement,
     ]
   }
   return [
-    bold('A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.'),
-    bold('The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.'),
-    bold('Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.'),
-    checkout,
-    ...replaced,
-    ...many,
+    {
+      screen: 'Cart',
+      items: [
+        'A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.',
+        'The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.',
+        'Cards are flagged “Not available” (not “Out of stock”), their titles use the primary text colour, and pagination dots sit below the cards.',
+        checkout,
+        ...many,
+      ],
+    },
+    replacement,
   ]
 }
 
@@ -266,13 +288,16 @@ export default function App() {
       <h2 className="page__changes-title">
         Changes vs Currently live
       </h2>
-      <ul>
-        {changesFor(option, useCase, manyPnas).map((c) => (
-          <li key={typeof c === 'string' ? c : c.text}>
-            {typeof c === 'string' ? c : <strong>{c.text}</strong>}
-          </li>
-        ))}
-      </ul>
+      {changesFor(option, useCase, manyPnas).map((g) => (
+        <div className="page__changes-group" key={g.screen}>
+          <h3 className="page__changes-screen">{g.screen}</h3>
+          <ul>
+            {g.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 
