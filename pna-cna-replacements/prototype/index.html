@@ -1342,7 +1342,7 @@
                   render('cna');
                   var nr = document.querySelector('.screen[data-screen="cna"] .item-row[data-id="' + it.id + '"]');
                   if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity .4s ease, transform .4s ease'; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 450); } /* fades in from the top */
-                  if (!pend2.length) setTimeout(function () { showSnackbar(isExpl() ? ALL_OK : 'All customizations reviewed'); }, 150);
+                  if (!pend2.length) setTimeout(function () { showSnackbar('All customizations reviewed'); }, 150);
                 }, 400);
               }, 250);
               return;
@@ -1372,7 +1372,7 @@
                   }, 450);
                 }, 250);
               }
-              setTimeout(function () { showSnackbar(isExpl() ? ALL_OK : 'All customizations reviewed'); }, 500);
+              setTimeout(function () { showSnackbar('All customizations reviewed'); }, 500);
             }
             if (before) { /* the rows glide from where they were to the new order, once the cart is visible again */
               var moved = [];
