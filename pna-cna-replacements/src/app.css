@@ -341,3 +341,11 @@ body {
 .page__fab:hover {
   background: #2c2d2e;
 }
+
+/* The QR is for opening the page on a phone: not needed on a touch device. */
+@media (hover: none) and (pointer: coarse) {
+  .page__fab--qr,
+  .page__qr {
+    display: none;
+  }
+}

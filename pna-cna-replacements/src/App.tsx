@@ -435,7 +435,7 @@ export default function App() {
           )}
           <button
             type="button"
-            className="page__fab"
+            className="page__fab page__fab--qr"
             onClick={toggleQr}
             aria-label="Open on your phone (QR code)"
             aria-expanded={!!qr}
