@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import QRCode from 'qrcode'
 
 const PROTOTYPE_URL = './prototype/index.html'
 const DEVICE_WIDTH = 390
@@ -157,6 +158,12 @@ export default function App() {
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
+  const [qr, setQr] = useState<string | null>(null) /* data URL of the QR for this page, while its popover is open */
+
+  const toggleQr = useCallback(() => {
+    if (qr) return setQr(null)
+    void QRCode.toDataURL(window.location.href, { margin: 1, width: 192 }).then(setQr)
+  }, [qr])
 
   /* The use case drives both screens. */
   const post = useCallback((screen: UseCaseId) => {
@@ -419,18 +426,41 @@ export default function App() {
       </div>
 
       {!fullscreen && (
-        <button
-          type="button"
-          className="page__fab"
-          onClick={enterFullscreen}
-          aria-label="Full screen"
-          title="Full screen"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
-        </button>
+        <div className="page__floating">
+          {qr && (
+            <div className="page__qr" role="dialog" aria-label="Open on your phone">
+              <img src={qr} width={192} height={192} alt="QR code of this page" />
+              <p>Scan to open this page on your phone</p>
+            </div>
+          )}
+          <button
+            type="button"
+            className="page__fab"
+            onClick={toggleQr}
+            aria-label="Open on your phone (QR code)"
+            aria-expanded={!!qr}
+            title="Open on your phone"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="page__fab"
+            onClick={enterFullscreen}
+            aria-label="Full screen"
+            title="Full screen"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
       )}
 
       <div className="page__changes-below">{changesList}</div>
