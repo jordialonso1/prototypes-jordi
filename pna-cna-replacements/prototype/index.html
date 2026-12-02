@@ -293,6 +293,7 @@
     .snackbar__text { flex: 1; min-width: 0; }
     .snackbar__action { flex: none; margin-left: auto; padding: 0 12px; box-sizing: border-box; background: var(--background-color-primary); border: 1px solid var(--border-color-primary); } /* small Pintxo button, floating style (white with a border), as in the Figma snackbar */
     .snackbar__action[hidden] { display: none; }
+    .stack[hidden], .stack > .pintxo-button[hidden] { display: none; }
     .msheet { z-index: 15; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .msheet.is-open { opacity: 1; pointer-events: auto; }
     .msheet[hidden] { display: none; }
@@ -803,7 +804,7 @@
                   'Dame doble': [], 'Esto es la leche': [], 'Añade Proteina': [], 'Añade Colágeno': [],
                   'Añade extra protein foam': [], 'Añade un house-made flavour': ['Caramelo Salado'] } },
                 { id: '42274330448', qty: 1 }], tiles: TILES },
-            pna:     { items: manyOn() ? [] : [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], /* Many PNAs scenario: only unavailable products in the cart */ oos: '42359521787', oosMany: manyOn() ? ['42359521787', '42336174195'] : ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
+            pna:     { items: allNaOn() ? [] : [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], /* Many PNAs scenario: only unavailable products in the cart */ oos: '42359521787', oosMany: manyOn() ? ['42359521787', '42336174195'] : ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
           };
         }
         var STATE = initialState();
@@ -871,6 +872,8 @@
           else st.oos = null;
         }
         /* Many PNAs scenario (Explorations only): only two unavailable items, no other product in the cart, and a "Similar stores" carousel. */
+        /* "All products not available": the cart only has unavailable products (every version). */
+        function allNaOn() { return document.documentElement.dataset.many === 'true'; }
         function manyOn() { return isExpl() && document.documentElement.dataset.many === 'true'; }
         /* Store tiles follow the Figma storeTile (155:12464); photos are real products of each store (Glovo catalog). Ratings, fees and times are placeholders. */
         var SIMILAR = [
@@ -986,6 +989,10 @@
           sub.querySelector('.count').textContent = count + (count === 1 ? ' product from' : ' products from');
           sub.querySelector('a').textContent = C.store;
           addBtn.disabled = false;
+          /* Currently live, all products unavailable (Figma 31:10779): only the out-of-stock section, no add more / tiles. */
+          var liveAll = id === 'pna' && !isExpl() && allNaOn();
+          addBtn.hidden = liveAll;
+          el.querySelector('.tiles').closest('.stack').hidden = liveAll;
           var o = el.querySelector('.stack:not(.stack--end) .item-row--oos');
           if (o) {
             var inList = document.documentElement.dataset.option === 'explorations-1';
@@ -1409,10 +1416,10 @@
         });
 
         var cnaExpl = isExpl();
-        var lastMany = manyOn();
-        function refreshPna() { var f = initialState().pna; STATE.pna.items = f.items; STATE.pna.oos1 = f.oos1; STATE.pna.oosMany = f.oosMany; naCardH = 0; }
+        var lastMany = allNaOn();
+        function refreshPna() { var f = initialState().pna; STATE.pna.items = f.items; STATE.pna.oos = f.oos; STATE.pna.oos1 = f.oos1; STATE.pna.oosMany = f.oosMany; naCardH = 0; }
         document.addEventListener('optionchange', function () {
-          if (manyOn() !== lastMany) { lastMany = manyOn(); refreshPna(); }
+          if (allNaOn() !== lastMany) { lastMany = allNaOn(); refreshPna(); }
           if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
           Object.keys(STATE).forEach(render);
         });
