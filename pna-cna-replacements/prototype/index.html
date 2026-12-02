@@ -749,7 +749,7 @@
           <h2 class="pintxo-modal-sheet__title" id="cs-title">Customizations not available</h2>
         </div>
         <div class="pintxo-modal-sheet__body">
-          <p class="pintxo-modal-sheet__description">You need to review some items and replace customizations not available.</p>
+          <p class="pintxo-modal-sheet__description" id="cs-body">You need to review some items and replace customizations not available.</p>
         </div>
         <div class="pintxo-modal-sheet__footer">
           <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="cs-review">Review items</button>
@@ -1063,7 +1063,7 @@
               if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Review items to replace customizations';
             }
           }
-          el.querySelector('.footer__cta').disabled = !count || (anyMissing && !(id === 'cna' && isExpl())); /* Iterations: enabled, a modal asks to review first */
+          el.querySelector('.footer__cta').disabled = (!count && !(id === 'pna' && isExpl() && (st[oosKey()] || []).length)) || (anyMissing && !(id === 'cna' && isExpl())); /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
           bindPagination(el);
         }
 
@@ -1260,7 +1260,9 @@
         }
         var csSheet = document.getElementById('cna-sheet');
         function closeCs() { csSheet.classList.remove('is-open'); setTimeout(function () { if (!csSheet.classList.contains('is-open')) csSheet.hidden = true; }, 200); }
-        function openCs() {
+        function openCs(title, body) {
+          document.getElementById('cs-title').textContent = title;
+          document.getElementById('cs-body').textContent = body;
           csSheet.hidden = false;
           requestAnimationFrame(function () { requestAnimationFrame(function () { csSheet.classList.add('is-open'); }); });
         }
@@ -1276,8 +1278,9 @@
           if (!cta || cta.disabled) return;
           var sid = cta.closest('.screen').dataset.screen;
           var n = sid === 'pna' && isExpl() ? (STATE.pna[oosKey()] || []).length : 0;
-          if (n) openUs(n);
-          else if (sid === 'cna' && isExpl() && STATE.cna.items.some(function (i) { return i.missing; })) openCs();
+          if (n && !STATE.pna.items.length) openCs('All items are not available', 'Replace them to continue.');
+          else if (n) openUs(n);
+          else if (sid === 'cna' && isExpl() && STATE.cna.items.some(function (i) { return i.missing; })) openCs('Customizations not available', 'You need to review some items and replace customizations not available.');
           else openCheckout();
         });
         var rsList = document.getElementById('rs-list');
