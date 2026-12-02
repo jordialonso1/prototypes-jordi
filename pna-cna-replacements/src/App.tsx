@@ -6,17 +6,20 @@ const DEVICE_HEIGHT = 844
 const PAGE_BOTTOM_PADDING = 32
 const PAGE_SIDE_PADDING = 16
 const MIN_SCALE = 0.3
+const SIDEBAR_WIDTH = 280
+const DEVICES_GAP = 48
 
 /* What we are prototyping. "Currently live" is how the app behaves today; new
    design proposals get added here as further options and reuse the same screens,
    so stakeholders can compare them with the live behaviour. */
+const LIVE_LABEL = 'Currently live'
+/* "Currently live" is not a choice: it is always shown in the second screen, to the right, to compare against. */
 const OPTIONS = [
-  { id: 'live', label: 'Currently live' },
   { id: 'explorations-1', label: 'Explorations - Iteration 1' },
   { id: 'explorations-2', label: 'Explorations - Iteration 2' },
 ] as const
 
-type OptionId = (typeof OPTIONS)[number]['id']
+type OptionId = 'live' | (typeof OPTIONS)[number]['id']
 
 /* The use cases of the Cart screen that exist in the app today. */
 const USE_CASES = [
@@ -122,19 +125,20 @@ function allWindows(win: Window, out: Window[] = []): Window[] {
    prototyped, the second the use case of the Cart screen it shows. */
 export default function App() {
   const frameRef = useRef<HTMLIFrameElement>(null)
+  const liveRef = useRef<HTMLIFrameElement>(null)
   const sideRef = useRef<HTMLElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
-  const [option, setOption] = useState<OptionId>('live')
+  const [option, setOption] = useState<OptionId>('explorations-1')
   const [useCase, setUseCase] = useState<UseCaseId>('regular')
   const [manyPnas, setManyPnas] = useState(false)
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
 
+  /* The use case drives both screens. */
   const post = useCallback((screen: UseCaseId) => {
-    frameRef.current?.contentWindow?.postMessage(
-      { type: 'goto-screen', screen },
-      window.location.origin,
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'goto-screen', screen }, window.location.origin),
     )
   }, [])
 
@@ -153,9 +157,8 @@ export default function App() {
   }, [])
 
   const reset = useCallback((screen: UseCaseId) => {
-    frameRef.current?.contentWindow?.postMessage(
-      { type: 'reset-screen', screen },
-      window.location.origin,
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'reset-screen', screen }, window.location.origin),
     )
   }, [])
 
@@ -240,7 +243,11 @@ export default function App() {
       if (!slot) return
       const availableHeight =
         window.innerHeight - slot.getBoundingClientRect().top - PAGE_BOTTOM_PADDING
-      const availableWidth = window.innerWidth - PAGE_SIDE_PADDING * 2
+      /* Wide: two devices side by side next to the sidebar. Narrow: stacked, one device wide. */
+      const availableWidth =
+        window.innerWidth > 900
+          ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 96 - DEVICES_GAP) / 2
+          : window.innerWidth - PAGE_SIDE_PADDING * 2
       const fit = Math.min(availableHeight / DEVICE_HEIGHT, availableWidth / DEVICE_WIDTH)
       setScale(Math.min(1, Math.max(MIN_SCALE, fit)))
     }
@@ -257,7 +264,7 @@ export default function App() {
   const changesList = (
     <section className="page__changes" aria-label="Changes compared to Currently live">
       <h2 className="page__changes-title">
-        {option === 'live' ? 'Currently live' : 'Changes vs Currently live'}
+        Changes vs Currently live
       </h2>
       <ul>
         {changesFor(option, useCase, manyPnas).map((c) => (
@@ -309,7 +316,7 @@ export default function App() {
             ))}
           </select>
         </label>
-        {useCase === 'pna' && option !== 'live' && (
+        {useCase === 'pna' && (
           <label className="page__check">
             <input
               type="checkbox"
@@ -332,28 +339,59 @@ export default function App() {
         </div>
         <div className="page__changes-side">{changesList}</div>
       </aside>
-      <div
-        className={fullscreen ? 'device-slot device-slot--fs' : 'device-slot'}
-        ref={slotRef}
-        style={fullscreen ? undefined : { width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
-      >
-        <div
-          className={fullscreen ? 'device device--fs' : 'device'}
-          style={fullscreen ? undefined : { width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
-        >
-          <iframe
-            ref={frameRef}
-            className="device__screen"
-            title="Cart prototype"
-            src={PROTOTYPE_URL}
-            onLoad={() => {
-              postOption(option)
-              postMany(manyPnas)
-              post(useCase)
-            }}
-          />
+      <div className="devices">
+        <div className="device-col">
+          <p className="device-col__label">{OPTIONS.find((o) => o.id === option)?.label}</p>
+          <div
+            className={fullscreen ? 'device-slot device-slot--fs' : 'device-slot'}
+            ref={slotRef}
+            style={fullscreen ? undefined : { width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
+          >
+            <div
+              className={fullscreen ? 'device device--fs' : 'device'}
+              style={fullscreen ? undefined : { width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
+            >
+              <iframe
+                ref={frameRef}
+                className="device__screen"
+                title="Cart prototype, new iteration"
+                src={PROTOTYPE_URL}
+                onLoad={() => {
+                  postOption(option)
+                  postMany(manyPnas)
+                  post(useCase)
+                }}
+              />
+            </div>
+            {fullscreen && hint && <div className="fs-hint">Hold two fingers for 1 second to exit</div>}
+          </div>
         </div>
-        {fullscreen && hint && <div className="fs-hint">Hold two fingers for 1 second to exit</div>}
+        <div className="device-col" hidden={fullscreen}>
+          <p className="device-col__label">{LIVE_LABEL}</p>
+          <div
+            className="device-slot"
+            style={{ width: DEVICE_WIDTH * scale, height: DEVICE_HEIGHT * scale }}
+          >
+            <div
+              className="device"
+              style={{ width: DEVICE_WIDTH, height: DEVICE_HEIGHT, transform: `scale(${scale})` }}
+            >
+              <iframe
+                ref={liveRef}
+                className="device__screen"
+                title="Cart prototype, Currently live"
+                src={PROTOTYPE_URL}
+                onLoad={() => {
+                  liveRef.current?.contentWindow?.postMessage(
+                    { type: 'goto-option', option: 'live' },
+                    window.location.origin,
+                  )
+                  post(useCase)
+                }}
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="page__changes-below">{changesList}</div>
