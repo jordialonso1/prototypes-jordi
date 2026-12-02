@@ -1061,6 +1061,7 @@
           } else if (id === 'cna') {
             var banner = el.querySelector('.pintxo-banner');
             if (banner) {
+              ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { banner.style[k] = ''; }); /* left by the removal animation */
               banner.hidden = !anyMissing;
               /* Iteration 1: critical banner. "Currently live" is never touched. */
               var bStyle = isExpl() ? 'critical' : 'warning';
@@ -1449,6 +1450,23 @@
             if (!b || b.disabled) return;
             var article = b.closest('[data-id]');
             var act = b.dataset.act;
+            if (act === 'dec' && id === 'cna' && isExpl() && !isIter2()) {
+              /* Iteration 1: removing a product that needs review eases out; the last one also takes the banner and confirms with the snackbar. */
+              var rem = st.items.filter(function (i) { return i.id === article.dataset.id; })[0];
+              if (rem && rem.missing && rem.qty < 2) {
+                if (article.dataset.leaving) return;
+                article.dataset.leaving = '1';
+                var lastPending = st.items.filter(function (i) { return i.missing; }).length === 1;
+                collapseOut(article);
+                if (lastPending) { var cbn = el.querySelector('.stack--end > .pintxo-banner'); if (cbn) collapseOut(cbn); }
+                setTimeout(function () {
+                  st.items.splice(st.items.indexOf(rem), 1);
+                  render(id);
+                  if (lastPending) setTimeout(function () { showSnackbar(ALL_OK); }, 150);
+                }, 400);
+                return;
+              }
+            }
             if (act === 'inc' || act === 'dec') {
               var it = st.items.filter(function (i) { return i.id === article.dataset.id; })[0];
               if (!it) return;
