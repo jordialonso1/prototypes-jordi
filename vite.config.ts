@@ -20,6 +20,7 @@ const udsSrc = '/Users/jordi/claude-projects/uds-react/src'
 const staticDirs = [
   'ai-label-prototype/prototype',
   'pna-cna-replacements/prototype',
+  'pna-cna-replacements/context-slide',
   // Shared CSS linked by static prototypes (../../shared-design-system/pintxo/pintxo.css).
   'shared-design-system/pintxo',
   'component-library',
