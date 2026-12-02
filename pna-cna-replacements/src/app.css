@@ -19,6 +19,12 @@ body {
 .page__side {
   grid-column: 1;
   min-width: 0;
+  /* Wide screens: the page does not scroll, so the sidebar (with the long change notes) scrolls on its own. */
+  max-height: calc(100svh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 8px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -180,6 +186,8 @@ body {
   .page__side {
     grid-column: 1;
     align-items: center;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .page__header {
@@ -216,7 +224,7 @@ body {
 
 /* What the selected Version changes compared to Currently live: under the buttons on wide screens, below the device on narrow ones. */
 .page__changes {
-  max-width: 340px;
+  max-width: 100%; /* stays inside the 280px sidebar column, which scrolls */
   color: var(--text);
 }
 
