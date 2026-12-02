@@ -57,7 +57,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
             'Critical banner “Customizations not available” instead of the yellow “Missing selections”.',
             'Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.',
             'Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.',
-            'When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears.',
+            'When the last one is reviewed, the banner collapses and the snackbar “All products are available” appears.',
             checkout,
           ],
         },
@@ -69,7 +69,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         screen: 'Cart',
         items: [
           'A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.',
-          'A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed”.',
+          'A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All products are available”.',
           checkout,
         ],
       },
@@ -88,7 +88,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
     screen: 'Replacement sheet',
     items: [
       'Replace opens the sheet, titled “Select a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
-      'After a replacement the snackbar offers Undo, which restores the cart.',
+      'After a replacement the snackbar offers Undo, which restores the cart. Once no unavailable product is left (replaced or removed) it says “All products are available”.',
     ],
   }
   if (option === 'explorations-1') {

@@ -867,6 +867,9 @@
         function isIter2() { return document.documentElement.dataset.option === 'explorations-2'; }
         function oosKey() { return isIter2() ? 'oosMany' : 'oos1'; }
         /* Removes an unavailable item from whichever list the current option uses. */
+        /* Explorations: once nothing is left to solve (PNA or CNA), the snackbar says so. */
+        var ALL_OK = 'All products are available';
+        function naLeft(st) { return isExpl() ? (st[oosKey()] || []).length : (st.oos ? 1 : 0); }
         function dropOos(st, oid) {
           if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
           else st.oos = null;
@@ -1201,7 +1204,7 @@
               });
               render(sid);
               setTimeout(function () {
-                showSnackbar('The unavailable item has been replaced', isExpl() ? function () {
+                showSnackbar(isExpl() && !naLeft(st) ? ALL_OK : 'The unavailable item has been replaced', isExpl() ? function () {
                   var o = JSON.parse(snap); st.items = o.items; st.oos = o.oos; st.oosMany = o.oosMany; st.oos1 = o.oos1;
                   render(sid);
                 } : null);
@@ -1339,7 +1342,7 @@
                   render('cna');
                   var nr = document.querySelector('.screen[data-screen="cna"] .item-row[data-id="' + it.id + '"]');
                   if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity .4s ease, transform .4s ease'; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 450); } /* fades in from the top */
-                  if (!pend2.length) setTimeout(function () { showSnackbar('All customizations reviewed'); }, 150);
+                  if (!pend2.length) setTimeout(function () { showSnackbar(isExpl() ? ALL_OK : 'All customizations reviewed'); }, 150);
                 }, 400);
               }, 250);
               return;
@@ -1369,7 +1372,7 @@
                   }, 450);
                 }, 250);
               }
-              setTimeout(function () { showSnackbar('All customizations reviewed'); }, 500);
+              setTimeout(function () { showSnackbar(isExpl() ? ALL_OK : 'All customizations reviewed'); }, 500);
             }
             if (before) { /* the rows glide from where they were to the new order, once the cart is visible again */
               var moved = [];
@@ -1459,13 +1462,13 @@
               if (!cardEl || cardEl.dataset.leaving) return;
               cardEl.dataset.leaving = '1';
               collapseOut(leaving(cardEl));
-              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); }, 400);
+              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); if (isExpl() && !st.items.some(function (i) { return i.missing; })) setTimeout(function () { showSnackbar(ALL_OK); }, 150); }, 400);
               return;
             } else if (act === 'oos-remove') {
               if (article.dataset.leaving) return;
               article.dataset.leaving = '1';
               leave(article, st);
-              setTimeout(function () { dropOos(st, article.dataset.id); render(id); }, 400);
+              setTimeout(function () { dropOos(st, article.dataset.id); render(id); if (isExpl() && !naLeft(st)) setTimeout(function () { showSnackbar(ALL_OK); }, 150); }, 400);
               return;
             } else if (act === 'tile-add') {
               addItem(st, article.dataset.id);
