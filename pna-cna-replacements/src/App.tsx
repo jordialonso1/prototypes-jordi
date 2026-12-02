@@ -276,7 +276,7 @@ export default function App() {
       /* Wide: two devices side by side next to the sidebar. Narrow: stacked, one device wide. */
       const availableWidth =
         window.innerWidth > 900
-          ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 96 - DEVICES_GAP) / 2
+          ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 48 - DEVICES_GAP) / 2
           : window.innerWidth - PAGE_SIDE_PADDING * 2
       const fit = Math.min(availableHeight / DEVICE_HEIGHT, availableWidth / DEVICE_WIDTH)
       setScale(Math.min(1, Math.max(MIN_SCALE, fit)))
