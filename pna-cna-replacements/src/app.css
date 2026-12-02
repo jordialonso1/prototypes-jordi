@@ -342,8 +342,16 @@ body {
   background: #2c2d2e;
 }
 
-/* The QR is for opening the page on a phone: not needed on a touch device. */
+/* Full screen is for testing on a phone: hidden on desktop. The QR is for opening the page on a phone: hidden on touch devices. */
+.page__fab--fs {
+  display: none;
+}
+
 @media (hover: none) and (pointer: coarse) {
+  .page__fab--fs {
+    display: grid;
+  }
+
   .page__fab--qr,
   .page__qr {
     display: none;

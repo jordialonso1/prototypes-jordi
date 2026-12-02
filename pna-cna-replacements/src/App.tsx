@@ -450,7 +450,7 @@ export default function App() {
           </button>
           <button
             type="button"
-            className="page__fab"
+            className="page__fab page__fab--fs"
             onClick={enterFullscreen}
             aria-label="Full screen"
             title="Full screen"
