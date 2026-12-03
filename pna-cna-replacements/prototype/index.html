@@ -1252,7 +1252,7 @@
            cart row that needs action, closed on confirm or X. */
         var frame = document.getElementById('pv-frame');
         var pvMode = 'cna', pvScreen = 'cna'; /* pvScreen: the cart (cna | both) the product view was opened from */
-        function closeProduct() { frame.hidden = true; frame.removeAttribute('src'); pvMode = 'cna'; }
+        function closeProduct() { frame.hidden = true; frame.removeAttribute('src'); pvMode = 'cna'; window.parent.postMessage({ type: 'pv-closed' }, window.location.origin); }
         /* Store view overlay (copy of the shared screen, see store-view/): the PNA cart's way
            to add products from the store's catalog. */
         var storeFrame = document.getElementById('sv-frame');
@@ -1487,9 +1487,16 @@
           frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
             (isExpl() && Array.isArray(it.missing) ? '&miss=' + encodeURIComponent(JSON.stringify(it.missing)) : '');
           frame.hidden = false;
+          /* The wrapper page mirrors it in the other screen. */
+          window.parent.postMessage({ type: 'pv-opened', id: it.id, screen: sid }, window.location.origin);
         }
         window.addEventListener('message', function (e) {
           if (e.origin !== window.location.origin || !e.data) return;
+          if (e.data.type === 'open-product') {
+            var mit = ((STATE[e.data.screen] || {}).items || []).filter(function (i) { return i.id === e.data.id; })[0];
+            if (mit) openProduct(mit, e.data.screen);
+          }
+          if (e.data.type === 'close-product' && !frame.hidden) closeProduct();
           if (e.data.type === 'pv-close') closeProduct();
           if (e.data.type === 'pv-confirm' && pvMode === 'replace') {
             if (sheetProducts[e.data.id]) {

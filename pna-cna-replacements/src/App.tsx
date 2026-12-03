@@ -232,6 +232,24 @@ export default function App() {
   }, [])
 
 
+  /* The product view opened (or closed) in the new iteration also opens (or closes) in Currently live. */
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== frameRef.current?.contentWindow) return
+      const d = e.data as { type?: string; id?: string; screen?: string } | null
+      if (d?.type === 'pv-opened') {
+        liveRef.current?.contentWindow?.postMessage(
+          { type: 'open-product', id: d.id, screen: d.screen },
+          window.location.origin,
+        )
+      } else if (d?.type === 'pv-closed') {
+        liveRef.current?.contentWindow?.postMessage({ type: 'close-product' }, window.location.origin)
+      }
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
+
   const exitFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
     setFullscreen(false)
