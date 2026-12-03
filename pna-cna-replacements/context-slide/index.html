@@ -28,6 +28,8 @@
   h1 { font-size: 60px; line-height: 68px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
   h2 { font-size: 48px; line-height: 56px; font-weight: 500; color: #ff6a13; margin-top: 36px; letter-spacing: -0.01em; }
 
+  .body { flex: 1; display: flex; gap: 64px; min-height: 0; }
+  .shot { height: 100%; width: auto; aspect-ratio: 390 / 844; flex: none; border: 1px solid var(--line); border-radius: 36px; object-fit: cover; }
   .list { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .row { flex: 1; border-top: 1px solid var(--line); padding: 44px 0; display: flex; gap: 40px; align-items: flex-start; min-height: 0; }
   .row:last-child { border-bottom: 1px solid var(--line); }
@@ -59,10 +61,11 @@
     <h1>Unnoticed missing items cost contacts, refunds and GMV</h1>
     <h2>Problems to solve</h2>
   </header>
+  <div class="body">
   <section class="list">
     <div class="row"><div class="num">1</div><div>
       <h3>Missing items go unnoticed</h3>
-      <p>A surprise after delivery that turns into contacts, refunds and compensation.</p></div></div>
+      <p>A surprise after delivery that turns into contacts and refunds.</p></div></div>
     <div class="row"><div class="num">2</div><div>
       <h3>The Cart doesn't help fix it</h3>
       <p>We're not guiding the user to replace products or customizations.</p></div></div>
@@ -70,6 +73,8 @@
       <h3>Large baskets hide the issue</h3>
       <p>Hard to see which items are affected.</p></div></div>
   </section>
+    <img class="shot" src="assets/cart-pna-live.png" alt="Currently live Cart with an unavailable item (PNA)" />
+  </div>
   <footer class="foot">
     <span>CNA / PNA '26 &nbsp;·&nbsp; Sources: <a class="src" href="https://docs.google.com/document/d/1CzB1HcO8hmONFNCTT9isdKnAzZ4SolpRHVm4l7HBTzk/edit" target="_blank" rel="noopener">Design brief</a> · <a class="src" href="https://docs.google.com/document/d/1o5c7v0BxCKw2A7LnAxCKw8vP8Qgid-WXZFXMKm7TaQM/edit?tab=t.0" target="_blank" rel="noopener">PID</a></span>
     <span>1 / 2</span>
@@ -81,6 +86,7 @@
     <h1>Unnoticed missing items cost contacts, refunds and GMV</h1>
     <div class="subrow"><h2>Metrics we want to impact</h2><div class="guard">Guardrails: Food Ads clicks and QC CM must not drop</div></div>
   </header>
+  <div class="body">
   <section class="list">
     <div class="row metric"><div class="head"><h3>Contacts</h3><div class="dir"><i>↓</i>Decrease</div></div>
       <p>Already −2% with the persistent banner.</p></div>
@@ -91,6 +97,8 @@
     <div class="row metric"><div class="head"><h3>Replacement adoption</h3><div class="dir"><i>↑</i>Increase</div></div>
       <p>Items swapped in the Cart. Baseline TBD.</p></div>
   </section>
+    <img class="shot" src="assets/cart-pna-live.png" alt="Currently live Cart with an unavailable item (PNA)" />
+  </div>
   <footer class="foot">
     <span>CNA / PNA '26 &nbsp;·&nbsp; Sources: <a class="src" href="https://docs.google.com/document/d/1CzB1HcO8hmONFNCTT9isdKnAzZ4SolpRHVm4l7HBTzk/edit" target="_blank" rel="noopener">Design brief</a> · <a class="src" href="https://docs.google.com/document/d/1o5c7v0BxCKw2A7LnAxCKw8vP8Qgid-WXZFXMKm7TaQM/edit?tab=t.0" target="_blank" rel="noopener">PID</a></span>
     <a class="proto" href="https://jordialonso1.github.io/prototypes-jordi/pna-cna-replacements/" target="_blank" rel="noopener">Open the prototype ↗</a>
