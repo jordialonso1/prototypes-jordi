@@ -59,6 +59,8 @@
   /* ?optional=1: the unavailable customizations are optional. Nothing is required, so no critical state, no Next walk and no
      banner: the section just comes open with the unavailable choice disabled, and Confirm is always possible. */
   var optional = q.get('optional') === '1';
+  /* ?live=1 (Currently live): same design, but the button always reads "Confirm changes" and nothing scrolls by itself. */
+  var live = q.get('live') === '1';
   function isMiss(s) { return miss.indexOf(s.title) >= 0; }
   function need(s) { return isMiss(s) && !optional ? Math.max(s.min, 1) : s.min; }
   /* A section is an expander: complete ones come collapsed, the ones still to solve come open. */
@@ -177,7 +179,7 @@
       document.getElementById('pv-confirm').textContent = 'Confirm';
     } else if (miss.length) {
       var cs = curSection(), lastOne = missOrder[missOrder.length - 1] === cs;
-      document.getElementById('pv-confirm').textContent = missOrder.length === 1 || (lastOne && isFilled(cs)) ? 'Confirm changes' : 'Next';
+      document.getElementById('pv-confirm').textContent = live || missOrder.length === 1 || (lastOne && isFilled(cs)) ? 'Confirm changes' : 'Next';
     }
   }
 
@@ -212,7 +214,7 @@
     if (!optional && miss.indexOf(s.title) >= 0 && isFilled(s)) {
       var from = missOrder.indexOf(s);
       var nx = missOrder.slice(from + 1).concat(missOrder.slice(0, from)).filter(function (x) { return !isFilled(x); })[0];
-      if (nx) { cur = nx.title; setTimeout(function () { scrollToSection(nx); }, 800); }
+      if (nx) { cur = nx.title; if (!live) setTimeout(function () { scrollToSection(nx); }, 800); }
     }
   });
 
@@ -230,7 +232,7 @@
   function send(msg) { window.parent.postMessage(msg, window.location.origin); }
   document.getElementById('pv-close').addEventListener('click', function () { send({ type: 'pv-close' }); });
   document.getElementById('pv-confirm').addEventListener('click', function () {
-    if (miss.length && !optional) {
+    if (miss.length && !optional && !live) {
       clearTimeout(autoTimer);
       var cs = curSection(), at = missOrder.indexOf(cs);
       if (!isFilled(cs)) { submitted = true; sync(); scrollToSection(cs); return; } /* critical tag, and back to that section */
@@ -246,7 +248,7 @@
       submitted = true;
       sync();
       var first = host.querySelector('.cz[data-i="' + sections.indexOf(missing[0]) + '"]');
-      scroller.scrollTo({ top: scroller.scrollTop + first.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, behavior: 'smooth' });
+      if (!live) scroller.scrollTo({ top: scroller.scrollTop + first.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, behavior: 'smooth' });
       return;
     }
     send({ type: 'pv-confirm', id: P.id, sel: chosen, qty: qty });
@@ -256,7 +258,7 @@
   sync();
   onScroll();
   /* Once the user has landed in the view, glide to the first unavailable section. */
-  if (scroller0) setTimeout(function () {
+  if (scroller0 && !live) setTimeout(function () {
     var el = host.querySelector('.cz[data-i="' + sections.indexOf(scroller0) + '"]');
     glideTo(scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, 300);
   }, 450);

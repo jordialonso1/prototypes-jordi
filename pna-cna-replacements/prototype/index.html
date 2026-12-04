@@ -1607,7 +1607,7 @@
         function openProduct(it, sid) {
           pvScreen = sid;
           frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&qty=' + (it.qty || 1) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
-            (it.missing ? '&miss=' + encodeURIComponent(JSON.stringify(Array.isArray(it.missing) ? it.missing : Object.keys(it.gone || {}))) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (isExpl() && it.optional ? '&optional=1' : '') : '');
+            (it.missing ? '&miss=' + encodeURIComponent(JSON.stringify(Array.isArray(it.missing) ? it.missing : Object.keys(it.gone || {}))) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (isExpl() && it.optional ? '&optional=1' : '') + (isExpl() ? '' : '&live=1') : '');
           frame.hidden = false;
           /* The wrapper page mirrors it in the other screen. */
           window.parent.postMessage({ type: 'pv-opened', id: it.id, screen: sid }, window.location.origin);
