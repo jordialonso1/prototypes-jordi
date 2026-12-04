@@ -364,6 +364,8 @@
     .item-row__desc { margin: 0; }
     .item-row__warning { display: flex; align-items: center; gap: var(--spacing-xxs); color: var(--text-color-critical); }
     .item-row__warning p { margin: 0; }
+    .item-row__warning--warning { color: var(--text-color-warning); } /* optional customizations: warning instead of critical */
+    .na-section--warning .na-section__body { background: var(--background-color-warning); }
     /* Explorations: a product that was CNA and got reviewed. */
     .item-row__reviewed { display: flex; align-items: center; gap: var(--spacing-xxs); color: var(--text-color-positive); }
     .item-row__reviewed p { margin: 0; }
@@ -504,6 +506,106 @@
 
     <!-- ===================== CNA: customisation missing (34:1394) ===================== -->
     <section class="screen" data-screen="cna" aria-label="Cart with missing selections" hidden>
+      <div class="scroll">
+        <div class="stack stack--end">
+          <header class="section-header">
+            <div class="section-header__title-row">
+              <h1 class="section-header__title pintxo-typography-title3">Your cart</h1>
+              <button type="button" class="pintxo-icon-button" aria-label="Empty cart"><img src="assets/icon-trash-16.svg" width="24" height="24" alt="" /></button>
+            </div>
+            <p class="section-header__sub pintxo-typography-body2"><span class="count">2 products from</span> <a href="#">Healthy Poke</a></p>
+          </header>
+
+          <div class="pintxo-banner" data-style="warning" role="status">
+            <span class="pintxo-icon-blob" data-style="warning" aria-hidden="true"></span>
+            <div class="pintxo-banner__content">
+              <p class="pintxo-banner__title">Missing selections</p>
+              <p class="pintxo-banner__description">Review before checkout</p>
+            </div>
+          </div>
+
+          <article class="item-row">
+            <div class="item-row__body">
+              <div class="thumb"><img src="assets/item-gyozas.jpg" alt="" /></div>
+              <div class="item-row__info">
+                <div class="item-row__head">
+                  <p class="item-row__name pintxo-typography-body1">Gyozas de salmón</p>
+                  <p class="item-row__price pintxo-typography-body2">9,99€</p>
+                </div>
+                <div class="item-row__warning pintxo-typography-body2">
+                  <img src="assets/icon-warning-critical.svg" width="16" height="14.6" alt="" />
+                  <p>Action required</p>
+                </div>
+              </div>
+            </div>
+            <div class="item-row__footer">
+              <div class="pintxo-counter">
+                <button type="button" class="pintxo-counter__button" aria-label="Remove"><img src="assets/icon-trash-16.svg" width="16" height="16" alt="" /></button>
+                <span class="pintxo-counter__label">1</span>
+                <button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled><img src="assets/icon-plus-16.svg" width="16" height="16" alt="" /></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-row">
+            <div class="item-row__body">
+              <div class="thumb"><img src="assets/item-gyozas.jpg" alt="" /></div>
+              <div class="item-row__info">
+                <div class="item-row__head">
+                  <p class="item-row__name pintxo-typography-body1">Gyozas de salmón</p>
+                  <p class="item-row__price pintxo-typography-body2">9,99€</p>
+                </div>
+                <p class="item-row__desc pintxo-typography-body2">Empanadillas japonesas con salmón. Cinco unidades. Contiene soja, pescado, trigo.</p>
+              </div>
+            </div>
+            <div class="item-row__footer">
+              <div class="pintxo-counter">
+                <button type="button" class="pintxo-counter__button" aria-label="Remove"><img src="assets/icon-trash-16.svg" width="16" height="16" alt="" /></button>
+                <span class="pintxo-counter__label">1</span>
+                <button type="button" class="pintxo-counter__button" aria-label="Add one more"><img src="assets/icon-plus-16.svg" width="16" height="16" alt="" /></button>
+              </div>
+            </div>
+          </article>
+
+          <button type="button" class="pintxo-button pintxo-button--s">Add more items</button>
+        </div>
+
+        <div class="stack">
+          <header class="section-header"><h2 class="section-header__title pintxo-typography-title3">You might also like</h2></header>
+          <div class="tiles">
+            <article class="tile">
+              <div class="tile__img"><img src="assets/item-plate.jpg" alt="" /><button type="button" class="pintxo-icon-button pintxo-icon-button--s pintxo-icon-button--floating tile__add" aria-label="Add Item name"><img src="assets/icon-plus-16.svg" width="16" height="16" alt="" /></button></div>
+              <div class="tile__text"><p class="tile__name pintxo-typography-body1-emphasis">Item name</p><p class="tile__price pintxo-typography-body2">9,99€</p></div>
+            </article>
+            <article class="tile">
+              <div class="tile__img"><img src="assets/item-plate.jpg" alt="" /><button type="button" class="pintxo-icon-button pintxo-icon-button--s pintxo-icon-button--floating tile__add" aria-label="Add Item name"><img src="assets/icon-plus-16.svg" width="16" height="16" alt="" /></button></div>
+              <div class="tile__text"><p class="tile__name pintxo-typography-body1-emphasis">Item name</p><p class="tile__price pintxo-typography-body2">9,99€</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="navbar">
+        <img class="status-bar" src="assets/statusbar.svg" alt="" />
+        <div class="navbar__row">
+          <button type="button" class="pintxo-icon-button navbar__back" aria-label="Back"><img src="assets/icon-back-24.svg" width="24" height="24" alt="" /></button>
+          <h2 class="navbar__title pintxo-typography-body1-emphasis">Cart</h2>
+        </div>
+      </div>
+
+      <footer class="footer footer--raised">
+        <div class="footer__content">
+          <div class="footer__price">
+            <p class="footer__total pintxo-typography-body1-emphasis">20,80€</p>
+          </div>
+          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--trailing-icon footer__cta" disabled>Go to checkout <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.16708 3.50805C6.39257 3.27795 6.7619 3.27422 6.99199 3.49972L11.1587 7.58305C11.2706 7.69277 11.3337 7.84292 11.3337 7.99967C11.3337 8.15643 11.2706 8.30658 11.1587 8.4163L6.99199 12.4996C6.7619 12.7251 6.39257 12.7214 6.16708 12.4913C5.94158 12.2612 5.94531 11.8919 6.17541 11.6664L9.91695 7.99967L6.17541 4.33297C5.94531 4.10747 5.94158 3.73814 6.16708 3.50805Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></button>
+        </div>
+        <div class="footer__home"></div>
+      </footer>
+    </section>
+
+    <!-- ===================== CNA optional: optional customisation missing ===================== -->
+    <section class="screen" data-screen="cnaopt" aria-label="Cart with missing optional selections" hidden>
       <div class="scroll">
         <div class="stack stack--end">
           <header class="section-header">
@@ -916,11 +1018,21 @@
         /* CNA products shared by the CNA and the PNA + CNA use cases. */
         function cnaItems() {
           return [
-                { id: '42247726041', qty: 1, missing: isExpl() ? ['¿Qué probarás hoy?', 'Esto es la leche'] : true, sel: {
+                { id: '42247726041', qty: 1, missing: isExpl() ? ['¿Qué probarás hoy?', 'Esto es la leche'] : true, gone: { '¿Qué probarás hoy?': 'Piña', 'Esto es la leche': 'Coco' }, sel: {
                   '¿Qué probarás hoy?': [], 'Dame doble': ['Extra Matcha'], 'Esto es la leche': [],
                   'Añade extra protein foam': [], 'Añade un house-made flavour': ['Vainilla'] } },
-                { id: '42374661319', qty: 1, missing: isExpl() ? ['Esto es la leche'] : true, sel: {
+                { id: '42374661319', qty: 1, missing: isExpl() ? ['Esto es la leche'] : true, gone: { 'Esto es la leche': 'Coco' }, sel: {
                   'Dame doble': [], 'Esto es la leche': [], 'Añade Proteina': [], 'Añade Colágeno': [],
+                  'Añade extra protein foam': [], 'Añade un house-made flavour': ['Caramelo Salado'] } },
+                { id: '42274330448', qty: 1 }];
+        }
+        function cnaOptItems() {
+          return [
+                { id: '42247726041', qty: 1, optional: true, missing: isExpl() ? ['Añade extra protein foam'] : true, gone: { 'Añade extra protein foam': 'Foam de coco' }, sel: {
+                  '¿Qué probarás hoy?': ['Fresa'], 'Dame doble': ['Extra Matcha'], 'Esto es la leche': ['Avena'],
+                  'Añade extra protein foam': [], 'Añade un house-made flavour': ['Vainilla'] } },
+                { id: '42374661319', qty: 1, optional: true, missing: isExpl() ? ['Añade Proteina'] : true, gone: { 'Añade Proteina': 'Whey vainilla' }, sel: {
+                  'Dame doble': [], 'Esto es la leche': ['Avena'], 'Añade Proteina': [], 'Añade Colágeno': [],
                   'Añade extra protein foam': [], 'Añade un house-made flavour': ['Caramelo Salado'] } },
                 { id: '42274330448', qty: 1 }];
         }
@@ -931,6 +1043,8 @@
                milk), Black Sesame one (milk). Iteration 1 lists the sections (the product view walks through them);
                Currently live only flags the product. */
             cna:     { items: cnaItems(), tiles: TILES },
+            /* CNA optional: the unavailable customization is optional, so checkout is never blocked. */
+            cnaopt:  { items: cnaOptItems(), tiles: TILES },
             /* PNA + CNA: unavailable products and unavailable customisations in the same cart. */
             both:    { items: cnaItems(), oos: '42359521787', oosMany: ['42359521787', '42336174195'], oos1: ['42359521787', '42336174195'], tiles: TILES },
             pna:     { items: allNaOn() ? [] : [{ id: '42361803644', qty: 1 }, { id: '42362378176', qty: 1 }], /* Many PNAs scenario: only unavailable products in the cart */ oos: '42359521787', oosMany: manyOn() ? ['42359521787', '42336174195'] : ['42359521787', '42336174195', '42359521784'], oos1: ['42359521787', '42336174195'], tiles: TILES }
@@ -959,17 +1073,18 @@
         /* "N selections missing" line (Explorations) or "Action required" (Currently live). */
         function warn(it) {
           var n = Array.isArray(it.missing) ? it.missing.length : 1;
-          return '<div class="item-row__warning pintxo-typography-body2"><img src="assets/icon-warning-critical.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? n + (n === 1 ? ' customization' : ' customizations') : 'Action required') + '</p></div>';
+          var opt = isExpl() && it.optional;
+          return '<div class="item-row__warning pintxo-typography-body2' + (opt ? ' item-row__warning--warning' : '') + '"><img src="assets/icon-' + (opt ? 'warning' : 'warning-critical') + '.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? n + (n === 1 ? ' customization' : ' customizations') : 'Action required') + '</p></div>';
         }
         function row(it, compact) {
           var p = P[it.id];
           var info = it.missing
             ? warn(it)
-            : itemDesc(it) + ((it.reviewed || it.replacement) && isExpl() ? '<div class="item-row__reviewed pintxo-typography-body2"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + (it.reviewed ? 'Reviewed' : 'Replacement') + '</p></div>' : '');
+            : itemDesc(it) + ((it.reviewed || it.replacement) && isExpl() ? '<div class="item-row__reviewed pintxo-typography-body2"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + (it.reviewed ? 'Updated' : 'Replacement') + '</p></div>' : '');
           var left = it.qty > 1
             ? '<button type="button" class="pintxo-counter__button" data-act="dec" aria-label="Remove one">' + icon('minus-24', 16) + '</button>'
             : '<button type="button" class="pintxo-counter__button" data-act="dec" aria-label="Remove">' + icon('trash-16', 16) + '</button>';
-          return '<article class="item-row' + (compact ? ' item-row--compact' : '') + (it.missing ? ' item-row--action' : '') + '" data-id="' + p.id + '"' + (it.missing ? ' role="button" tabindex="0" aria-label="Review ' + esc(p.name) + '"' : '') + '>' +
+          return '<article class="item-row' + (compact ? ' item-row--compact' : '') + (it.missing ? ' item-row--action' : '') + '" data-id="' + p.id + '"' + (it.missing ? ' role="button" tabindex="0" aria-label="Update ' + esc(p.name) + '"' : '') + '>' +
             '<div class="item-row__body"><div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
             '<div class="item-row__info"><div class="item-row__head">' +
             '<p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
@@ -977,7 +1092,7 @@
             '<div class="item-row__footer"><div class="pintxo-counter">' + left +
             '<span class="pintxo-counter__label">' + it.qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more"' + (it.missing ? ' disabled' : '') + '>' + icon('plus-16', 16) + '</button>' +
-            '</div>' + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Review</button>' : '') + '</div></article>';
+            '</div>' + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Update</button>' : '') + '</div></article>';
         }
         function oos(p) {
           return '<article class="item-row item-row--compact item-row--oos" data-id="' + p.id + '"><div class="item-row__body">' +
@@ -1001,7 +1116,7 @@
         function naLeft(st) { return isExpl() ? (st[oosKey()] || []).length : (st.oos ? 1 : 0); }
         /* Screens that can have unavailable products (PNA) and / or unavailable customisations (CNA); "both" has the two. */
         function hasPna(id) { return id === 'pna' || id === 'both'; }
-        function hasCna(id) { return id === 'cna' || id === 'both'; }
+        function hasCna(id) { return id === 'cna' || id === 'cnaopt' || id === 'both'; }
         /* Everything still to solve in a cart: unavailable products plus products with unavailable customisations. */
         function pendingLeft(st) { return naLeft(st) + st.items.filter(function (i) { return i.missing; }).length; }
         /* PNA + CNA copy: both pending -> combined; only one left -> the copy of that case. */
@@ -1052,8 +1167,8 @@
             '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
             '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></div></article>';
         }
-        function sectionHtml(title, sub, cards, n) {
-          return '<section class="na-section"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top.svg" alt="" />' +
+        function sectionHtml(title, sub, cards, n, warning) {
+          return '<section class="na-section' + (warning ? ' na-section--warning' : '') + '"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top' + (warning ? '-warning' : '') + '.svg" alt="" />' +
             '<div class="na-section__body"><div class="na-section__main"><header class="na-section__header">' +
             '<h2 class="na-section__title pintxo-typography-body1-emphasis" style="font-weight:700">' + title + '</h2></header>' +
             '<p class="na-section__sub pintxo-typography-body2">' + sub + '</p>' +
@@ -1067,7 +1182,7 @@
         /* CNA Iteration 2: products with unavailable customisations lead the cart in a carousel section. */
         function cnaCard(it) {
           var p = P[it.id];
-          return '<article class="pintxo-card na-card" data-id="' + p.id + '"><div class="item-row--cna item-row--action" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Review ' + esc(p.name) + '"><div class="item-row__body">' +
+          return '<article class="pintxo-card na-card" data-id="' + p.id + '"><div class="item-row--cna item-row--action" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Update ' + esc(p.name) + '"><div class="item-row__body">' +
             '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
             '<div class="item-row__info"><div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(unit(it) * it.qty) + '</p></div>' +
@@ -1076,7 +1191,7 @@
             '<button type="button" class="pintxo-counter__button" data-act="cna-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
             '<span class="pintxo-counter__label">' + it.qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
-            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s cna-review">Review</button></div></div></article>';
+            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s cna-review">Update</button></div></div></article>';
         }
         function pagination(n) {
           n = Math.min(n, 5);
@@ -1096,7 +1211,7 @@
           });
         }
         function cnaSection(items) {
-          return sectionHtml('Customizations not available', 'Review items to replace customizations', items.map(cnaCard).join(''), items.length);
+          return sectionHtml('Customizations not available', 'Review items to replace customizations', items.map(cnaCard).join(''), items.length, items.every(function (i) { return i.optional; }));
         }
         /* PNA + CNA Iteration 2: one section, unavailable products first, then the products to review. */
         function bothSection(st) {
@@ -1217,7 +1332,7 @@
               bcards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
             } else bb.hidden = !pend;
           }
-          if (id === 'cna' && isIter2()) {
+          if ((id === 'cna' || id === 'cnaopt') && isIter2()) {
             /* Explorations - Iteration 2: the banner is replaced by a section with a carousel at the top. */
             var cb = el.querySelector('.pintxo-banner');
             if (cb) {
@@ -1228,13 +1343,13 @@
               ccards.forEach(function (c) { naCardH = Math.max(naCardH, c.getBoundingClientRect().height); });
               ccards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
             }
-          } else if (id === 'cna') {
+          } else if (id === 'cna' || id === 'cnaopt') {
             var banner = el.querySelector('.pintxo-banner');
             if (banner) {
               ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { banner.style[k] = ''; }); /* left by the removal animation */
               banner.hidden = !anyMissing;
               /* Iteration 1: critical banner. "Currently live" is never touched. */
-              var bStyle = isExpl() ? 'critical' : 'warning';
+              var bStyle = isExpl() && id !== 'cnaopt' ? 'critical' : 'warning'; /* optional customizations: warning in the iterations too */
               banner.dataset.style = bStyle;
               var blob = banner.querySelector('.pintxo-icon-blob');
               if (blob) blob.dataset.style = bStyle;
@@ -1353,6 +1468,13 @@
           document.getElementById('snackbar').classList.remove('is-visible');
           if (fn) fn();
         });
+        /* Iterations: snapshot of a cart, and the Undo that restores it. */
+        function snapCart(st) { return JSON.stringify({ items: st.items, oos: st.oos, oosMany: st.oosMany, oos1: st.oos1 }); }
+        function undoTo(sid, snap) {
+          return function () { var st = STATE[sid], o = JSON.parse(snap); st.items = o.items; st.oos = o.oos; st.oosMany = o.oosMany; st.oos1 = o.oos1; render(sid); };
+        }
+        /* Confirms a removal in the iterations, with Undo. */
+        function removedSnack(sid, snap) { if (isExpl()) setTimeout(function () { showSnackbar('Item removed', undoTo(sid, snap)); }, 150); }
         /* Adds everything picked in the sheet to the cart and drops the unavailable item. */
         function applyReplacement() {
           var sid = sheetFor, oid = sheetOos, qty = sheetQty, prods = sheetProducts, sel = sheetSel;
@@ -1461,7 +1583,7 @@
           var cst = STATE[sid];
           var n = hasPna(sid) && isExpl() ? (cst[oosKey()] || []).length : 0;
           /* Pending customizations are the most restrictive case (also in PNA + CNA): that sheet wins. */
-          if (hasCna(sid) && isExpl() && cst.items.some(function (i) { return i.missing; })) openCs('Customizations not available', 'You need to review some items and replace customizations not available.');
+          if (hasCna(sid) && isExpl() && cst.items.some(function (i) { return i.missing && !i.optional; })) /* optional customizations never block checkout */ openCs('Customizations not available', 'You need to review some items and replace customizations not available.');
           else if (n && !cst.items.length) openCs('All items are not available', 'Replace them to continue.');
           else if (n) openUs(n);
           else openCheckout();
@@ -1484,8 +1606,8 @@
         sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
         function openProduct(it, sid) {
           pvScreen = sid;
-          frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
-            (isExpl() && Array.isArray(it.missing) ? '&miss=' + encodeURIComponent(JSON.stringify(it.missing)) : '');
+          frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&qty=' + (it.qty || 1) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
+            (isExpl() && Array.isArray(it.missing) ? '&miss=' + encodeURIComponent(JSON.stringify(it.missing)) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (it.optional ? '&optional=1' : '') : '');
           frame.hidden = false;
           /* The wrapper page mirrors it in the other screen. */
           window.parent.postMessage({ type: 'pv-opened', id: it.id, screen: sid }, window.location.origin);
@@ -1511,6 +1633,8 @@
             var before = null;
             var ps = pvScreen, cs = STATE[ps], scr = '.screen[data-screen="' + ps + '"]';
             var it = cs.items.filter(function (i) { return i.id === e.data.id; })[0];
+            var snapU = snapCart(cs);
+            function updatedSnack(d) { if (isExpl()) setTimeout(function () { showSnackbar('Customizations updated', undoTo(ps, snapU)); }, d); }
             if (it && isIter2()) {
               /* Iteration 2: the card leaves the section, the product joins the list below it. */
               var card = document.querySelector(scr + ' .na-card[data-id="' + it.id + '"]');
@@ -1518,19 +1642,19 @@
               setTimeout(function () {
                 if (card) collapseOut(leaving(card));
                 setTimeout(function () {
-                  it.sel = e.data.sel; delete it.missing; it.reviewed = true;
+                  it.sel = e.data.sel; if (e.data.qty) it.qty = e.data.qty; delete it.missing; it.reviewed = true;
                   var pend2 = cs.items.filter(function (i) { return i.missing; });
                   cs.items = pend2.concat([it], cs.items.filter(function (i) { return !i.missing && i !== it; }));
                   render(ps);
                   var nr = document.querySelector(scr + ' .item-row[data-id="' + it.id + '"]');
                   if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity .4s ease, transform .4s ease'; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 450); } /* fades in from the top */
-                  if (!pendingLeft(cs)) setTimeout(function () { showSnackbar(ps === 'both' ? ALL_OK : 'All customizations reviewed'); }, 150);
+                  updatedSnack(150);
                 }, 400);
               }, 250);
               return;
             }
             if (it) {
-              it.sel = e.data.sel; delete it.missing; it.reviewed = true;
+              it.sel = e.data.sel; if (e.data.qty) it.qty = e.data.qty; delete it.missing; it.reviewed = true;
               if (isExpl()) { /* Iteration 1: CNA products stay on top; the completed one goes right after the last pending one. */
                 var pend = cs.items.filter(function (i) { return i.missing; });
                 var rest = cs.items.filter(function (i) { return !i.missing && i !== it; });
@@ -1554,8 +1678,8 @@
                   }, 450);
                 }, 250);
               }
-              setTimeout(function () { showSnackbar(ps === 'both' ? ALL_OK : 'All customizations reviewed'); }, 500);
             }
+            if (it) updatedSnack(500);
             if (before) { /* the rows glide from where they were to the new order, once the cart is visible again */
               var moved = [];
               [].forEach.call(document.querySelectorAll(scr + ' .item-row[data-id]'), function (r) {
@@ -1605,7 +1729,7 @@
         function refreshPna() { var f = initialState().pna; STATE.pna.items = f.items; STATE.pna.oos = f.oos; STATE.pna.oos1 = f.oos1; STATE.pna.oosMany = f.oosMany; naCardH = 0; }
         document.addEventListener('optionchange', function () {
           if (allNaOn() !== lastMany) { lastMany = allNaOn(); refreshPna(); }
-          if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; STATE.both.items = initialState().both.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
+          if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; STATE.both.items = initialState().both.items; STATE.cnaopt.items = initialState().cnaopt.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
           Object.keys(STATE).forEach(render);
         });
 
@@ -1637,13 +1761,13 @@
               if (rem && rem.missing && rem.qty < 2) {
                 if (article.dataset.leaving) return;
                 article.dataset.leaving = '1';
-                var lastPending = pendingLeft(st) === 1;
+                var lastPending = pendingLeft(st) === 1, snapR = snapCart(st);
                 collapseOut(article);
                 if (lastPending) { var cbn = el.querySelector('.stack--end > .pintxo-banner'); if (cbn) collapseOut(cbn); }
                 setTimeout(function () {
                   st.items.splice(st.items.indexOf(rem), 1);
                   render(id);
-                  if (lastPending) setTimeout(function () { showSnackbar(ALL_OK); }, 150);
+                  removedSnack(id, snapR);
                 }, 400);
                 return;
               }
@@ -1651,8 +1775,9 @@
             if (act === 'inc' || act === 'dec') {
               var it = st.items.filter(function (i) { return i.id === article.dataset.id; })[0];
               if (!it) return;
+              var snapG = snapCart(st);
               it.qty += act === 'inc' ? 1 : -1;
-              if (it.qty < 1) st.items.splice(st.items.indexOf(it), 1);
+              if (it.qty < 1) { st.items.splice(st.items.indexOf(it), 1); if (it.missing || it.reviewed || it.replacement) removedSnack(id, snapG); } /* only products that had a PNA / CNA issue confirm with Undo */
             } else if (b.classList.contains('oos-replace')) {
               openSheet(id, article.dataset.id);
               return;
@@ -1660,14 +1785,16 @@
               var cardEl = b.closest('.na-card');
               if (!cardEl || cardEl.dataset.leaving) return;
               cardEl.dataset.leaving = '1';
+              var snapC = snapCart(st);
               collapseOut(leaving(cardEl));
-              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); if (isExpl() && !pendingLeft(st)) setTimeout(function () { showSnackbar(ALL_OK); }, 150); }, 400);
+              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); removedSnack(id, snapC); }, 400);
               return;
             } else if (act === 'oos-remove') {
               if (article.dataset.leaving) return;
               article.dataset.leaving = '1';
+              var snapO = snapCart(st);
               leave(article, st);
-              setTimeout(function () { dropOos(st, article.dataset.id); render(id); if (isExpl() && !pendingLeft(st)) setTimeout(function () { showSnackbar(ALL_OK); }, 150); }, 400);
+              setTimeout(function () { dropOos(st, article.dataset.id); render(id); removedSnack(id, snapO); }, 400);
               return;
             } else if (act === 'tile-add') {
               addItem(st, article.dataset.id);

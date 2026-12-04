@@ -45,6 +45,12 @@ State lives in `STATE` (one object per use case, `initialState()` builds a fresh
 ### Product view (CNA)
 `product-view/` is opened in an iframe (`#pv-frame`) as `product-view/index.html?id=<product>&sel=<json {section title: [options]}>`. It renders the product's real customisation sections from `catalog.js`. Sections whose previous choice is no longer available come back **empty** (the milk of the latte); the others keep their selection. Required sections show a Pintxo tag: neutral, green with a check once picked, red with a warning after a failed "Confirm change" (which also scrolls to the first missing section). Messages to the cart: `pv-confirm {id, sel}`, `pv-close`. The unavailable-choice scenario is made up (the API has no availability data); it is encoded in `initialState().cna`.
 
+### CNA optional use case (`cnaopt`)
+Same flow as CNA, but the unavailable customization is optional (`optional: true` on the cart items, `cnaOptItems()`). Iterations only: warning (yellow) banner / carousel section (`na-section--warning`) and warning-colored "N customization" text instead of critical; Go to checkout is never blocked (no sheet). The product details page opens with `&optional=1`: the section opens with the unavailable choice disabled, no Required tag / critical background / banner, button "Confirm" next to the counter. Currently live treats it like CNA (no separate live design known).
+
+### Snackbars in the iterations (1 and 2)
+The CNA row/card button says **Update**. Removing any item (trash, out-of-stock or CNA remove, qty to 0) shows "Item removed" with **Undo**; confirming a product view update shows "Customizations updated" with **Undo**. Undo restores a snapshot of the cart (`snapCart` / `undoTo` / `removedSnack`). Replacing an unavailable item keeps its own "replaced" snackbar.
+
 ## Reusing the shared libraries (rules)
 
 1. **Pintxo components first.** Every screen links `shared-design-system/pintxo/pintxo.css`. Before writing CSS for a control, check `shared-design-system/README.md` and the gallery at `component-library/`. Used here: `pintxo-button`, `pintxo-icon-button`, `pintxo-counter` (+ `--l`, `--collapsed`), `pintxo-banner` + `pintxo-icon-blob`, `pintxo-radio-button`, `pintxo-checkbox`, `pintxo-tag`, `pintxo-section-header`, `pintxo-status-bar`, `pintxo-typography-*`.

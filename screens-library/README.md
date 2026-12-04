@@ -21,3 +21,6 @@ Create `screens/<id>/` with the same files and add an entry to `src/screens.ts`.
 
 ## Store view
 The Store view is catalog-driven (Honest Greens, `store-catalog.js`, rendered by `sv.js`): tabs that scroll to each section, a collapsed Pintxo counter that becomes the full counter after the first add, and a cart-style footer with the running total and "Go to cart". It runs standalone (the cart starts empty). A prototype can seed it with `?cart=<json {productId: qty}>&n=<products in cart>&t=<cart total>` and listens to its `postMessage` events `sv-add`, `sv-remove` and `sv-close`. It uses Pintxo components from `shared-design-system/pintxo/pintxo.css`.
+
+## Product details page
+Two versions. `product-view` ("Product details page") is the original. `product-view-combos` ("Product details page (new from combos)") is the Combos layout: customization sections as expanders (complete ones collapsed, the ones still to solve open on a critical background, with the unavailable choice listed disabled), a sticky banner "Required customizations: N" and a counter in the footer. The library entry opens it with a demo of two unavailable customizations; see the comment in its `index.html` for the URL parameters (`id`, `miss`, `gone`, `sel`, `qty`).

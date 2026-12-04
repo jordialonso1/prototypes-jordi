@@ -48,6 +48,7 @@ Link it after the boilerplate styles (adjust the `../` count to the prototype's 
 | Divider / curve / footer | `pintxo-divider`, `pintxo-curve`, `pintxo-footer` | Hairline, wavy sheet edge, bottom action bar |
 | Modal sheet | `pintxo-modal` (scrim), `pintxo-modal-sheet`, `__header`, `__title`, `__body`, `__description`, `__footer` | Bottom sheet with title + close, description or custom content and stacked buttons; the prototype handles open/close. Scrollable variant (`__top`, `__scroll`, `__footer` + `modal-sheet.js`): the sheet rises when the list scrolls and shows elevation only where content is hidden |
 | Snackbar | `pintxo-snackbar`, `__icon`, `__text` | Positive pill with check icon (`pintxo/assets/icon-check-circle-24.svg`); no position of its own, show it and remove it after 4 seconds |
+| Sticky banner | `pintxo-sticky-banner`, `__text` | Strip on top of a footer (rounded top corners, divider below), e.g. "Required customizations: **3**" |
 
 Usage examples are in the comment above each component in `pintxo.css`. When a prototype needs a new variant, add it there instead of writing local CSS. Used so far by `pna-cna-replacements`; `ai-label-prototype` and `signup-login-flow` still have their own copies.
 

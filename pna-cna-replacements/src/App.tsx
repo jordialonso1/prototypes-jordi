@@ -26,6 +26,7 @@ type OptionId = 'live' | (typeof OPTIONS)[number]['id']
 const USE_CASES = [
   { id: 'regular', label: 'Regular cart' },
   { id: 'cna', label: 'Missing customisation (CNA)' },
+  { id: 'cnaopt', label: 'Missing optional customisation (CNA optional)' },
   { id: 'pna', label: 'Out of stock (PNA)' },
   { id: 'both', label: 'Out of stock + missing customisation (PNA + CNA)' },
 ] as const
@@ -76,6 +77,41 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
               ],
       },
       ...flows,
+    ]
+  }
+  if (useCase === 'cnaopt') {
+    const productView: ChangeGroup = {
+      screen: 'Product details page (new from Combos)',
+      items: [
+        'Update opens the page with the section that has the unavailable optional customization open, the unavailable choice disabled with “Not available” in critical.',
+        'Nothing is required: no critical background, no Required tag, no “Required customizations” banner. The button is always “Confirm”, next to the quantity counter.',
+      ],
+    }
+    const checkout = 'Go to checkout stays enabled and opens the checkout directly: no modal blocks it.'
+    if (option === 'explorations-1') {
+      return [
+        {
+          screen: 'Cart',
+          items: [
+            'Warning (yellow) banner “Customizations not available” instead of the critical one.',
+            'Each affected product shows how many customizations are affected (“1 customization”) with a warning icon and warning text color, and has an Update button.',
+            'An updated product keeps its place and shows a green “Updated” line; the banner collapses when the last one is updated. Removing or updating shows a snackbar with Undo.',
+            checkout,
+          ],
+        },
+        productView,
+      ]
+    }
+    return [
+      {
+        screen: 'Cart',
+        items: [
+          'A warning (yellow) section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with warning icon and color and an Update button.',
+          'An updated product leaves the section and fades into the list below with a green “Updated” line; the last one collapses the section.',
+          checkout,
+        ],
+      },
+      productView,
     ]
   }
   if (useCase === 'cna') {
