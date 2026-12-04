@@ -1112,7 +1112,6 @@
         function oosKey() { return isIter2() ? 'oosMany' : 'oos1'; }
         /* Removes an unavailable item from whichever list the current option uses. */
         /* Explorations: once nothing is left to solve (PNA or CNA), the snackbar says so. */
-        var ALL_OK = 'All products are available';
         function naLeft(st) { return isExpl() ? (st[oosKey()] || []).length : (st.oos ? 1 : 0); }
         /* Screens that can have unavailable products (PNA) and / or unavailable customisations (CNA); "both" has the two. */
         function hasPna(id) { return id === 'pna' || id === 'both'; }
@@ -1497,7 +1496,7 @@
               });
               render(sid);
               setTimeout(function () {
-                showSnackbar(isExpl() && !pendingLeft(st) ? ALL_OK : 'The unavailable item has been replaced', isExpl() ? function () {
+                showSnackbar('The unavailable item has been replaced', isExpl() ? function () {
                   var o = JSON.parse(snap); st.items = o.items; st.oos = o.oos; st.oosMany = o.oosMany; st.oos1 = o.oos1;
                   render(sid);
                 } : null);
@@ -1607,7 +1606,7 @@
         function openProduct(it, sid) {
           pvScreen = sid;
           frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&qty=' + (it.qty || 1) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
-            (isExpl() && Array.isArray(it.missing) ? '&miss=' + encodeURIComponent(JSON.stringify(it.missing)) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (it.optional ? '&optional=1' : '') : '');
+            (it.missing ? '&miss=' + encodeURIComponent(JSON.stringify(Array.isArray(it.missing) ? it.missing : Object.keys(it.gone || {}))) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (isExpl() && it.optional ? '&optional=1' : '') + (isExpl() ? '' : '&live=1') : '');
           frame.hidden = false;
           /* The wrapper page mirrors it in the other screen. */
           window.parent.postMessage({ type: 'pv-opened', id: it.id, screen: sid }, window.location.origin);
