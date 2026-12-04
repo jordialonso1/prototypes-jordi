@@ -53,41 +53,64 @@
   document.getElementById('pv-price').textContent = money(P.price);
   document.getElementById('pv-desc').textContent = P.description;
 
+  /* Options that were chosen before and are no longer available (?gone={section title: option name}): listed first, disabled. */
+  var gone = {};
+  try { gone = JSON.parse(q.get('gone') || '{}') || {}; } catch (e) { gone = {}; }
+  /* ?optional=1: the unavailable customizations are optional. Nothing is required, so no critical state, no Next walk and no
+     banner: the section just comes open with the unavailable choice disabled, and Confirm is always possible. */
+  var optional = q.get('optional') === '1';
+  function isMiss(s) { return miss.indexOf(s.title) >= 0; }
+  function need(s) { return isMiss(s) && !optional ? Math.max(s.min, 1) : s.min; }
+  /* A section is an expander: complete ones come collapsed, the ones still to solve come open. */
+  var open = sections.map(function (s) { return (optional && isMiss(s)) || ((s.min >= 1 || isMiss(s)) && chosen[s.title].length < need(s)); });
   var host = document.getElementById('pv-sections');
   host.innerHTML = sections.map(function (s, i) {
     var radio = s.max === 1;
-    return '<section class="cz" data-i="' + i + '"><header class="pintxo-section-header"><div class="pintxo-section-header__text">' +
-      '<h2 class="pintxo-section-header__title">' + esc(s.title) + '</h2><p class="pintxo-section-header__description">' + hint(s) + '</p></div>' +
-      (s.min >= 1 ? '<div class="pintxo-section-header__trailing"><span class="cz__badge pintxo-tag pintxo-typography-caption-emphasis" data-style="neutral" data-variant="primary">Required</span></div>' : '') + '</header>' +
-      s.options.map(function (o, j) {
-        var kind = radio ? 'pintxo-radio-button' : 'pintxo-checkbox';
-        return '<label class="cz__opt ' + kind + '" data-align="right" data-j="' + j + '">' +
-          '<input class="' + kind + '__input" type="' + (radio ? 'radio' : 'checkbox') + '" name="s' + i + '">' +
+    var opts = s.options.map(function (o, j) { return { o: o, j: j }; });
+    var g = gone[s.title];
+    if (g) opts.unshift({ o: { name: g, price: 0 }, j: -1 });
+    return '<section class="cz" data-i="' + i + '"><button type="button" class="cz__head" aria-expanded="false">' +
+      '<span class="cz__headtext"><span class="cz__title">' + esc(s.title) + '</span><span class="cz__meta">' +
+      '<span class="cz__badge pintxo-tag pintxo-typography-caption-emphasis" data-style="neutral" data-variant="primary" hidden></span>' +
+      '<span class="cz__hint">' + hint(s) + '</span></span></span>' +
+      '<span class="cz__chev"><img src="assets/icons/chevron-down-24.svg" width="24" height="24" alt="" /></span></button>' +
+      '<div class="cz__body"><div class="cz__inner">' +
+      opts.map(function (x) {
+        var o = x.o, kind = radio ? 'pintxo-radio-button' : 'pintxo-checkbox', isGone = x.j < 0;
+        return '<label class="cz__opt ' + kind + (isGone ? ' is-gone' : '') + '" data-align="right" data-j="' + x.j + '">' +
+          '<input class="' + kind + '__input" type="' + (radio ? 'radio' : 'checkbox') + '" name="s' + i + '"' + (isGone ? ' disabled' : '') + '>' +
           '<span class="' + kind + '__label"><span class="cz__text"><span class="cz__name">' + esc(o.name) + '</span>' +
-          (o.price > 0 ? '<span class="cz__price">+' + money(o.price) + '</span>' : '') + '</span></span></label>';
-      }).join('') + '</section>';
+          (isGone ? '<span class="cz__gone">Not available</span>' : o.price > 0 ? '<span class="cz__price">+' + money(o.price) + '</span>' : '') + '</span></span></label>';
+      }).join('') + '</div></div></section>';
   }).join('');
 
   function unmet() {
     return sections.filter(function (s) { return s.min >= 1 && chosen[s.title].length < s.min; });
   }
-  /* CNA Iteration 1: Pintxo progress indicator at the top of the footer (inside its padding), completed unavailable sections out of the total. */
-  var bar = null, tag = null;
+  /* CNA iterations: Pintxo sticky banner on top of the footer, "Required customizations: N" (N = still to fix). */
+  var bannerN = null, bannerEl = null, qty = Math.max(parseInt(q.get('qty'), 10) || 1, 1);
   if (miss.length) {
-    bar = document.createElement('progress');
-    bar.className = 'pintxo-progress-indicator';
-    bar.max = 100; bar.value = 0;
-    bar.dataset.size = 'm'; bar.dataset.style = 'positive';
-    bar.setAttribute('aria-label', 'Customizations completed');
     var foot = document.querySelector('.pv-footer');
-    foot.classList.add('pv-footer--progress');
+    foot.classList.add('pv-footer--banner');
+    if (!optional) {
+      var banner = document.createElement('div');
+      banner.className = 'pintxo-sticky-banner';
+      banner.innerHTML = '<p class="pintxo-sticky-banner__text">Required customizations: <b></b></p>';
+      bannerN = banner.querySelector('b'); bannerEl = banner;
+      foot.insertBefore(banner, foot.firstChild);
+    }
+    /* Counter on the left of the button (Figma 2783:104302): quantity of this product, minimum 1. */
     var row = document.createElement('div');
-    row.className = 'pv-progress';
-    tag = document.createElement('span');
-    tag.className = 'pintxo-tag pintxo-typography-caption-emphasis';
-    tag.dataset.style = 'neutral'; tag.dataset.variant = 'primary';
-    row.appendChild(bar); row.appendChild(tag);
-    foot.insertBefore(row, foot.firstChild);
+    row.className = 'pv-footer__row';
+    row.innerHTML = '<div class="pintxo-counter pintxo-counter--l"><button type="button" class="pintxo-counter__button" aria-label="Remove one"><img src="assets/icons/minus-24.svg" alt="" /></button><span class="pintxo-counter__label">1</span><button type="button" class="pintxo-counter__button" aria-label="Add one more"><img src="assets/icons/plus-24.svg" alt="" /></button></div>';
+    var conf = document.getElementById('pv-confirm');
+    row.appendChild(conf);
+    foot.appendChild(row);
+    var cBtns = row.querySelectorAll('.pintxo-counter__button'), cLabel = row.querySelector('.pintxo-counter__label');
+    function paintQty() { cLabel.textContent = qty; cBtns[0].disabled = qty <= 1; }
+    cBtns[0].addEventListener('click', function () { if (qty > 1) { qty--; paintQty(); } });
+    cBtns[1].addEventListener('click', function () { qty++; paintQty(); });
+    paintQty();
   }
   function pending() { return sections.filter(function (s) { return miss.indexOf(s.title) >= 0 && chosen[s.title].length < Math.max(s.min, 1); }); }
   /* Slower, eased scroll for the first move (the browser's own smooth scroll can't be slowed down). */
@@ -108,43 +131,62 @@
   function sync() {
     host.querySelectorAll('.cz').forEach(function (el) {
       var s = sections[+el.dataset.i];
+      var i = +el.dataset.i;
       var set = chosen[s.title];
       var full = s.max > 1 && s.max < 99 && set.length >= s.max;
-      var error = s.min >= 1 && set.length < s.min && submitted && (!miss.length || s.title === cur);
+      var ok = set.length >= need(s);
+      var bad = !ok && (isMiss(s) || submitted); /* unavailable choice, or a failed Next / Confirm: every missing required section goes critical */
       el.querySelectorAll('.cz__opt').forEach(function (lab) {
+        var input = lab.querySelector('input');
+        if (+lab.dataset.j < 0) { /* the choice that is no longer available */
+          input.checked = false; input.dataset.checked = 'false'; input.dataset.state = 'unchecked'; input.dataset.disabled = 'true'; input.dataset.error = 'false';
+          lab.querySelector('[class$="__label"]').dataset.disabled = 'true';
+          return;
+        }
         var name = s.options[+lab.dataset.j].name;
         var on = set.indexOf(name) >= 0;
-        var input = lab.querySelector('input');
         var off = full && !on;
         input.checked = on;
         input.disabled = off;
         input.dataset.checked = on;
         input.dataset.state = on ? 'checked' : 'unchecked';
         input.dataset.disabled = off;
-        input.dataset.error = error && !on;
+        input.dataset.error = !ok && submitted && !on;
         lab.classList.toggle('is-disabled', off);
         lab.querySelector('[class$="__label"]').dataset.disabled = off;
       });
       var badge = el.querySelector('.cz__badge');
-      if (badge) {
-        var ok = set.length >= s.min;
-        var state = ok ? 'ok' : (submitted && (!miss.length || s.title === cur) ? 'error' : 'idle');
+      var showTag = s.min >= 1 || (isMiss(s) && !optional) || set.length > 0;
+      badge.hidden = !showTag;
+      if (showTag) {
+        var state = ok ? 'ok' : (bad ? 'error' : 'idle');
         badge.dataset.style = state === 'ok' ? 'positive' : state === 'error' ? 'critical' : 'neutral';
-        badge.innerHTML = (state === 'ok' ? CHECK : state === 'error' ? WARN : '') + 'Required';
-        el.querySelector('.pintxo-section-header').dataset.state = state === 'error' ? 'error' : '';
+        badge.innerHTML = state === 'ok' ? 'Complete' : (state === 'error' ? WARN : '') + 'Required';
       }
+      el.dataset.critical = bad;
+      el.classList.toggle('is-open', open[i]);
+      el.querySelector('.cz__head').setAttribute('aria-expanded', open[i]);
+      el.querySelector('.cz__body').inert = !open[i];
     });
-    if (bar) bar.value = Math.round((miss.length - pending().length) / miss.length * 100);
-    if (miss.length) {
+    if (bannerN) { /* at zero the banner eases down out of the footer; it comes back if something is cleared again */
+      var left = pending().length;
+      if (left) bannerN.textContent = left;
+      bannerEl.classList.toggle('is-dismissed', !left);
+    }
+    if (miss.length && optional) {
+      document.getElementById('pv-confirm').textContent = 'Confirm';
+    } else if (miss.length) {
       var cs = curSection(), lastOne = missOrder[missOrder.length - 1] === cs;
       document.getElementById('pv-confirm').textContent = missOrder.length === 1 || (lastOne && isFilled(cs)) ? 'Confirm changes' : 'Next';
     }
-    if (tag) { /* "X selections missing" (neutral); when nothing is missing, "All good" (positive) with a tick */
-      var left = pending().length;
-      tag.dataset.style = left ? 'neutral' : 'positive';
-      tag.innerHTML = left ? left + (left === 1 ? ' selection' : ' selections') + ' missing' : CHECK + 'All good';
-    }
   }
+
+  host.addEventListener('click', function (e) {
+    var head = e.target.closest('.cz__head');
+    if (!head) return;
+    var i = +head.closest('.cz').dataset.i;
+    open[i] = !open[i]; sync();
+  });
 
   host.addEventListener('change', function (e) {
     var lab = e.target.closest('.cz__opt');
@@ -159,14 +201,18 @@
       var at = set.indexOf(name);
       if (at >= 0) set.splice(at, 1); else if (set.length < s.max) set.push(name);
     }
-    if (miss.indexOf(s.title) >= 0) { cur = s.title; submitted = false; }
+    if (miss.indexOf(s.title) >= 0) { cur = s.title; }
     sync();
     /* CNA Iteration 1: once an unavailable section is filled, glide on to the next empty one. */
     clearTimeout(autoTimer);
-    if (miss.indexOf(s.title) >= 0 && isFilled(s)) {
+    var si = sections.indexOf(s);
+    if (!optional && s.max === 1 && (s.min >= 1 || isMiss(s)) && chosen[s.title].length >= need(s)) { /* a single choice that completes the section: it folds away */
+      autoTimer = setTimeout(function () { open[si] = false; sync(); }, 450);
+    }
+    if (!optional && miss.indexOf(s.title) >= 0 && isFilled(s)) {
       var from = missOrder.indexOf(s);
       var nx = missOrder.slice(from + 1).concat(missOrder.slice(0, from)).filter(function (x) { return !isFilled(x); })[0];
-      if (nx) autoTimer = setTimeout(function () { cur = nx.title; submitted = false; scrollToSection(nx); sync(); }, 450);
+      if (nx) { cur = nx.title; setTimeout(function () { scrollToSection(nx); }, 800); }
     }
   });
 
@@ -184,7 +230,7 @@
   function send(msg) { window.parent.postMessage(msg, window.location.origin); }
   document.getElementById('pv-close').addEventListener('click', function () { send({ type: 'pv-close' }); });
   document.getElementById('pv-confirm').addEventListener('click', function () {
-    if (miss.length) {
+    if (miss.length && !optional) {
       clearTimeout(autoTimer);
       var cs = curSection(), at = missOrder.indexOf(cs);
       if (!isFilled(cs)) { submitted = true; sync(); scrollToSection(cs); return; } /* critical tag, and back to that section */
@@ -203,7 +249,7 @@
       scroller.scrollTo({ top: scroller.scrollTop + first.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, behavior: 'smooth' });
       return;
     }
-    send({ type: 'pv-confirm', id: P.id, sel: chosen });
+    send({ type: 'pv-confirm', id: P.id, sel: chosen, qty: qty });
   });
 
   var scroller0 = pending()[0];
