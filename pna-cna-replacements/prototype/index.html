@@ -954,7 +954,7 @@
       <div class="pintxo-modal-sheet msheet__sheet" role="dialog" aria-modal="true" aria-labelledby="rs-title">
         <div class="pintxo-modal-sheet__top">
           <div class="pintxo-modal-sheet__header">
-            <h2 class="pintxo-modal-sheet__title" id="rs-title">Select a replacement</h2>
+            <h2 class="pintxo-modal-sheet__title" id="rs-title">Choose a replacement</h2>
             <button type="button" class="pintxo-icon-button" id="rs-close" aria-label="Close"><img src="assets/icon-cross-24.svg" width="24" height="24" alt="" /></button>
           </div>
           <div class="pintxo-modal-sheet__body">
@@ -963,7 +963,7 @@
         </div>
         <div class="pintxo-modal-sheet__scroll" id="rs-list"></div>
         <div class="pintxo-modal-sheet__footer">
-          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="rs-confirm" disabled>Select as replacement</button>
+          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="rs-confirm" disabled>Replace item</button>
           <button type="button" class="pintxo-button pintxo-button--m pintxo-button--block" id="rs-store">Go to the store</button>
         </div>
       </div>
@@ -972,13 +972,13 @@
     <div class="pintxo-modal msheet" id="cna-sheet" hidden>
       <div class="pintxo-modal-sheet msheet__sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title">
         <div class="pintxo-modal-sheet__header">
-          <h2 class="pintxo-modal-sheet__title" id="cs-title">Customizations not available</h2>
+          <h2 class="pintxo-modal-sheet__title" id="cs-title">Update your customisations</h2>
         </div>
         <div class="pintxo-modal-sheet__body">
-          <p class="pintxo-modal-sheet__description" id="cs-body">You need to review some items and replace customizations not available.</p>
+          <p class="pintxo-modal-sheet__description" id="cs-body">Some required customisations aren’t available. Update before you checkout.</p>
         </div>
         <div class="pintxo-modal-sheet__footer">
-          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="cs-review">Review items</button>
+          <button type="button" class="pintxo-button pintxo-button--primary pintxo-button--m pintxo-button--block" id="cs-review">Back to cart</button>
         </div>
       </div>
     </div>
@@ -989,11 +989,11 @@
           <h2 class="pintxo-modal-sheet__title" id="us-title"></h2>
         </div>
         <div class="pintxo-modal-sheet__body">
-          <p class="pintxo-modal-sheet__description">We’ll not include them in your order, and you won’t be charged for them.</p>
+          <p class="pintxo-modal-sheet__description">Go back to replace them, or checkout now—you won’t be charged for them.</p>
         </div>
         <div class="pintxo-modal-sheet__footer">
-          <button type="button" class="pintxo-button pintxo-button--critical pintxo-button--m pintxo-button--block" id="us-continue">Continue without them</button>
-          <button type="button" class="pintxo-button pintxo-button--m pintxo-button--block" id="us-review">Review items</button>
+          <button type="button" class="pintxo-button pintxo-button--critical pintxo-button--m pintxo-button--block" id="us-continue">Continue to checkout</button>
+          <button type="button" class="pintxo-button pintxo-button--m pintxo-button--block" id="us-review">Back to cart</button>
         </div>
       </div>
     </div>
@@ -1074,13 +1074,13 @@
         function warn(it) {
           var n = Array.isArray(it.missing) ? it.missing.length : 1;
           var opt = isExpl() && it.optional;
-          return '<div class="item-row__warning pintxo-typography-body2' + (opt ? ' item-row__warning--warning' : '') + '"><img src="assets/icon-' + (opt ? 'warning' : 'warning-critical') + '.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? n + (n === 1 ? ' customization' : ' customizations') : 'Action required') + '</p></div>';
+          return '<div class="item-row__warning pintxo-typography-body2' + (opt ? ' item-row__warning--warning' : '') + '"><img src="assets/icon-' + (opt ? 'warning' : 'warning-critical') + '.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? 'Customisations: ' + n : 'Action required') + '</p></div>';
         }
         function row(it, compact) {
           var p = P[it.id];
           var info = it.missing
             ? warn(it)
-            : itemDesc(it) + ((it.reviewed || it.replacement) && isExpl() ? '<div class="item-row__reviewed pintxo-typography-body2"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + (it.reviewed ? 'Updated' : 'Replacement') + '</p></div>' : '');
+            : itemDesc(it) + (it.reviewed && isExpl() ? '<div class="item-row__reviewed pintxo-typography-body2"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Updated</p></div>' : '');
           var left = it.qty > 1
             ? '<button type="button" class="pintxo-counter__button" data-act="dec" aria-label="Remove one">' + icon('minus-24', 16) + '</button>'
             : '<button type="button" class="pintxo-counter__button" data-act="dec" aria-label="Remove">' + icon('trash-16', 16) + '</button>';
@@ -1121,9 +1121,9 @@
         /* PNA + CNA copy: both pending -> combined; only one left -> the copy of that case. */
         function bothCopy(st) {
           var n = (st[oosKey()] || []).length, c = st.items.filter(function (i) { return i.missing; }).length;
-          if (n && c) return { title: 'Some items need review', sub: 'Review or remove them from your order.' };
-          if (n) return { title: n + (n === 1 ? ' item is not available' : ' items are not available'), sub: 'Replace them with similar items. If you don’t, you won’t be charged for them.' };
-          return { title: 'Customizations not available', sub: 'Review items to replace customizations' };
+          if (n && c) return { title: 'Some items need review', sub: 'Items and customisations are unavailable. Replace or update them before checkout.' };
+          if (n) return { title: 'Some items are not available', sub: 'Replace with similar items, or continue without being charged for them' };
+          return { title: 'Update your customisations', sub: 'Choose new customisations to replace unavailable ones' };
         }
         function dropOos(st, oid) {
           if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
@@ -1175,7 +1175,7 @@
         }
         function naSection(ids, allPna) {
           var n = ids.length;
-          return sectionHtml(n + (n === 1 ? ' item is not available' : ' items are not available'), allPna ? 'Replace them with similar items?' : 'Replace them with similar items. If you don’t, you won’t be charged for them.',
+          return sectionHtml('Some items are not available', allPna ? 'Replace them with similar items?' : 'Replace with similar items, or continue without being charged for them',
             ids.map(function (i) { return oosCard(P[i]); }).join(''), n);
         }
         /* CNA Iteration 2: products with unavailable customisations lead the cart in a carousel section. */
@@ -1210,7 +1210,7 @@
           });
         }
         function cnaSection(items) {
-          return sectionHtml('Customizations not available', 'Review items to replace customizations', items.map(cnaCard).join(''), items.length, items.every(function (i) { return i.optional; }));
+          return sectionHtml('Update your customisations', 'Choose new customisations to replace unavailable ones', items.map(cnaCard).join(''), items.length, items.every(function (i) { return i.optional; }));
         }
         /* PNA + CNA Iteration 2: one section, unavailable products first, then the products to review. */
         function bothSection(st) {
@@ -1290,10 +1290,7 @@
             var pnaTitle = el.querySelector('.pintxo-banner__title');
             if (pnaBanner) ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { pnaBanner.style[k] = ''; });
             if (pnaTitle) {
-              var nNA = (st.oos1 || []).length; /* number of unavailable items in the list */
-              pnaTitle.textContent = document.documentElement.dataset.option === 'explorations-1'
-                ? nNA + (nNA === 1 ? ' item is not available' : ' items are not available')
-                : 'Some items are not available';
+                            pnaTitle.textContent = 'Some items are not available';
             }
             if (isIter2()) {
               pnaBanner.hidden = true;
@@ -1304,7 +1301,7 @@
               cards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
             } else if (pnaBanner) pnaBanner.hidden = document.documentElement.dataset.option === 'explorations-1' ? !(st.oos1 && st.oos1.length) : !st.oos; /* the banner only makes sense while an item is unavailable */
             if (pnaDesc) pnaDesc.textContent = document.documentElement.dataset.option === 'explorations-1'
-              ? (st.items.length ? 'Replace them with similar items. If you don’t, you won’t be charged for them.' : 'Replace them with similar items?') /* all products are unavailable */
+              ? (st.items.length ? 'Replace with similar items, or continue without being charged for them' : 'Replace them with similar items?') /* all products are unavailable */
               : 'You won’t be charged for them';
           }
           if (id === 'both') {
@@ -1354,8 +1351,8 @@
               if (blob) blob.dataset.style = bStyle;
               /* Iteration 1 copy; "Currently live" keeps its own. */
               var bt = banner.querySelector('.pintxo-banner__title'), bd = banner.querySelector('.pintxo-banner__description');
-              if (bt) bt.textContent = !isExpl() ? 'Missing selections' : 'Customizations not available';
-              if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Review items to replace customizations';
+              if (bt) bt.textContent = !isExpl() ? 'Missing selections' : 'Update your customisations';
+              if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Choose new customisations to replace unavailable ones';
             }
           }
           el.querySelector('.footer__cta').disabled = (!count && !(hasPna(id) && isExpl() && (st[oosKey()] || []).length)) || (anyMissing && !(hasCna(id) && isExpl())); /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
@@ -1496,7 +1493,7 @@
               });
               render(sid);
               setTimeout(function () {
-                showSnackbar('The unavailable item has been replaced', isExpl() ? function () {
+                showSnackbar('Item replaced', isExpl() ? function () {
                   var o = JSON.parse(snap); st.items = o.items; st.oos = o.oos; st.oosMany = o.oosMany; st.oos1 = o.oos1;
                   render(sid);
                 } : null);
@@ -1537,14 +1534,14 @@
         }
         function openReplaceProduct(pid) {
           pvMode = 'replace';
-          frame.src = 'product-view/index.html?id=' + encodeURIComponent(pid) + '&cta=' + encodeURIComponent('Select as replacement');
+          frame.src = 'product-view/index.html?id=' + encodeURIComponent(pid) + '&cta=' + encodeURIComponent('Replace item');
           frame.hidden = false;
         }
         /* Explorations - Iterations 1 and 2: Go to checkout with unavailable products opens a modal sheet. */
         var usSheet = document.getElementById('unavailable-sheet');
         function closeUs() { usSheet.classList.remove('is-open'); setTimeout(function () { if (!usSheet.classList.contains('is-open')) usSheet.hidden = true; }, 200); }
         function openUs(n) {
-          document.getElementById('us-title').textContent = n + (n === 1 ? ' item is not available' : ' items are not available');
+          document.getElementById('us-title').textContent = 'You still have unavailable items';
           usSheet.hidden = false;
           requestAnimationFrame(function () { requestAnimationFrame(function () { usSheet.classList.add('is-open'); }); });
         }
@@ -1562,9 +1559,10 @@
         }
         var csSheet = document.getElementById('cna-sheet');
         function closeCs() { csSheet.classList.remove('is-open'); setTimeout(function () { if (!csSheet.classList.contains('is-open')) csSheet.hidden = true; }, 200); }
-        function openCs(title, body) {
+        function openCs(title, body, btn) {
           document.getElementById('cs-title').textContent = title;
           document.getElementById('cs-body').textContent = body;
+          document.getElementById('cs-review').textContent = btn || 'Back to cart';
           csSheet.hidden = false;
           requestAnimationFrame(function () { requestAnimationFrame(function () { csSheet.classList.add('is-open'); }); });
         }
@@ -1582,8 +1580,11 @@
           var cst = STATE[sid];
           var n = hasPna(sid) && isExpl() ? (cst[oosKey()] || []).length : 0;
           /* Pending customizations are the most restrictive case (also in PNA + CNA): that sheet wins. */
-          if (hasCna(sid) && isExpl() && cst.items.some(function (i) { return i.missing && !i.optional; })) /* optional customizations never block checkout */ openCs('Customizations not available', 'You need to review some items and replace customizations not available.');
-          else if (n && !cst.items.length) openCs('All items are not available', 'Replace them to continue.');
+          if (hasCna(sid) && isExpl() && cst.items.some(function (i) { return i.missing && !i.optional; })) { /* optional customizations never block checkout */
+            if (n) openCs('Check your cart', 'Update your customisations or replace unavailable items to check out.', 'Update cart');
+            else openCs('Update your customisations', 'Some required customisations aren’t available. Update before you checkout.');
+          }
+          else if (n && !cst.items.length) openCs('All items are not available', 'Replace them to continue.', 'Review items');
           else if (n) openUs(n);
           else openCheckout();
         });
@@ -1633,7 +1634,7 @@
             var ps = pvScreen, cs = STATE[ps], scr = '.screen[data-screen="' + ps + '"]';
             var it = cs.items.filter(function (i) { return i.id === e.data.id; })[0];
             var snapU = snapCart(cs);
-            function updatedSnack(d) { if (isExpl()) setTimeout(function () { showSnackbar('Customizations updated', undoTo(ps, snapU)); }, d); }
+            function updatedSnack(d) { if (isExpl()) setTimeout(function () { showSnackbar('Item updated', undoTo(ps, snapU)); }, d); }
             if (it && isIter2()) {
               /* Iteration 2: the card leaves the section, the product joins the list below it. */
               var card = document.querySelector(scr + ' .na-card[data-id="' + it.id + '"]');

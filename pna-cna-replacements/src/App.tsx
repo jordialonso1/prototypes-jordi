@@ -43,15 +43,15 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
   }
   if (useCase === 'regular') return [{ screen: 'Cart', items: ['No changes: the regular cart is the same as in Currently live.'] }]
   if (useCase === 'both') {
-    const copy = 'Title “Some items need review”, description “Review or remove them from your order.”'
+    const copy = 'Title “Some items need review”, description “Items and customisations are unavailable. Replace or update them before checkout.”'
     const checkout =
-      'Go to checkout keeps the “Customizations not available” sheet (the most restricting case) while anything is pending. Once only unavailable products are left it opens the PNA sheet (Continue without them / Review items); once only customizations are left it keeps the CNA sheet.'
+      'Go to checkout opens the “Check your cart” sheet (Update cart) while both are pending; once only unavailable products are left it opens the PNA sheet (Continue to checkout / Back to cart); once only customisations are left it opens the CNA sheet “Update your customisations” (Back to cart).'
     const fallback =
-      'As items are solved the copy follows what is left: only unavailable products → “N items are not available”; only customizations → “Customizations not available”; nothing left → it collapses and the snackbar says “All products are available”.'
+      'As items are solved the copy follows what is left: only unavailable products → “Some items are not available”; only customisations → “Update your customisations”; nothing left → it collapses and the snackbar says “All products are available”.'
     const flows: ChangeGroup[] = [
       {
         screen: 'Replacement sheet',
-        items: ['Replace works as in the PNA use case (opens “Select a replacement”, Undo in the snackbar); the added product shows a green “Replacement” line with a tick.'],
+        items: ['Replace works as in the PNA use case (opens “Choose a replacement”, Undo in the snackbar).'],
       },
       {
         screen: 'Product view',
@@ -84,7 +84,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       screen: 'Product details page (new from Combos)',
       items: [
         'Update opens the page with the section that has the unavailable optional customization open, the unavailable choice disabled with “Not available” in critical.',
-        'Nothing is required: no critical background, no Required tag, no “Required customizations” banner. The button is always “Confirm”, next to the quantity counter.',
+        'Nothing is required: no critical background, no Required tag, no “Required customisations” banner. The button is always “Confirm”, next to the quantity counter.',
       ],
     }
     const checkout = 'Go to checkout stays enabled and opens the checkout directly: no modal blocks it.'
@@ -93,8 +93,8 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         {
           screen: 'Cart',
           items: [
-            'Warning (yellow) banner “Customizations not available” instead of the critical one.',
-            'Each affected product shows how many customizations are affected (“1 customization”) with a warning icon and warning text color, and has an Update button.',
+            'Warning (yellow) banner “Update your customisations” instead of the critical one.',
+            'Each affected product shows how many customizations are affected (“Customisations: 1”) with a warning icon and warning text color, and has an Update button.',
             'An updated product keeps its place and shows a green “Updated” line; the banner collapses when the last one is updated. Removing or updating shows a snackbar with Undo.',
             checkout,
           ],
@@ -106,7 +106,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       {
         screen: 'Cart',
         items: [
-          'A warning (yellow) section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with warning icon and color and an Update button.',
+          'A warning (yellow) section with a carousel at the top of the cart replaces the banner; each card shows “Customisations: N” with warning icon and color and an Update button.',
           'An updated product leaves the section and fades into the list below with a green “Updated” line; the last one collapses the section.',
           checkout,
         ],
@@ -123,14 +123,14 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         'The footer shows a progress bar with an “X selections missing” tag, which becomes “All good” with a tick when done.',
       ],
     }
-    const checkout = 'Go to checkout is enabled while customizations are pending: it opens a sheet “Customizations not available” with a Review items button, which scrolls the cart back to the top.'
+    const checkout = 'Go to checkout is enabled while customizations are pending: it opens a sheet “Update your customisations” with a Back to cart button, which scrolls the cart back to the top.'
     if (option === 'explorations-1') {
       return [
         {
           screen: 'Cart',
           items: [
-            'Critical banner “Customizations not available” instead of the yellow “Missing selections”.',
-            'Each affected product shows how many customizations are affected (“2 customizations”) with a warning icon, and has a Review button.',
+            'Critical banner “Update your customisations” instead of the yellow “Missing selections”.',
+            'Each affected product shows how many customizations are affected (“Customisations: 2”) with a warning icon, and has an Update button.',
             'Products to review stay on top of the cart; a reviewed one moves after the last pending one with an animation and shows a green “Reviewed” line with a tick under its customizations.',
             'When the last one is reviewed, the banner collapses and the snackbar “All customizations reviewed” appears; if the last ones are solved by removing the products, it says “All products are available”.',
             checkout,
@@ -143,7 +143,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       {
         screen: 'Cart',
         items: [
-          'A critical section with a carousel at the top of the cart replaces the banner; each card shows “N customizations” with a warning icon and a Review button, and pagination dots sit below the cards.',
+          'A critical section with a carousel at the top of the cart replaces the banner; each card shows “Customisations: N” with a warning icon and an Update button, and pagination dots sit below the cards.',
           'A reviewed product leaves the section and fades into the list below with a green “Reviewed” line; the last one collapses the section and shows the snackbar “All customizations reviewed” (“All products are available” if they were removed instead).',
           checkout,
         ],
@@ -158,12 +158,11 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         'Go to checkout stays enabled when every product is unavailable: it opens a sheet “All items are not available” (“Replace them to continue.”) with a Review items button.',
       ]
     : []
-  const checkout = 'Go to checkout with unavailable products opens a sheet “N items are not available” (“We’ll not include them in your order, and you won’t be charged for them”) with Continue without them (goes on to checkout) and Review items (back to the top of the cart).'
+  const checkout = 'Go to checkout with unavailable products opens a sheet “You still have unavailable items” (“Go back to replace them, or checkout now—you won’t be charged for them.”) with Continue to checkout and Back to cart (back to the top of the cart).'
   const replacement: ChangeGroup = {
     screen: 'Replacement sheet',
     items: [
-      'Replace opens the sheet, titled “Select a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
-      'A product added as a replacement shows a green “Replacement” line with a tick, like “Reviewed”.',
+      'Replace opens the sheet, titled “Choose a replacement”, with the unavailable product in its header; it opens expanded with a 40px gap on top.',
       'After a replacement the snackbar offers Undo, which restores the cart. Once no unavailable product is left (replaced or removed) it says “All products are available”.',
     ],
   }
@@ -173,7 +172,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         screen: 'Cart',
         items: [
           'Unavailable products lead the cart list (no “Out of stock” section) with a “Not available” flag and a Replace button.',
-          'The banner counts them (“N items are not available”) and explains: “Replace them with similar items. If you don’t, you won’t be charged for them.”',
+          'The banner title is “Some items are not available” and explains: “Replace with similar items, or continue without being charged for them”.',
           'The banner goes away with the last unavailable product.',
           checkout,
           ...many,
@@ -187,7 +186,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
       screen: 'Cart',
       items: [
         'A critical section with a carousel at the top of the cart replaces the banner and the “Out of stock” section; each card has a Replace button.',
-        'The section title counts them (“N items are not available”) and keeps the “you won’t be charged” explanation.',
+        'The section title is “Some items are not available” with the explanation “Replace with similar items, or continue without being charged for them”.',
         'Cards are flagged “Not available” (not “Out of stock”), and pagination dots sit below the cards.',
         checkout,
         ...many,
