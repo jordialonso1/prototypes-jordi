@@ -89,7 +89,7 @@
   function unmet() {
     return sections.filter(function (s) { return s.min >= 1 && chosen[s.title].length < s.min; });
   }
-  /* CNA iterations: Pintxo sticky banner on top of the footer, "Required customizations: N" (N = still to fix). */
+  /* CNA iterations: Pintxo sticky banner on top of the footer, "Required customisations: N" (N = still to fix). */
   var bannerN = null, bannerEl = null, qty = Math.max(parseInt(q.get('qty'), 10) || 1, 1);
   if (miss.length) {
     var foot = document.querySelector('.pv-footer');
@@ -97,7 +97,7 @@
     if (!optional) {
       var banner = document.createElement('div');
       banner.className = 'pintxo-sticky-banner';
-      banner.innerHTML = '<p class="pintxo-sticky-banner__text">Required customizations: <b></b></p>';
+      banner.innerHTML = '<p class="pintxo-sticky-banner__text">Required ' + (live ? 'customizations' : 'customisations') + ': <b></b></p>';
       bannerN = banner.querySelector('b'); bannerEl = banner;
       foot.insertBefore(banner, foot.firstChild);
     }
@@ -179,7 +179,7 @@
       document.getElementById('pv-confirm').textContent = 'Confirm';
     } else if (miss.length) {
       var cs = curSection(), lastOne = missOrder[missOrder.length - 1] === cs;
-      document.getElementById('pv-confirm').textContent = live || missOrder.length === 1 || (lastOne && isFilled(cs)) ? 'Confirm changes' : 'Next';
+      document.getElementById('pv-confirm').textContent = live ? 'Confirm changes' : (missOrder.length === 1 || (lastOne && isFilled(cs))) ? 'Confirm' : 'Next';
     }
   }
 
