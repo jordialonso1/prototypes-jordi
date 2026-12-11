@@ -1,0 +1,5105 @@
+{
+ "store": {
+  "name": "Supermercado DIA",
+  "storeId": "725",
+  "addressId": "296845",
+  "layout": "GRID_VIEW_LAYOUT",
+  "vertical": "grocery-or-retail",
+  "city": "BCN",
+  "language": "en"
+ },
+ "sections": [
+  {
+   "id": "top-sellers-ts",
+   "title": "Top sellers",
+   "cover": null,
+   "products": [
+    {
+     "id": "4611686018457198232",
+     "name": "Pechuga Entera De Pollo Amarillo Selección De Dia 650 G Aprox.",
+     "description": "",
+     "price": 5.24,
+     "priceText": "5,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1c6f8ceb-37ce-40a0-9d4a-29e44d7e15e9.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196726",
+     "name": "Huevos Medianos M De Gallinas Criadas En Suelo Dia 12 Unidades",
+     "description": "",
+     "price": 3.0,
+     "priceText": "3,00 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fd1a4aa8-65c9-4de3-8344-4f185f69e2a1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5b32de54-eb2f-4025-a404-6b490c3470e3.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208886",
+     "name": "Papel Higiénico Dia La Llama 12 Unidades",
+     "description": "",
+     "price": 2.58,
+     "priceText": "2,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/922e528b-193a-412c-bfb3-804877e14b41.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a13829e9-fea7-434e-a933-0b030190e1ad.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197520",
+     "name": "Huevos Camperos Medianos/Grandes M/L Dia 10 Unidades",
+     "description": "",
+     "price": 3.35,
+     "priceText": "3,35 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d02ef76a-c1ec-4429-be59-106a6af6d514.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/517abdba-d282-48ef-994d-3b622a4f35bd.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457213635",
+     "name": "Pechuga Entera De Pollo Amarillo Selección De Dia 1.1 Kg Aprox.",
+     "description": "",
+     "price": 8.7,
+     "priceText": "8,70 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/3de1b6c4-1848-446c-a1a3-74c54d1fe944.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/04310a5a-181f-40b8-8f05-ae5e8fe7fbd2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203793",
+     "name": "Solomillos De Pollo Amarillo Selección De Dia 450 G Aprox.",
+     "description": "",
+     "price": 4.35,
+     "priceText": "4,35 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/eb09acac-a5e9-499e-902b-f674f95aece7.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212564",
+     "name": "Filetes De Pechuga De Pollo Amarillo Selección De Dia 620 G Aprox.",
+     "description": "",
+     "price": 4.79,
+     "priceText": "4,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/35704e21-3115-466b-ace5-78e9bff68e7d.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207719",
+     "name": "Papel De Cocina Absorbente Dia La Llama 3 Unidades",
+     "description": "",
+     "price": 2.63,
+     "priceText": "2,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6f237394-47ef-4dbd-af58-7234dcebb35e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a9679aca-45c3-4916-8e8a-f45f6a83d466.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457200955",
+     "name": "Plátano Bio 1 Kg Aprox.",
+     "description": "",
+     "price": 3.49,
+     "priceText": "3,49 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/394a3193-9eba-4bbf-a0c2-7468177af945.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457200217",
+     "name": "Espetec Casa Tarradellas 180 G",
+     "description": "Sin gluten",
+     "price": 2.61,
+     "priceText": "2,61 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1cbc8e4a-721f-4eac-a30b-eeda10365c36.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457204450",
+     "name": "Filete 1º De Vacuno Selección De Dia 450 G Aprox.",
+     "description": "",
+     "price": 9.21,
+     "priceText": "9,21 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8698dd6c-2098-4a31-a121-2c9d52f1a382.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/64eb46af-877a-49e5-8d62-821d51383ea2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018813289764",
+     "name": "Huevos grandes L de gallinas criadas en suelo Dia 12 unidades",
+     "description": "",
+     "price": 3.21,
+     "priceText": "3,21 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/10ba16e9-c05f-4241-8514-84b990fbad62.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2d3a0184-fcbb-4879-acb7-51c914a446f7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201788",
+     "name": "Plátano De Canarias 1 Kg Aprox.",
+     "description": "",
+     "price": 2.99,
+     "priceText": "2,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d3e6a4eb-093a-42ac-a42e-53c1bc002f8c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7a835210-38b5-4f0d-839f-f8b026b872d9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199720",
+     "name": "Yogur Griego Dia Fidias Vaso 1 Kg",
+     "description": "",
+     "price": 2.51,
+     "priceText": "2,51 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/98bbf8f0-420d-433b-ba2a-3dc596acbc37.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/a0080f74-6099-442c-a859-6c9d09a6f327.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210417",
+     "name": "Cuartos Traseros De Pollo Amarillo Selección De Dia 850 G Aprox.",
+     "description": "",
+     "price": 3.32,
+     "priceText": "3,32 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/574d4741-4114-4fb0-a310-7c824df53160.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018906208241",
+     "name": "Frambuesa Majestic Dulce Tarrina 170Gr",
+     "description": "",
+     "price": 2.89,
+     "priceText": "2,89 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a0b3de3facbb23897560391.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018911686093",
+     "name": "Arándanos Sekoya 300 G",
+     "description": "",
+     "price": 4.79,
+     "priceText": "4,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a2167906d6e15f091f5624d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a2168006d6e15f091f56912.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199424",
+     "name": "Burrata Fresca Dia Selección Mundial 150 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/be980630-4665-46f8-bdac-77f2d965d36c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8a8eade3-52cb-49f4-92db-64162c56b91f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197287",
+     "name": "Entrecot De Lomo Bajo De Vacuno Selección De Dia 420 G Aprox.",
+     "description": "",
+     "price": 11.42,
+     "priceText": "11,42 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/12b180cf-b247-45ff-a5d5-572f836e651d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4fd788cc-f619-4285-a513-53b322a75b51.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197411",
+     "name": "Huevos Ecológicos Grandes/Medianos M/L Dia 6 Unidades",
+     "description": "",
+     "price": 3.31,
+     "priceText": "3,31 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6c1d96cb-122e-4442-a25d-8afa28e3ee42.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/58a3749c-89b8-4b17-b0a6-0c6498092b11.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "promotions-pr",
+   "title": "Promotions",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/344388c3-28fb-4ad8-82af-e895758f2a74.jpg",
+   "products": [
+    {
+     "id": "4611686018457196372",
+     "name": "Bombones Rellenos De Coco Y Almendra Ferrero Raffaello 150 G",
+     "description": "Bombones Rafaello Ferrero Crujientes especialidades con relleno cremoso de coco y una almendra entera, 150gr\nApto para vegetarianos ovolácteos. No apto para veganos",
+     "price": 4.82,
+     "priceText": "4,82 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f587892b-9942-4214-962e-039177c44a3f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/83b888cd-fa5f-4e10-b817-1f1b9a353e3a.jpg"
+     ],
+     "promotion": "-20%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "especial-navidad-sc.64761301",
+   "title": "¡Especial Navidad!",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/eb12c0e7-fba9-4c83-bf7f-b72f3fd2cf54.png",
+   "products": [
+    {
+     "id": "4611686018813289779",
+     "name": "Roscón De Reyes Sin Relleno Sin Gluten El Horno Real Caja 350 G",
+     "description": "",
+     "price": 9.44,
+     "priceText": "9,44 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/23b91dbc-ac5e-4c04-812c-29e722e7b65a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ff6acc74-22ad-4ae0-bfba-a129745ef4db.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "recomendados-y-novedades-sc.44462956",
+   "title": "Recomendados y Novedades",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2358725c-e6a2-44c5-8e11-1497351a089f.png",
+   "products": [
+    {
+     "id": "4611686018968728858",
+     "name": "Carne De Cerdo Pulled Pork Con Verduras Alto En Proteínas Dia Al Punto 330 G",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6aa96aba5ffb4ed5367581cd.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6aa96ae4286db7fffda41e6d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018960994468",
+     "name": "Mozzarella Light Dia Selección Mundial 125 G",
+     "description": "",
+     "price": 1.31,
+     "priceText": "1,31 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6e82c9209a6c7268757.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6ff59c2abe24e225345.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018956741655",
+     "name": "Vino Tinto Crianza D.o. Ribera Del Duero Abrigaño 75 Cl",
+     "description": "",
+     "price": 4.57,
+     "priceText": "4,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8579e213ab4b99861eb42f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a857a3c343006b006114bc6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018966665262",
+     "name": "Mango Congelado Dia Fruticampo 300 G",
+     "description": "",
+     "price": 1.99,
+     "priceText": "1,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6aa0611a8c16505ed63da2e1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6aa0613bb7e9ea52f0dfadf8.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018960994484",
+     "name": "Torreznos De Soria Dia Nuestra Alacena 215 G",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6e82c9209a6c7268752.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a8dcadc0a6ca9b02e3ec36a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018960994496",
+     "name": "Tarta De Zanahoria Congelada Dia Caprichoso 350 G",
+     "description": "",
+     "price": 6.29,
+     "priceText": "6,29 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6e82c9209a6c7268754.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6ff59c2abe24e225344.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018815899975",
+     "name": "Servilletas Cocktail 2 Capas La Llama Dia Bolsa 100 Unidades",
+     "description": "",
+     "price": 1.04,
+     "priceText": "1,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1cfb72f8-39eb-49b6-99b5-f9a75a170bb6.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871436",
+     "name": "Croquetas De Boletus Con Trufa Dia Al Punto 300 G",
+     "description": "",
+     "price": 2.99,
+     "priceText": "2,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac8b50112d284c5976036e9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ac8b554e59cef396c1d7eb6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018943684520",
+     "name": "Pétalos De Lomo 50% Duroc Dia Nuestra Alacena 80 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6317ca35703070b434d137.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a631829e12328209abd3e90.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871438",
+     "name": "Croquetas De Carrillera De Cerdo Dia Al Punto 300 G",
+     "description": "",
+     "price": 2.99,
+     "priceText": "2,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac8b50112d284c5976036f4.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ac8b554e59cef396c1d7eaf.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945272863",
+     "name": "Queso Feta D.O.P. En Dados Dia Selección Mundial 150 G",
+     "description": "",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee1d.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018953792599",
+     "name": "Protegeslip Ultrafino Esos Dias 30 Unidades",
+     "description": "",
+     "price": 1.37,
+     "priceText": "1,37 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a7b341c83c2b5ee85080923.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a7b342fd0b8a71f54204f58.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945272858",
+     "name": "Crunchy Muesli 0% Azucares Añadidos Gran Dia 500 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee23.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a6a1eb3aae2796a18787aca.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018960994489",
+     "name": "Salchichón A La Pimienta Dia Nuestra Alacena 100 G",
+     "description": "",
+     "price": 1.94,
+     "priceText": "1,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6e82c9209a6c7268750.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a8dcadc0a6ca9b02e3ec369.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018694387802",
+     "name": "Refresco De Cola Zero Sabor Cítrico Hola Cola De Dia Lata 33 Cl",
+     "description": "",
+     "price": 0.45,
+     "priceText": "0,45 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/5ae30d9d-0d17-4cd0-9f56-a0fdd6ae042e.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/cbe02249-c028-47c6-94ce-ee53abdde179.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945448334",
+     "name": "Salsa Amatriciana Dia Salseo 350 G",
+     "description": "",
+     "price": 2.2,
+     "priceText": "2,20 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee13.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a6a1eb3aae2796a18787ad4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018970365362",
+     "name": "Mojicones Con Aceite De Oliva Virgen Extra El Molino De Dia 420 G",
+     "description": "",
+     "price": 2.93,
+     "priceText": "2,93 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ab2aaab06fab63a89234e55.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ab2aae1c7388484f6dd6719.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018943684519",
+     "name": "Aros De Avena Y Cacao Gran Dia 400 G",
+     "description": "",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6317ca35703070b434d139.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a631829e12328209abd3e91.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018954800480",
+     "name": "Galletas De Animales Prehistóricos Galleteca De Dia 130 G",
+     "description": "",
+     "price": 1.05,
+     "priceText": "1,05 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a7b341c83c2b5ee85080922.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a7b348dd0b8a71f5420501f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945272865",
+     "name": "Hélices Vegetales Dia Al Diante 1 Kg",
+     "description": "",
+     "price": 1.74,
+     "priceText": "1,74 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee22.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a6a1e08c3ceffc9a4dc35a5.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018953792589",
+     "name": "Salchichas Grandes Con Queso Dia Funky Frank 330 G",
+     "description": "",
+     "price": 1.88,
+     "priceText": "1,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a7b341c83c2b5ee8508091c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a7b342fd0b8a71f54204f56.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945793041",
+     "name": "Sazonador Para Paella Con Azafrán Dia Vegecampo 12 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee1e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a6a1e08c3ceffc9a4dc35b4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871447",
+     "name": "Croquetas De Vieira Y Parmesano Dia Al Punto 300 G",
+     "description": "",
+     "price": 2.99,
+     "priceText": "2,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac8b50112d284c5976036fe.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ac8b554e59cef396c1d7eb1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018951283731",
+     "name": "Queso De Oveja Añejo En Aceite Dia El Cencerro 200 G",
+     "description": "",
+     "price": 3.67,
+     "priceText": "3,67 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a7056f2bfe8ad4985b995e9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a70570cf30aae425e18f48a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "frutas-y-verduras-sc.44463296",
+   "title": "Frutas y Verduras",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e2d19bd9-ef28-4056-989f-3785ca7d007e.png",
+   "products": [
+    {
+     "id": "4611686018457200822",
+     "name": "Aguacate Unidad 250 G. Aprox",
+     "description": "",
+     "price": 1.42,
+     "priceText": "1,42 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dc193df7-4553-41c2-86a1-822ba189f56f.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202353",
+     "name": "Aguacate Bio Bandeja 400 G",
+     "description": "",
+     "price": 2.99,
+     "priceText": "2,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a74ba437-5ef3-4017-a367-bbafe699e7f0.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018984196100",
+     "name": "Aguacate 700 G",
+     "description": "",
+     "price": 2.75,
+     "priceText": "2,75 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad9d9f2363402f5101fa5cb.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018801859445",
+     "name": "Aguacate Light Unidad",
+     "description": "",
+     "price": 2.79,
+     "priceText": "2,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8bda21e8-1949-48fd-b4d0-449d28d90444.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/641e7c49-6bf0-4f4c-9a12-2993b995b128.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "huevos-y-lacteos-sc.44463005",
+   "title": "Huevos y Lácteos",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/961881ed-4f4c-46e5-b82a-9b4081d43946.png",
+   "products": [
+    {
+     "id": "4611686018872215616",
+     "name": "Queso Cottage Philadelphia 175 G",
+     "description": "Philadelphia            (8.33 € / Kilo)",
+     "price": 1.58,
+     "priceText": "1,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac7768cf500e3a5bbb0c9f6.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ac7768ef500e3a5bbb0ca5a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199424",
+     "name": "Burrata Fresca Dia Selección Mundial 150 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/be980630-4665-46f8-bdac-77f2d965d36c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8a8eade3-52cb-49f4-92db-64162c56b91f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018924598727",
+     "name": "Queso Fresco Cottage Dia Lactea 200 G",
+     "description": "",
+     "price": 1.53,
+     "priceText": "1,53 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a397aff95c3a25fb2aa67d9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a397bb195c3a25fb2aa6a63.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210454",
+     "name": "Queso Feta D.O.P. Dia Selección Mundial 150 G",
+     "description": "",
+     "price": 2.72,
+     "priceText": "2,72 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/18af6757-b2c0-459b-9cf6-63d1ac204d80.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f9cd1e60-887b-4483-81da-4d6067b308d0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199553",
+     "name": "Queso Fresco Batido Rico En Proteínas Granja Rinya 400 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/90de46b6-78ab-4c14-bbda-ea89cdc30b06.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/66ec7dce-3b06-4345-b15d-bbe1037f3faa.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018960994468",
+     "name": "Mozzarella Light Dia Selección Mundial 125 G",
+     "description": "",
+     "price": 1.31,
+     "priceText": "1,31 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6e82c9209a6c7268757.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a8dc6ff59c2abe24e225345.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198759",
+     "name": "Mozzarella Fior Di Latte 100% Natural Dia Selección Mundial 125 G",
+     "description": "",
+     "price": 1.04,
+     "priceText": "1,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6975326c-329e-42f0-b415-6098bb38de27.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/32fca55b-f1b2-42ae-a53e-c2f052f44158.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198987",
+     "name": "Queso Fresco De Cabra Dia El Cencerro 250 G",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f9f16ba4-779b-416a-a7d6-e1aba766c73b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8823b60b-276f-4aad-8f86-d24110f39957.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197989",
+     "name": "Queso Fresco De Vaca Dia El Cencerro 250 G",
+     "description": "",
+     "price": 1.99,
+     "priceText": "1,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6d68604a-07bc-421d-9858-7a7108187017.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/77ee3714-5b5d-4c98-b391-facc824f99b0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018551266824",
+     "name": "Ricotta Dia Selección Mundial 250 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e372072b-de30-4191-9dc8-e253809441b2.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/24878f65-da4b-4948-892d-5020898a22c4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018956741707",
+     "name": "Cottage Yester Farms 300G",
+     "description": "",
+     "price": 2.61,
+     "priceText": "2,61 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/a53368a0617df5e9f532156d175ca7a6f52663e4b527423bc30085105b992c7c",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198974",
+     "name": "Queso Fresco 0% M.G. Dia Láctea 4 X 62.5 G",
+     "description": "",
+     "price": 1.42,
+     "priceText": "1,42 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d97e742f-db3b-494b-b803-4a6654f529ab.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6d00c12a-6b20-4fd4-bd13-334eed8de28e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197955",
+     "name": "Queso Fresco De Burgos Dia Láctea 4 X 62.5 G",
+     "description": "",
+     "price": 1.36,
+     "priceText": "1,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/539f2f8c-31cb-4947-a219-9defe111e62e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0f49101d-47fc-4503-84ba-1d3ddeaaa333.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199611",
+     "name": "Mozzarella Di Bufala Campana D.O.P. Dia Selección Mundial 125 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/27a726db-feb6-4c95-a3fc-f17d1c27fdaf.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/23d9a9af-89dd-44ec-82a8-80ba3636f730.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197164",
+     "name": "Perlas De Mozzarella Selección Mundial De Dia Tarrina 125 G",
+     "description": "",
+     "price": 1.88,
+     "priceText": "1,88 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/a6411943-306b-42be-9d8a-9123ec2637e7.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/93bb8828-fe97-4f02-be9e-e4fc1b9a745f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018945272863",
+     "name": "Queso Feta D.O.P. En Dados Dia Selección Mundial 150 G",
+     "description": "",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a6a1dee7c91f3b0e0a0ee1d.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196598",
+     "name": "Queso Fresco Protein Plus Burgo De Arias Tarrina 3 X 70 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a6058f39-341d-446b-a825-c6b090b736ab.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199105",
+     "name": "Queso Mascarpone Dia Selección Mundial 250 G",
+     "description": "",
+     "price": 3.04,
+     "priceText": "3,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/92a215a4-67ee-40de-a9ba-0bb5a7b9b8d1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8624db00-108b-4c11-834e-b7e365a8506c.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457200434",
+     "name": "Queso Fresco De Burgos Sin Lactosa Dia Láctea 4 X 62.5 G",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/65caff65-f412-454d-bbd5-a1a28a1d0ab7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/245be541-0b90-4d7d-ab4f-b5203a5fed5d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198111",
+     "name": "Queso Fresco Natural Dia Lactea Pack 2 X 250 Gr.",
+     "description": "",
+     "price": 2.37,
+     "priceText": "2,37 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e6755102-a40b-448a-9b2d-74033c7e23e0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2cae1b28-7149-482d-a8bf-0b911b775d3d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199007",
+     "name": "Queso Fresco Burgo De Arias 3 X 72 G",
+     "description": "",
+     "price": 3.56,
+     "priceText": "3,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/33f38034-4ee5-4fd7-9eef-c01f6a79a400.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/898d937b-31f3-42b4-b05e-096140c93bf3.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/77df283e-2212-4bd9-92c0-9783c1f01115.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199414",
+     "name": "Queso Fresco 0% M.G. Burgo De Arias 3 X 72 G",
+     "description": "",
+     "price": 3.56,
+     "priceText": "3,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/61dfbf14-2f69-49be-be28-772f37ae90f0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1e6697e9-107e-4469-985c-adedbc1a7851.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198626",
+     "name": "Queso Fresco Bajo En Sal Dia Láctea 4 X 62.5 G",
+     "description": "",
+     "price": 1.53,
+     "priceText": "1,53 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/89c4ca32-2cf9-4bec-9638-29b2b1fc583d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/3860d4c9-ded5-4039-8d2e-b8a50018de5a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018998585681",
+     "name": "Boursin Truffle 150g",
+     "description": "",
+     "price": 2.0,
+     "priceText": "2,00 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/4948ca4cae380191631694225619f72e77879b5c522647608d2b442d89a3f089",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "charcuteria-carne-y-pescado-sc.44462570",
+   "title": "Charcutería, Carne y Pescado",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/78e6a4cf-3be0-490d-ba66-dd77e79f437a.png",
+   "products": [
+    {
+     "id": "4611686018457199677",
+     "name": "Jamón Cocido Extra 97% Dia Nuestra Alacena 150 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a15598f5-1cd0-4498-b0dd-c7f80826f27e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4c137913-0a75-451f-ac38-321bb4dec0cf.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018755300441",
+     "name": "Pétalos De Jamón Cocido 93% Duroc 50% Dia Nuestra Alacena 90 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0302264e-b2b9-4034-b9bf-a9d8a527ec3c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/3e1145e6-36b7-4776-a8fb-f437a009fab2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199383",
+     "name": "Jamón Cocido Extra Elpozo 1954 Sobre 150 G",
+     "description": "Jamón cocido extra edición 1954, sin gluten ni lactosa, de ElPozo.",
+     "price": 2.1,
+     "priceText": "2,10 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c28d36c3-8f7b-4ee4-b319-94c661a16d79.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018642571728",
+     "name": "Jamón Cocido Campofrío Finissimas 75 G",
+     "description": "",
+     "price": 1.05,
+     "priceText": "1,05 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c6a03bb0-52a1-49a4-a132-a3e28bffa9ec.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018488926161",
+     "name": "Jamón Cocido Braseado 97% Dia Nuestra Alacena 150 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c63c1b13-5253-4a63-ab11-59137e7b6dff.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9a2c37df-af5d-4a00-a28b-2f7dff79d018.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018984196080",
+     "name": "Jamón Cocido 90% Reducido En Sal Dia Nuestra Alacena 200 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad9d9f2363402f5101fa5c9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ad9da232d09e462bf2c421a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018537111068",
+     "name": "Jamón Cocido 97% Reducido En Sal Dia Nuestra Alacena 150 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/50e3f814-82eb-4edf-8fd2-f20d2a4f09a5.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/aaf61574-8949-4447-9d1b-fe041cc4b465.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199412",
+     "name": "Maxi York Elpozo 300 G",
+     "description": "",
+     "price": 2.1,
+     "priceText": "2,10 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1dc70d28-4adf-4b8f-b6c4-62cccf9b2cfb.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6f58fc82-459f-445f-b170-f1f4e2c8b087.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018566984010",
+     "name": "Paleta Cocida Dia Nuestra Alacena 180 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bb6b2d75-7c45-440e-9b22-5af050259771.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a77a2793-b67f-4c7e-b92e-56c4ce14f8f4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018981430574",
+     "name": "Jamón Cocido 90% Dia Nuestra Alacena 2 X 225 G",
+     "description": "",
+     "price": 4.09,
+     "priceText": "4,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad1ba5065e4538e9bee72d0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ad1dd6514df250d38eb44e9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018984196191",
+     "name": "Jamón Cocido Extra 90% Dia Nuestra Alacena 250 G",
+     "description": "",
+     "price": 2.93,
+     "priceText": "2,93 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad9d9f2363402f5101fa5c6.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ad9da232d09e462bf2c422d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018984196196",
+     "name": "Jamón Cocido Extra 90% Dia Nuestra Alacena 180 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad9d9f2363402f5101fa5cd.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ad9da232d09e462bf2c4231.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "agua-y-refrescos-sc.44462559",
+   "title": "Agua y Refrescos",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/28f45413-b5fe-42f8-8f55-2a56e85d9708.png",
+   "products": [
+    {
+     "id": "4611686018457202765",
+     "name": "Coca-Cola Zero Azúcar 330 Ml",
+     "description": "Nada como el sabor auténtico de una Coca-Cola Zero bien fría para hacer el momento todavía más especial. Con todo el sabor original de Coca-Cola, sin azúcar y sin calorías. Disfrútala en cualquier momento, lugar y ocasión en su lata de 330 ml. Tu Coca-Cola, aún más refrescante con mucho hielo y una rodaja de lima o limón. Envase 100% reciclable.",
+     "price": 0.99,
+     "priceText": "0,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b078b1e2-ba39-4652-8147-ba387efa6886.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/94528731-6551-4e7f-ae07-88bb4bd43f10.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202168",
+     "name": "Coca-Cola Zero Azúcar Zero Cafeína 330 Ml",
+     "description": "Nada como el sabor auténtico de una Coca-Cola Zero Zero bien fría para hacer el momento todavía más especial. Con todo el sabor original de Coca-Cola, sin azúcar, sin calorías y sin cafeína. Disfrútala en cualquier momento, lugar y ocasión en su lata de 330 ml. Tu Coca-Cola, aún más refrescante con mucho hielo y una rodaja de lima o limón. Envase 100% reciclable.",
+     "price": 0.99,
+     "priceText": "0,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f60ffb5d-1603-4fcd-b48a-5bc0bc76f448.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/651fc5fd-17bf-4b61-b68d-8548484d8a75.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201929",
+     "name": "Coca-Cola 6 X 200 Ml",
+     "description": "",
+     "price": 4.75,
+     "priceText": "4,75 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/10b97eb2-4c01-44b4-aef8-5478c33e36a6.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b6e8ddc9-746a-4452-b62e-73b4aeebabc8.jpg"
+     ],
+     "promotion": "-16%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201978",
+     "name": "Coca-Cola Zero Azúcar 6 X 200 Ml",
+     "description": "",
+     "price": 4.5,
+     "priceText": "4,50 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/85a7abb5-25dd-4e37-b782-fd975f93cec7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4dde821b-fe81-4570-931d-3f1e824d28e0.jpg"
+     ],
+     "promotion": "-16%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202488",
+     "name": "Refresco De Cola Zero Dia Hola Cola 330 Ml",
+     "description": "",
+     "price": 0.39,
+     "priceText": "0,39 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5789c339-51f2-4ba7-b1e1-424714f1928d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/952d62dd-d196-45c5-b710-a4858b86143a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203509",
+     "name": "Coca-Cola Zero Azúcar 2 L",
+     "description": "",
+     "price": 2.27,
+     "priceText": "2,27 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/40d7283d-a9d7-490c-88c8-b0f9b425a0bb.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/12fc5889-b068-4207-bea0-0f7c67667e82.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 4,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202634",
+     "name": "Coca-Cola Light 330 Ml",
+     "description": "",
+     "price": 0.99,
+     "priceText": "0,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/eff34a1e-e7ce-4087-aded-d30f47bc20c2.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c1a90e58-eae0-4fc8-a59b-ab7e5b99f7bf.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201974",
+     "name": "Coca-Cola Zero Azúcar 12 X 330 Ml",
+     "description": "",
+     "price": 11.64,
+     "priceText": "11,64 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/344388c3-28fb-4ad8-82af-e895758f2a74.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2c046177-b4dc-4e09-881d-4cbdb2e5496d.jpg"
+     ],
+     "promotion": "-7%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202450",
+     "name": "Coca-Cola 330 Ml",
+     "description": "Coca-Cola Sabor Original, es una bebida refrescante con el sabor inconfundible de tu Coca-Cola de siempre desde 1886. Disfrútala en cualquier momento, lugar y ocasión con esta lata de 330 ml. Tu Coca-Cola, aún más refrescante con mucho hielo y una rodaja de lima o limón. Envase 100% reciclable.",
+     "price": 1.01,
+     "priceText": "1,01 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f239099c-fb07-4e89-8649-75f1254ec21f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/41260372-ad97-424d-a83d-2aafa3292e06.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202044",
+     "name": "Coca-Cola 2 L",
+     "description": "",
+     "price": 2.63,
+     "priceText": "2,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/69ba1426-4a4b-4364-afbf-2407b0cd3946.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9e9f791f-1d5f-4263-ab78-bd67c940edee.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 4,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202508",
+     "name": "Coca-Cola Zero Azúcar 2 X 2 L",
+     "description": "",
+     "price": 4.36,
+     "priceText": "4,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bac9871b-2805-4b21-b14d-30688b92402e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f6b7fd77-7ce5-4204-b167-5ab2fbdb9e86.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 2,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018511559587",
+     "name": "Coca-Cola Zero Azúcar 2 X 1.25 L",
+     "description": "",
+     "price": 3.56,
+     "priceText": "3,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/60487f47-6dca-4fe5-ad87-b36e85dd4026.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c92d43e7-37df-467a-bf00-2f259d81f448.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 3,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202172",
+     "name": "Coca-Cola Zero Azúcar Zero Cafeína 12 X 330 Ml",
+     "description": "Pack de 12 latas de Coca-Cola sin azúcar ni cafeína.",
+     "price": 11.64,
+     "priceText": "11,64 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ff1b60a4-6d5d-4389-a14b-3a31fb43e064.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9c24513b-0d8a-4398-bead-51cccb6224cd.jpg"
+     ],
+     "promotion": "-7%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202908",
+     "name": "Coca-Cola Zero Azúcar Zero Cafeína 2 L",
+     "description": "",
+     "price": 2.27,
+     "priceText": "2,27 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1f2ce6be-3ac6-4365-b442-0e4c465f969a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8cc10cb1-d091-43b8-a11c-6cc34414f866.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 4,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203306",
+     "name": "Coca-Cola 2 X 2 L",
+     "description": "",
+     "price": 5.09,
+     "priceText": "5,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/152231ad-1451-48ef-951f-dfab30e5a917.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7702543d-3e18-4d94-b91f-5a80e401952d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 2,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203177",
+     "name": "Coca-Cola 1.25 L",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2da87919-8f41-4e7a-ab26-bf3d34dacb8b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/be28fab9-3957-445a-9cc9-e22decee74e9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202112",
+     "name": "Coca-Cola Zero Azúcar Zero Cafeína 2 X 2 L",
+     "description": "",
+     "price": 4.82,
+     "priceText": "4,82 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/80272acf-2aa4-4c11-b3d4-d3d76b9a7133.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c4a472da-398b-46ff-955e-7442b139784b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 2,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202567",
+     "name": "Coca-Cola Zero Azúcar 500 Ml",
+     "description": "Este art&iacute;culo se vende en lotes de 24 unidades. El precio es por unidad. Bebida refrescante aromatizada. 500 ml. Sabor cocacola zero. \t0,5 &euro;/l.",
+     "price": 1.78,
+     "priceText": "1,78 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/82877187-7dce-45d7-8b7b-886e1e32de7c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f7e599a9-1655-476a-b68e-da0e287fe82f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203343",
+     "name": "Coca-Cola 12 x 330 ml",
+     "description": "Pack de 12 latas de Coca-Cola clásica.",
+     "price": 12.36,
+     "priceText": "12,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5e5779a6-af2c-4842-815a-907ad9ff5692.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8e85521f-ed60-4e93-a9a9-a51f50afe9c0.jpg"
+     ],
+     "promotion": "-7%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202057",
+     "name": "Refresco De Cola Dia Hola Cola 2 L",
+     "description": "",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/44048e62-7916-46f2-aa4a-269baf457d86.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9c794c1f-403e-4c1d-92aa-4759b3e3795d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 4,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203235",
+     "name": "Refresco De Cola Zero Sin Cafeína Dia Hola Cola 330 Ml",
+     "description": "",
+     "price": 0.39,
+     "priceText": "0,39 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/aa1902be-10c7-41f6-bb98-212b10eadd69.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b5c09660-8cdb-439e-818e-a396bbadfed9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203302",
+     "name": "Pepsi Zero Azúcar 330 Ml",
+     "description": "",
+     "price": 0.94,
+     "priceText": "0,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b4ae3f80-9170-476e-a2be-eec6f24cf86d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/98df2b9c-18d5-4f3c-841f-ea5c8ace4c68.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203143",
+     "name": "Pepsi Zero Azúcar 2 X 1.75 L",
+     "description": "",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/50727e8b-56bf-4f09-9efb-36f0141e7b9c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b20b2b9c-0ded-4909-8554-c57e4bf199aa.jpg"
+     ],
+     "promotion": "-20%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 2,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203151",
+     "name": "Coca-Cola Zero Azúcar Zero Cafeína 1.25 L",
+     "description": "",
+     "price": 1.88,
+     "priceText": "1,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/499bf9f5-25f3-4a26-84a2-b9240799d076.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/55191d0d-399d-463c-b467-d61f243be3db.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "desayunos-sc.44463365",
+   "title": "Desayunos",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e15fed1a-d67b-4006-b42a-a32da2bab9a2.png",
+   "products": [
+    {
+     "id": "4611686018457209751",
+     "name": "Cápsulas De Café Expresso Descafeinado Intenso Dolce Gusto 16 Unidades",
+     "description": "Compatible con máquina de café Dolce Gusto",
+     "price": 5.56,
+     "priceText": "5,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/889c9c01-d2d2-4c90-ad0e-ae443ac6a278.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4ce49d4d-52cd-4149-ac8f-1a0f5619296a.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/353476de-5a63-46fe-a2eb-de81d89b4ff7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209087",
+     "name": "Café Con Leche En Cápsulas Descafeinado Nescafé Dolce Gusto Caja 16 Unidades",
+     "description": "Este cremoso café con leche Descafeinado es equilibrado con suaves notas a cereal tostado y avellana",
+     "price": 5.56,
+     "priceText": "5,56 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/72840d01-7874-48e9-8f29-cb6b1b03bcea.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/62468be5-1b1a-4142-8923-aa9673338e65.jpg",
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/8b3c9261-9901-40ab-bfb0-bc52065b170a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207898",
+     "name": "Café En Cápsulas Espresso Colombia Arom'Arte  De Dia Caja 10 Unidades",
+     "description": "",
+     "price": 2.51,
+     "priceText": "2,51 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/d17fb73d-1767-48b0-8c3e-aa297dce086d.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/18ab79a6-1dcb-4815-8cff-7117b6c95dfe.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207895",
+     "name": "Cápsulas De Café Colombia L'Or 10 Unidades",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/73ebf8a7-490c-4b2d-98f4-dc2a31d8149f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e37b4fbf-1508-4fdc-80d5-0da2ba0af72e.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8f9edc5f-4746-43f2-ab89-8bf86dcd9107.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207963",
+     "name": "Café En Cápsulas Espresso Intenso Arom'Arte  De Dia Caja 20 Unidades",
+     "description": "",
+     "price": 4.1,
+     "priceText": "4,10 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/b6946c98-2f4f-4788-b9eb-6283fab4d3e6.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/0fd07c21-ac55-4d3c-9051-af0077334ef0.jpg",
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/eeda3323-81c4-4cce-9840-82877dfc0d0d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210619",
+     "name": "Cápsulas De Café Extra Intenso Dia Arom'Arte 20 Unidades",
+     "description": "",
+     "price": 4.1,
+     "priceText": "4,10 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/47a74674-1abc-4ad0-9fff-d22cfdbb60d6.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/aac9ac3d-0ba4-4b0c-84ab-13c2539b3281.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209496",
+     "name": "Café Con Leche En Cápsulas Nescafé Dolce Gusto Caja 16 Unidades",
+     "description": "Un café con leche clásico y delicioso, con notas a cereal y coronado con una sedosa capa de crema",
+     "price": 5.56,
+     "priceText": "5,56 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/9cfcab14-38ae-4bde-b5c3-39566a135925.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/3e812f44-0d2c-4a42-b9a0-dbb1ea77843f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209580",
+     "name": "Café En Cápsulas Espresso Ristretto Arom'Arte  De Dia Caja 20 Unidades",
+     "description": "",
+     "price": 4.1,
+     "priceText": "4,10 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/5c84282c-838a-4c42-94fe-0ce550ca1d1a.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/80d89364-288e-438e-abec-68a56efdbab9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457214379",
+     "name": "Cápsulas De Café Grande Intenso Dolce Gusto 16 Unidades",
+     "description": "",
+     "price": 5.56,
+     "priceText": "5,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/41ce7c08-5589-455d-966d-c943e1e37ed7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d1066976-1a35-424d-bcc5-3e5386ae33cf.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e41cb44e-c4bb-45d7-985c-b024d509b422.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209766",
+     "name": "Café En Cápsulas Espresso Brasil Arom'Arte  De Dia Caja 10 Unidades",
+     "description": "",
+     "price": 2.51,
+     "priceText": "2,51 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/0a6330f8-a1b0-4a13-a060-9d3bc762efe2.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/0c9e43c5-08fa-452e-b491-b613c75853a8.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209053",
+     "name": "Cápsulas De Café Espresso Ristretto Starbucks 10 Unidades",
+     "description": "Cápsulas Nespresso. El original Espresso Roast de Starbucks es un café con un dulce sabor caramelizado.",
+     "price": 4.4,
+     "priceText": "4,40 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2fc6b209-bd5d-43e6-81cb-635385b4ebeb.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e604b683-e567-42f6-b538-7a6befa9b4a6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207337",
+     "name": "Café En Cápsulas Espresso Fortissimo Arom'Arte  De Dia Caja 20 Unidades",
+     "description": "",
+     "price": 4.1,
+     "priceText": "4,10 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/b88d1189-7a37-4148-a64f-b0d5bfc6c055.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/9b8f6b82-1bcf-4edd-bfef-a60a2f8b51d1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018860604171",
+     "name": "Cápsulas De Café Espresso Palermo Dolce Gusto 14 Unidades",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/699cab2c474723a4cb2cd307.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/699cab2e474723a4cb2cd32b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018848783490",
+     "name": "Cápsulas De Café Ristretto Starbucks 10 Unidades",
+     "description": "",
+     "price": 4.51,
+     "priceText": "4,51 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7db3cbfa-621a-4ffd-afbb-2bc86079ef9e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7515ae36-b3ee-4cab-8b98-4241643872e6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203461",
+     "name": "Café Con Leche En Cápsulas Nescafé Dolce Gusto Caja 30 Unidades",
+     "description": "Cápsulas que contienen café y leche en polvo, perfectas para preparar una deliciosa taza de café con leche en tu máquina Dolce Gusto.",
+     "price": 9.23,
+     "priceText": "9,23 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/5e4c7d8b-2136-4fc1-b63c-d381064e7230.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/b4aa29fd-d9fe-465d-ab64-89bf23b80e36.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210569",
+     "name": "Cápsulas De Café Ristretto Descafeinado L'Or 10 Unidades",
+     "description": "Cápsulas de café Ristretto descafeinado L'Or Café, paquete de 10 unidades.",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e54786d9-4d54-4c3c-8e42-03654e3e0339.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4f4b6649-c020-4a61-9d1c-2fa47f7d8850.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018612553014",
+     "name": "Café Con Leche En Cápsulas Genova Nescafé Dolce Gusto Caja 14 Unidades",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bfda34ae-4252-4c7c-b846-8a1608ebfb8d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b0ff9085-1b44-4168-95fc-382c6b326c72.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/3d70a85b-6887-42fc-a739-0fb6f3a58fd0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209529",
+     "name": "Cápsulas De Café Descafeinado Dia Arom'Arte 20 Unidades",
+     "description": "",
+     "price": 4.1,
+     "priceText": "4,10 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c331554b-cd9d-42a6-92c6-743027d5e1ab.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ea00bfcd-b4d6-4f2b-bf12-0acfeacf0bb6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209265",
+     "name": "Café En Cápsulas Cortado Nescafé Dolce Gusto Caja 16 Unidades",
+     "description": "Compatible con máquina de café Dolce Gusto",
+     "price": 5.56,
+     "priceText": "5,56 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/599822c5-f2a4-4ada-9a8c-6994876cf55a.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/7ef82349-01ae-46c6-8edf-355075d034a3.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018566982949",
+     "name": "Café En Cápsulas Capuccino Con Aroma A Caramelo Ubago Caja 16 Unidades",
+     "description": "",
+     "price": 4.09,
+     "priceText": "4,09 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/50ca96ad-c687-4daf-ad6f-0c67444ee298.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/ecbd3745-ecf1-4742-b3c6-ce783de928e3.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018872096383",
+     "name": "Cápsulas De Café Descafeinado Dia Cafetería 16 Unidades",
+     "description": "",
+     "price": 3.63,
+     "priceText": "3,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a8462199-4957-4fb9-b984-65f9a9ea8dbe.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/482487ab-5bf1-4cb3-ab23-3a7b34d0b67e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210001",
+     "name": "Cápsulas De Café Espresso Marcilla Tassimo 16 Unidades",
+     "description": "16 cápsulas",
+     "price": 6.4,
+     "priceText": "6,40 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/020a242f-6574-4b68-b2f1-cf0ac18c56dd.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1e181aee-4e63-441e-bdd2-9af02c0c84a4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018956741687",
+     "name": "Cápsulas De Café Ristretto Nescafé 20 Unidades",
+     "description": "",
+     "price": 5.45,
+     "priceText": "5,45 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8579e213ab4b99861eb439.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a857a069a52bc4b735486d2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018956741694",
+     "name": "Cápsulas De Café Descafeinado Nescafé 20 Unidades",
+     "description": "",
+     "price": 5.45,
+     "priceText": "5,45 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a8579e213ab4b99861eb436.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a857a3c343006b006114bcb.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "cervezas-destilados-y-vinos-sc.44463053",
+   "title": "Cervezas, Destilados y Vinos",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/80bcb278-ced2-4d7c-8ab6-f3d477037cd1.png",
+   "products": [
+    {
+     "id": "4611686018457203382",
+     "name": "Cerveza Heineken Pack 12 X 33 Cl",
+     "description": "Heineken Cerveza Rubia Lager Holandesa Pack 12 Latas 33 Cl",
+     "price": 10.56,
+     "priceText": "10,56 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c1338306-9ea5-46e0-a424-969280822ab9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/98e417dc-e7df-42c3-9dbb-25e2e13d7447.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457204049",
+     "name": "Cerveza Heineken Pack 6 X 25 Cl",
+     "description": "",
+     "price": 4.51,
+     "priceText": "4,51 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dda6b059-68c2-4fc2-8587-1d559d9bf08d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c0015cfb-7ba5-45a9-bb40-8afb4be600e5.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018764589981",
+     "name": "Cerveza Estrella Galicia Pack 6 X 20 Cl",
+     "description": "",
+     "price": 3.85,
+     "priceText": "3,85 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/3c63dd7b-1f5b-4a74-8ad2-4029dfca9382.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/25bff53c-94bf-4a85-9db9-456beeb3beb7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203707",
+     "name": "Cerveza Estrella Damm Pack 12 X 33 Cl",
+     "description": "Pack de 12 cervezas Estrella Damm de 33 cl cada una.",
+     "price": 10.2,
+     "priceText": "10,20 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/68645386-cbcd-43d1-8d25-6c2ea3aec262.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202883",
+     "name": "Cerveza Estrella Damm Pack 6 X 25 Cl",
+     "description": "",
+     "price": 4.65,
+     "priceText": "4,65 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/86085728-b25e-4e19-be9a-cbb03e5cf4a8.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d043b6f0-224f-4a67-a146-8bbd7b4d7d89.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b8768d90-d01a-4963-ba3c-6aa29084d957.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203355",
+     "name": "Cerveza Estrella Galicia Pack 6 X 25 Cl",
+     "description": "",
+     "price": 4.15,
+     "priceText": "4,15 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c86bc5a7-a209-4a9f-830d-dd81c8cbbf5d.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202683",
+     "name": "Cerveza Mahou Clásica Lata 33 Cl. Pack 12 Uds.",
+     "description": "Mahou Clásica en su versión Squid Pack de 12 latas de 330 ml. Una cerveza rubia de tipo lager con cuerpo suave y sabor tradicional, ideal para quienes buscan una experiencia cervecera de toda la vida.",
+     "price": 9.72,
+     "priceText": "9,72 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/750fe2e9-7e1d-4cf5-a742-7abf17eee613.png",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018764590047",
+     "name": "Cerveza Reserva 1906 Pack 6 X 20 Cl",
+     "description": "1906 Cerveza Rubia Reserva Especial Pack 6 Botellas 20 Cl",
+     "price": 5.25,
+     "priceText": "5,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dd270a15-465d-4fcf-bf13-73a7068946a6.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c91965eb-9537-4e23-bf1a-0065bc90ceaa.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202665",
+     "name": "Cerveza Clásica Dia Ramblers Pack 6 X 25 Cl",
+     "description": "",
+     "price": 2.19,
+     "priceText": "2,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/87d56703-b9dc-4e6e-a943-3d24cafdd128.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e0fa947c-335b-4636-9c9c-bd8a424e0c75.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202929",
+     "name": "Cerveza San Miguel Especial Botella 25Cl. Pack 6 Uds.",
+     "description": "",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f9657430-4844-401a-8f0b-dec87cb75f30.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0a04fa1c-3991-453e-b147-847c4abee795.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201914",
+     "name": "Cerveza Dorada El Águila Pack 6 X 20 Cl",
+     "description": "",
+     "price": 3.45,
+     "priceText": "3,45 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/97d573c5-9d17-4aed-aaf7-7e5fe3d98f86.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ec550c0d-5aa0-47b3-85a2-47435ae8eb3c.jpg"
+     ],
+     "promotion": "-18%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202180",
+     "name": "Cerveza Mahou Cinco Estrellas Botella 20 Cl. Pack 6 Uds.",
+     "description": "Mahou 5 Estrellas Cerveza Rubia Original Mini Pack 6 Botellas 20 Cl",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/52f3c98d-6b05-47b1-a948-8bfbccc7bf12.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cafa8866-ec5a-4d6a-ac32-d9ca85fc7c73.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203057",
+     "name": "Cerveza 0,0% Alcohol Estrella Galicia Pack 6 X 25 Cl",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4e9e8187-9b69-455c-97c9-e10eca39e30f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/aaa172ca-c7ab-4b78-bbcb-dff2b3959f7f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202927",
+     "name": "Cerveza Sin Filtrar El Águila 33 Cl",
+     "description": "Lager con malta caramelizadas. La receta original de 1900 sin filtrar.",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5988736e-997c-454a-bf85-f3d854e1fbba.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/29c8ed01-7839-41aa-aae8-b2261374d407.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 3,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201397",
+     "name": "Cerveza Reserva 1906 Pack 6 X 33 Cl",
+     "description": "",
+     "price": 7.89,
+     "priceText": "7,89 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f67c738b-b951-471c-a5c0-b82498e381c4.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/18ca810f-49ce-4440-9744-168d997288a8.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202771",
+     "name": "Cerveza Alhambra Especial Botella 25Cl. Pack 6 Uds.",
+     "description": "",
+     "price": 4.55,
+     "priceText": "4,55 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/50683927-d0a4-469a-88a7-97fb4cbc1093.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457204091",
+     "name": "Cerveza San Miguel Botella 25Cl. Pack 12 Uds.",
+     "description": "",
+     "price": 7.25,
+     "priceText": "7,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/828953a0-6904-423c-816e-d63925a20ff3.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a54c7948-677e-4be3-acd8-cb61ad3012ad.jpg"
+     ],
+     "promotion": "-30%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457203399",
+     "name": "Cerveza Sin Alcohol Mahou Botella 25 Cl. Pack 6 Uds.",
+     "description": "",
+     "price": 3.79,
+     "priceText": "3,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f44fe31e-1cc0-405d-a935-c18004bcd719.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/609417c0-f649-43d6-b003-8d89685a09cb.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457204610",
+     "name": "Cerveza Sin Alcohol San Miguel Botella 25Cl. Pack 6 Uds.",
+     "description": "",
+     "price": 3.78,
+     "priceText": "3,78 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/81d05706-111a-4bd3-92f6-a2e843d5dc43.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/633e269f-57d7-472e-a157-b98c9b42091a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457202641",
+     "name": "Cerveza Mahou 0.0 Tostada Botella 25 Cl. Pack 6 Uds.",
+     "description": "",
+     "price": 4.4,
+     "priceText": "4,40 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a5c856d2-2db5-40e1-a4e0-b5ae5a915978.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/95750099-4e1b-4c53-96d3-78cc344ea47a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "panaderia-y-reposteria-sc.44462866",
+   "title": "Panadería y Repostería",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ad473f90-b151-45bf-b7b0-40a7f86c30bf.png",
+   "products": [
+    {
+     "id": "4611686018457212488",
+     "name": "Barra De Pan Diana El Molino De Dia 250 G",
+     "description": "",
+     "price": 0.53,
+     "priceText": "0,53 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e0d53b50-1b8d-4939-9d4f-02bb85824f4c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8fe30fd2-5f78-46d7-af2d-7b97acf33c8d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457205815",
+     "name": "Chapata El Molino De Dia 300 G",
+     "description": "",
+     "price": 0.83,
+     "priceText": "0,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/30bc0a13-23f2-42f0-8976-ce3785371825.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018580296204",
+     "name": "Bollo Sevillano El Molino De Dia 115 G",
+     "description": "",
+     "price": 0.41,
+     "priceText": "0,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/91e746f9-6cfd-4467-97f8-b7411b1c14a7.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "despensa-sc.44463037",
+   "title": "Despensa",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/298e1048-3ced-4115-95e7-4572e1c8f9c8.png",
+   "products": [
+    {
+     "id": "4611686018457213846",
+     "name": "Tomate Frito Casero Dia Vegecampo 350 G",
+     "description": "",
+     "price": 1.36,
+     "priceText": "1,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f2b71c61-eedf-463b-8ef8-1769865f062a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/74fba297-f0b8-4c9a-becc-4bfee61848c3.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457213504",
+     "name": "Tomate Frito Dia Vegecampo 3 X 215 G",
+     "description": "",
+     "price": 1.04,
+     "priceText": "1,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4581fcca-0c67-4880-9284-2d39a65f8b47.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/11095b0f-6c42-4edd-ac10-13452288598f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457214382",
+     "name": "Tomate Frito Dia Vegecampo 3 X 390 G",
+     "description": "",
+     "price": 1.53,
+     "priceText": "1,53 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/afc7bf0c-426d-4f2b-8f7d-2a09ec24e138.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d6c21924-3703-44a3-a31c-66d13dea084a.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4b297b9a-a4ef-47b2-adf6-6f4b561c7593.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212557",
+     "name": "Tomate Frito Dia Vegecampo 550 G",
+     "description": "",
+     "price": 1.0,
+     "priceText": "1,00 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9f85ecc6-9cb7-4d50-b2e8-71a38eccb2a7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/67814be4-09dc-4fc2-afa3-35a680ba6cdc.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cd86d703-7549-4139-a6f8-41437cc4fdf4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018754163619",
+     "name": "Tomate Frito 0% Azúcares Añadidos Dia Vegecampo 390 G",
+     "description": "",
+     "price": 0.79,
+     "priceText": "0,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/49bae3f9-297f-4f7c-916a-72cc1620aca8.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6b0d9ac9-921c-42a4-b002-cbf90b12c932.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457213849",
+     "name": "Tomate Frito Estilo Casero Hida 340 G",
+     "description": "",
+     "price": 1.84,
+     "priceText": "1,84 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7eee9591-d359-4c71-9a6b-7822fe101ad9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e541235f-bc42-488e-a6a2-7add107b9d4a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198876",
+     "name": "Tomate Frito Orlando 3 X 212 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7e0c7846-f348-47fa-b260-3a088342bfa7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/59a9a836-d09f-4cea-ab47-64eae8a63b9a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457213706",
+     "name": "Tomate Frito Orlando 350 G",
+     "description": "Sin gluten",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d671555c-4e57-49fb-80d2-6018ff874299.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f621c663-2fc9-4cfe-904d-ac97bcd4df67.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7139ae79-4d9d-4131-a754-28e4f1ddae20.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457214477",
+     "name": "Tomate Frito Solís 350 G",
+     "description": "",
+     "price": 1.36,
+     "priceText": "1,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ae1922c9-3bc1-49b5-a61f-604fea8b7477.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018553200489",
+     "name": "Tomate Frito 0% Azúcares Añadidos Hida 350 G",
+     "description": "",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1161f619-477c-467f-84cb-f05017360299.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2a668b66-188a-433b-b420-bb89d27997e1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457214274",
+     "name": "Tomate Frito Helios 570 G",
+     "description": "",
+     "price": 2.3,
+     "priceText": "2,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/94fa0a79-796f-4341-8e8b-b5978eefd0c5.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/484ddaf5-0647-4331-a0f2-b01493698e17.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018911686206",
+     "name": "Tomate Frito Con Aceite De Oliva Dia Vegecampo 3 X 215 G",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a2167906d6e15f091f56258.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a2167b06d6e15f091f562af.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457214440",
+     "name": "Tomate Frito Con Aceite Oliva Orlando 350 G",
+     "description": "",
+     "price": 1.78,
+     "priceText": "1,78 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/121be800-1879-4d46-a527-84203c9a0070.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fe1511c3-bb71-4b3e-b70d-3e8becc7ffce.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/84e3c677-84a6-4193-baf8-6bb44f782ab6.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198896",
+     "name": "Tomate Frito Estilo Casero Solís 350 G",
+     "description": "",
+     "price": 2.3,
+     "priceText": "2,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e9fb3aff-0e86-4b78-8bf8-22aee9b3993c.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "chocolates-y-dulces-sc.44463373",
+   "title": "Chocolates y Dulces",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/315bdad5-17ed-41a0-8d17-0efce7348565.png",
+   "products": [
+    {
+     "id": "4611686018457196303",
+     "name": "Bombones Surtidos Nestlé Caja Roja Caja 103 G",
+     "description": "",
+     "price": 4.68,
+     "priceText": "4,68 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/68ba4c1f-c045-49f9-9bc4-2be5d3864a5f.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/3cb3882a-77ee-4ba9-8fb1-5d037a639b9d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196751",
+     "name": "Bombones Surtidos Nestlé Caja Roja 198 G",
+     "description": "",
+     "price": 7.3,
+     "priceText": "7,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c11a6e0d-d2ab-4ab2-88c3-3ddaadfa0ae2.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/906ecf81-fd09-4f2b-b7a0-b9fff170e325.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196915",
+     "name": "Bombones De Chocolate Nestlé Caja Roja Caja 3 X 100 G",
+     "description": "Caja roja 2+1 Nestlé 3 x 100 gr",
+     "price": 9.35,
+     "priceText": "9,35 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/fc759d85-ca87-4bd7-bc0c-3a8252fb54e0.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/0b27c4e5-341e-42f8-b4b5-a528e42a29fe.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457198281",
+     "name": "Trufas Al Cacao Puro Lacasa Caja 85 G",
+     "description": "",
+     "price": 1.32,
+     "priceText": "1,32 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/feb7e420-fe5b-4702-9f41-49bdd2f0efa5.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/3ee11c24-8288-48b4-8c2e-9e5b20441345.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196449",
+     "name": "Cacahuetes Cubiertos De Chocolate De Colores Dia Temptation 180 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/60e0f53d-dc5a-4ac7-97ca-6c6e5641bd32.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/31570d46-ac49-40f3-a1c3-298be4fe2996.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018974323714",
+     "name": "Piccola Croccantis Rellenos De Caramelo Origen 1948 90 G",
+     "description": "",
+     "price": 1.05,
+     "priceText": "1,05 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6abcf25af634381dfae77c76.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6abcf286399d2fe40e6de7e9.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018551267248",
+     "name": "Surtido De Pralinés Dia Temptation 320 G",
+     "description": "",
+     "price": 4.72,
+     "priceText": "4,72 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4ab043a0-7e02-42fd-835a-ec4d9096daca.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/356ade57-7eb9-4669-aab6-09375a5d180a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018488925583",
+     "name": "Bombones Crocanti De Chocolate Y Avellana Temptation De Dia Caja 150 G",
+     "description": "",
+     "price": 3.77,
+     "priceText": "3,77 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/0f4a16f6-99fb-488f-825b-9e79ecf458f4.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/e4b4f4bd-d862-4ed1-839d-b52858304b09.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196459",
+     "name": "Bombones Ferrero Rocher Caja 300 G",
+     "description": "",
+     "price": 10.49,
+     "priceText": "10,49 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/be0de744-b662-47bc-b001-db1fe930e74e.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/f3ac7b98-e75d-4798-984e-c3de07dd30e0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018561499859",
+     "name": "Bombones Rellenos De Cereza Y Licor Dia Temptation Bolsa 150 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/be00e86c-f925-4fdc-a82f-b93189e9fd6f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fa7a8e46-afab-4565-912c-ab76744a968b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871398",
+     "name": "Bombón Chocolate Negro 70% Lindt Lindor 100 G Aprox.",
+     "description": "",
+     "price": 0.94,
+     "priceText": "0,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac8b5a5d922fb7f13d19faf.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196372",
+     "name": "Bombones Rellenos De Coco Y Almendra Ferrero Raffaello 150 G",
+     "description": "Bombones Rafaello Ferrero Crujientes especialidades con relleno cremoso de coco y una almendra entera, 150gr\nApto para vegetarianos ovolácteos. No apto para veganos",
+     "price": 4.82,
+     "priceText": "4,82 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f587892b-9942-4214-962e-039177c44a3f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/83b888cd-fa5f-4e10-b817-1f1b9a353e3a.jpg"
+     ],
+     "promotion": "-20%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196271",
+     "name": "Bombones Ferrero Rocher Caja 200 G",
+     "description": "Ferrero Rocher Bombones 16 Unidades Estuche 200 G",
+     "price": 7.24,
+     "priceText": "7,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6b1915e0-cd93-40d1-81ff-f96b991d31cc.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6d735366-2ec4-465d-ae75-92c103836f39.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871472",
+     "name": "Mon Cheri Cherry Club",
+     "description": "",
+     "price": 6.08,
+     "priceText": "6,08 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/710ad869942ae4b839a7933dd280cb408824246deb2b91b162abdc1537f23ea8",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018551267366",
+     "name": "Bombones De Chocolate Negro Con Cereza Y Licor Ferrero Moncheri Caja 157.5 G",
+     "description": "Mon Cheri Bombones 15 Unidades Estuche 157 G",
+     "price": 6.08,
+     "priceText": "6,08 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/c77d9541-32ae-4e46-b22b-ea55d1055545.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/e5026291-6ae0-461c-9859-e84461e03202.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018551267295",
+     "name": "Surtido De Lenguas De Gato Temptation De Dia Caja 11 Unidades 60 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/95765032-5798-4749-bd75-c569d462f5ec.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/71ec2a0b-d926-4814-bd58-568f14b6c724.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018815899978",
+     "name": "Surtido De Bombones De Chocolate Belga Temptation De Dia Caja 100 G",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/05143d1f-a813-4b55-b0c3-8d9a4f97f907.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/87f8f148-8a68-48fb-9c6d-05eea6ad0ac0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018551267054",
+     "name": "Bombones Surtidos Nestlé Caja Roja Caja 43 G",
+     "description": "Los Bombones de Chocolate Caja Roja Nestlé ofrecen una combinación exquisita de sabores y texturas en cada bocado. Esta icónica selección reúne bombones de chocolate con leche, chocolate negro y chocolate blanco, todos cremosos y fundentes, pensados para deleitar a cada paladar. Una caja perfecta para compartir en momentos especiales, regalar en ocasiones importantes o disfrutar como un capricho personal. Porque hay tantos bombones como personalidades, siempre encontrarás el ideal para ti.",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/4b7a012c-b265-4ce3-a907-20b85bc76a30.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/53c9a917-dbef-4604-9e33-fa36caa6257e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196320",
+     "name": "Bombones De Chocolate Con Leche Lindt Lindor Caja 200 G",
+     "description": "",
+     "price": 10.49,
+     "priceText": "10,49 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/ddb6b619-0185-4a47-ba51-33be9f798008.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/baaac530-dcad-432c-b03c-ceee7e9d7125.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196871",
+     "name": "Bombones Surtidos Lindt Lindor Caja 200 Gr.",
+     "description": "Formato icónico Cornet surtido, bombones Lindor de chocolate con leche, negro 70% cacao y blanco.",
+     "price": 10.49,
+     "priceText": "10,49 €",
+     "currency": "EUR",
+     "image": "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/69be45cc-1edf-4ce8-ad65-00ecbc897ff1.jpg",
+     "images": [
+      "https://images.deliveryhero.io/image/global-catalog-glovo/nv-global-catalog/sw/d145a2df-bcc8-498e-b231-bba9666fa8f7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018802587981",
+     "name": "Bombones Surtidos Pack Lindt Lindor Caja 411 G",
+     "description": "",
+     "price": 15.74,
+     "priceText": "15,74 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c6bc63ff-caab-4ce8-830c-b572860cbf4c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/108449a2-4a73-4790-85aa-1b6c0d645ebc.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871404",
+     "name": "Bombón De Pistacho Lindt Lindor 100 G Aprox.",
+     "description": "",
+     "price": 0.94,
+     "priceText": "0,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/e8d36553485dc6bc5729c5b3d6d53a98a7dba2412311a4c070e2502d2a2d465c",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871401",
+     "name": "Bombón Chocolate Salted Caramel Lindt Lindor 100 G Aprox.",
+     "description": "",
+     "price": 0.94,
+     "priceText": "0,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/c92a7cef43e4a3ac126eee694b2de8dd9542613fa8ed93f844266d605af16d94",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018978871397",
+     "name": "Bombón Chocolate Lindt Lindor 100 G Aprox.",
+     "description": "",
+     "price": 0.94,
+     "priceText": "0,94 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ac8b5a5d922fb7f13d19fb8.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "congelados-y-helados-sc.44463141",
+   "title": "Congelados y Helados",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/03809abe-8e42-43fd-9b19-78704ee8c37b.png",
+   "products": [
+    {
+     "id": "4611686018457201353",
+     "name": "Magnum Mini Mix 8 X 44 G",
+     "description": "",
+     "price": 5.24,
+     "priceText": "5,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d6b2d0d2-29c5-42f9-82dc-d014639fa7de.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ef8b0b93-c9b5-44be-b5b6-7da0bf79a50e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018872215357",
+     "name": "Magnum signature le pistache 90ml x3",
+     "description": "Rico y crujiente chocolate con leche recubierto de crujientes trozos de pistacho que rodean un helado de pistacho suave y aterciopelado.",
+     "price": 5.24,
+     "priceText": "5,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/69f5314eb61d46e4c8a7ba17.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018641804565",
+     "name": "Tarrina Magnum Bon Bon Salted Caramel 12 Unidades 168 G",
+     "description": "Bombones de helado con relleno de caramelo salado y cobertura de chocolate con almendras. Un capricho ideal para los amantes de lo dulce.",
+     "price": 5.24,
+     "priceText": "5,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/76a2c059-abee-43e0-be1b-994407ddf10b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/173abcff-fa6f-4078-9ceb-cbb0436f5bb5.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201094",
+     "name": "Magnum Almendrado 4 X 75 G",
+     "description": "Helado Magnum Almendrado en Formato Ahorro 3+1 Gratis",
+     "price": 4.72,
+     "priceText": "4,72 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/34663a3b-7a40-4948-ae8f-984046093f9b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e73885b8-94ab-497f-80c7-be5b4e816b79.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018525871666",
+     "name": "Magnum After Dinner Classic 8 X 29 G",
+     "description": "",
+     "price": 5.77,
+     "priceText": "5,77 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/04153814-73e6-4a9e-9716-0c5fcfd6a15e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9a01753b-82b5-4b88-a7f6-c1f6b4830946.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457205698",
+     "name": "Helado Mini Bombón Sin Azúcar Clásico Y Almendrado Dia Temptation 6 X 36 G",
+     "description": "",
+     "price": 2.89,
+     "priceText": "2,89 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d78d0b61-66cd-49a7-9ef2-846b26d1a9b0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e35b03a1-9176-482c-82b2-6eb52f3223ed.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018872097179",
+     "name": "Tarrina Helado De Oreo Mini Bites 14 Unidades 72 G",
+     "description": "Deliciosos mini bombones de vainilla recubiertos con galleta Oreo y trozos de galleta Oreo en un formato diferente para compartir y disfrutar.",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/52a666f5-f40c-4d2e-a6bb-d1c895ef9397.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bdc043b7-e1cc-40ad-b6c3-881b817c2555.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201607",
+     "name": "Helado Bombón Almendrado Dia Temptation 4 X 90 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/78b3ea17-0d08-418c-9c22-8521a12563e0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a5f4e391-0cf5-4ec0-8f0a-da183ae010d5.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457200877",
+     "name": "Magnum Mini Almendrado 6 X 44 G",
+     "description": "Helado Magnum con vainilla de Madagascar recubierto de chocolate con leche (31%) y almendras (4%)",
+     "price": 5.24,
+     "priceText": "5,24 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bb56045c-c43d-4104-8f64-92ac299cb5ce.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/502a5f29-dfec-4255-95e2-66eaa1c2f9fa.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457200005",
+     "name": "Helado Bombón Chocolate Negro Dia Temptation 4 X 83 G",
+     "description": "",
+     "price": 2.62,
+     "priceText": "2,62 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d29b8014-ebdc-4d2c-bcab-12f30520ef93.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/68fbb49e-1275-4812-96e1-182454519b3f.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018525871662",
+     "name": "Magnum After Dinner Frac 8 X 29 G",
+     "description": "",
+     "price": 5.77,
+     "priceText": "5,77 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1251365e-f8fd-445c-bd27-6f1e6ef57473.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/29bae9dc-2ebd-4354-a4db-a4e343c383cb.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "snacks-salados-sc.44463101",
+   "title": "Snacks Salados",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/52136ddc-f1f2-4738-9ccf-e6cbfa058009.png",
+   "products": [
+    {
+     "id": "4611686018457196307",
+     "name": "Patatas Fritas Gourmet Dia Snack Maniac 150 G",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ab7a9ea9-0037-4474-b711-242e4d9aaafd.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a0b2413f-501f-43ee-a9e6-335b4e7c4f77.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210941",
+     "name": "Patatas Fritas Santa Ana 140 G",
+     "description": "Sin Gluten",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e3c1a5e9-99f2-4690-81ce-35998d26298b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/266c8a74-b51a-4cd6-8bce-904776681620.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018566983483",
+     "name": "Patatas Fritas Gourmet Extra Crujientes Dia Snack Maniac 40 G",
+     "description": "",
+     "price": 0.52,
+     "priceText": "0,52 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f2c373d8-0140-437b-aaa1-78f4d7dd4ab1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a924856d-3964-4c38-9ee4-5102d5524b76.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212829",
+     "name": "Ruffles Jamón 150 G",
+     "description": "Ruffles son las onduladas por excelencia: tan crujientes como siempre y con todo el sabor. Deliciosas patatas con sabor a jamón. ¡Para disfrutar en cualquier momento!",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/93755ef9-dcf1-4680-b608-1886a1537b4c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e8cb1445-36cd-4be3-9a95-ff8f53cd3e4b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211947",
+     "name": "Patatas Fritas Onduladas Dia Snack Maniac 180 G",
+     "description": "",
+     "price": 1.46,
+     "priceText": "1,46 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/eb80e9ae-1c9a-4014-a4b3-f34d3e8b75b4.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/91d900fe-f5d8-4c23-93a7-827c05a6223b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211457",
+     "name": "Pringles Original 165 G",
+     "description": "Si desea más información sobre los prodcutos a la venta, incluidos sus ingredientes, alérgenos o información nutricional, por favor contacte con la estación y nuestro equipo estará encantado de ayudarles.",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/481c22ab-d1b4-4825-8886-89eaf162d927.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c117641c-a332-40fd-b7c7-e40cbff78043.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018939609146",
+     "name": "Patatas Fritas Gourmet Extraonduladas Dia Snack Maniac 150 G",
+     "description": "",
+     "price": 1.63,
+     "priceText": "1,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a575589a7710c2ddc05ee07.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a5755a9cce9633b4ce9495b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210627",
+     "name": "Ruffles Original 150 G",
+     "description": "Ruffles son las onduladas por excelencia: tan crujientes como siempre y con todo el sabor. Disfruta del sabor auténtico.",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8bef395c-6c8b-4388-b1b9-aefe62580ac1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cc33bcb2-4d9c-4f32-b370-ccedaf86e1e3.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212399",
+     "name": "Lay'S Sabor Campesina 150 G",
+     "description": "Deliciosas patatas Lay's® sazonadas con una cuidada selección de sabores vegetales para llenar de sabor tus aperitivos. SIN GLUTEN.",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/daf2f519-0d3a-41ce-bdff-0cbda4b5a4f2.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4381f941-1997-4572-92b9-fcc2e14f7575.jpg"
+     ],
+     "promotion": "-20%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212113",
+     "name": "Pringles Sour Cream & Onion 165 G",
+     "description": "Si desea más información sobre los prodcutos a la venta, incluidos sus ingredientes, alérgenos o información nutricional, por favor contacte con la estación y nuestro equipo estará encantado de ayudarles.",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d2c0a929-88d3-4899-a8cc-df488d7dc085.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dd8026c9-4aef-47d3-b82a-7431426b1019.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196965",
+     "name": "Patatas Fritas Sabor Jamón Ibérico Dia Snack Maniac 130 G",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/52ebe634-19fd-4f5c-a506-2eb87a9d9a8c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/487ba9c8-70a3-4047-8ddf-bd7c269eabc2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211725",
+     "name": "Pringles Sour Cream & Onion 70 G",
+     "description": "Patatas con sabor a crema agria y cebolla, en un formato más pequeño.",
+     "price": 1.58,
+     "priceText": "1,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ee67cacd-6e85-4164-956d-8592da4f567a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b2b1bd40-2212-4188-951e-a0d8b14ebf5e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018939609132",
+     "name": "Patatas Fritas Artesanas Sabor Gilda Dia Snack Maniac 150 G",
+     "description": "",
+     "price": 1.63,
+     "priceText": "1,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6a575589a7710c2ddc05ee0e.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6a5755a9cce9633b4ce94963.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211939",
+     "name": "Pringles Paprika 165 G",
+     "description": "Pringles paprika 165 gr.",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8c6a8896-0743-4cc8-b56a-0647caefd629.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f274672f-1756-497f-bfd3-3744b9352787.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201486",
+     "name": "Lay'S Al Punto De Sal 248 G",
+     "description": "Deliciosas patatas Lay's ® sazonadas con el punto justo de sal para que disfrutes del auténtico sabor de la patata en tus aperitivos. SIN GLUTEN.",
+     "price": 3.25,
+     "priceText": "3,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/94bb9030-1d21-46ff-9656-d7b61a6668f3.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5685a81c-ead9-429e-903a-eb0fa3eda127.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457212772",
+     "name": "Ruffles York Queso 150 G",
+     "description": "Si desea más información sobre los prodcutos a la venta, incluidos sus ingredientes, alérgenos o información nutricional, por favor contacte con la estación y nuestro equipo estará encantado de ayudarles.",
+     "price": 2.41,
+     "priceText": "2,41 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/82470fef-8880-40e2-872a-85842198a6e9.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1a27e4b8-a655-4027-a221-ee92e4818c22.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211477",
+     "name": "Patatas Fritas Artesanas Dia Snack Maniac 2 X 150 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/29b6fb57-756c-40f6-b7df-76cbc49abafb.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8cee51db-0ff9-460b-a81b-ce3fb859ae2d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018974323687",
+     "name": "Patatas Fritas Sabor Confit De Pato Dia Snack Maniac 130 G",
+     "description": "",
+     "price": 1.78,
+     "priceText": "1,78 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6abcf25af634381dfae77c74.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6abcf286399d2fe40e6de7e2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211311",
+     "name": "Pringles Paprika 70 G",
+     "description": "Patatas Pringles Paprika, lata de 70g. Crujientes patatas con un toque de sabor a paprika.",
+     "price": 1.58,
+     "priceText": "1,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/10a2fa58-cf1b-4abb-8e07-cca871491b6c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/88b0dff4-b4fb-4900-8fcb-24269642f403.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211437",
+     "name": "Patatas Fritas Caseras Frit Ravich 140 G",
+     "description": "Patatas fritas de aceite de oliva virgen. Ideales para picar y para elaborar comidas",
+     "price": 1.99,
+     "priceText": "1,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/15c14806-801c-420a-a8b4-569b9e83610c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cdb6d6ad-2df6-4393-9544-2b2c04db5f79.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457210876",
+     "name": "Patatas Fritas Campesinas Dia Snack Maniac 170 G",
+     "description": "",
+     "price": 1.63,
+     "priceText": "1,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c94a6f81-118f-4b8a-aaa8-85438941e004.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/27e83d24-0d27-4dcb-9b8e-de8c2d249b1b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018911685952",
+     "name": "Snack Pringles Mini Sour Cream Onion 100 Grs.( 5 X 20 Grs.)",
+     "description": "",
+     "price": 2.1,
+     "priceText": "2,10 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/menus-glovo/products/6a668fa9de97c36995b8f66b19722cb36be2271aecfce5131729c1ab5d202cf5",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018974323671",
+     "name": "Patatas Fritas Sabor Mantequilla Y Finas Hierbas Dia Snack Maniac 150 G",
+     "description": "",
+     "price": 1.78,
+     "priceText": "1,78 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6abcf25af634381dfae77c6b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6abcf286399d2fe40e6de7e0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018845596508",
+     "name": "Patatas Fritas Onduladas Sabor York Queso Dia Snack Maniac 150 G",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7b79a994-a0d5-46ee-b97d-132ee42db05c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0ab738a5-0bb3-45d8-b4b7-20c8e41e8c82.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "platos-preparados-sc.44462848",
+   "title": "Platos Preparados",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/294d57da-f90c-49ea-89d7-3449dec75c1e.png",
+   "products": [
+    {
+     "id": "4611686018457201536",
+     "name": "Gazpacho Dia Al Punto 1 L",
+     "description": "",
+     "price": 1.67,
+     "priceText": "1,67 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4636dca8-2494-489f-bed4-360dbfd8fbb4.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/80b088df-5692-46e2-b1a2-c3900de4ef77.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457201488",
+     "name": "Salmorejo Dia Al Punto 1 L",
+     "description": "",
+     "price": 2.3,
+     "priceText": "2,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dac4577b-7f7f-4feb-be63-330019aef0db.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8fd48bc8-ab88-4142-886a-1574b4a668c0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018899724112",
+     "name": "Gazpacho Dia Al Punto 330 Ml",
+     "description": "",
+     "price": 0.79,
+     "priceText": "0,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/69f1035d1cd0195d99097ffe.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/69f1036f1cd0195d9909805a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457199969",
+     "name": "Gazpacho Suave Dia Al Punto 1 L",
+     "description": "",
+     "price": 1.99,
+     "priceText": "1,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4602e018-08cc-42f8-99a6-df58140ba545.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9a3f4420-9ea1-486f-91cc-ecd823abe3d1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "perfumeria-e-higiene-sc.44463177",
+   "title": "Perfumería e Higiene",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bfc6a0fa-a152-4c05-bfe2-d24544eac604.png",
+   "products": [
+    {
+     "id": "4611686018553200974",
+     "name": "Gel De Ducha Original Dove 450 Ml",
+     "description": "Dove Gel de Baño Cuidado Indulgente Con crema hidratante 450ml",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0abdf6ca-1bcb-475f-b17e-6344abd9d79d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b6947950-de23-4786-82ba-d49c8cb096be.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207618",
+     "name": "Gel De Ducha Cuidado Experto Sanex 600 Ml",
+     "description": "",
+     "price": 3.98,
+     "priceText": "3,98 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4a9d06b2-4ece-49f0-bc94-077627c01585.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/635c2c88-6379-4253-9525-695c2be8cbb1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301127",
+     "name": "Esponjas Jabonosas Desechables Noname 10 Unidades",
+     "description": "",
+     "price": 1.36,
+     "priceText": "1,36 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f7ffd510-0056-4a1a-9471-2562d10730c5.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e5171d15-daf3-4fbc-9936-91f6c2584188.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206607",
+     "name": "Gel De Ducha Rosa Y Jazmín Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1c94f374-b42c-4ebd-9cfc-7d274f682a9f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/080c7927-e607-437c-b92a-2bb6d21c5f97.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206310",
+     "name": "Gel De Ducha Coco Natural Honey 650 Ml",
+     "description": "",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c4f980b4-6c2e-40a2-b259-764d761ac4db.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4a59aa06-f883-40e8-860a-a9ddeca1c799.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209936",
+     "name": "Gel De Ducha Avena 1 L",
+     "description": "",
+     "price": 1.15,
+     "priceText": "1,15 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/18fdc699-8f06-438c-b19a-f72f6dca509c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/eeeb77fe-4f1a-454b-a6aa-9395974d72e7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206982",
+     "name": "Gel De Ducha De Almendras Y Miel Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7dca5de8-4979-49c6-a032-187dc12d36f0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fcf5cf94-ec6f-4a99-88c7-80b152e15db7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208569",
+     "name": "Gel De Ducha Zero Sin Colorantes Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.63,
+     "priceText": "1,63 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f8008a0f-4352-48ab-8c76-af4bcbb90bf7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fa64b7a5-a8d1-48c6-ac0b-b617a6416316.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207482",
+     "name": "Gel De Ducha Elixir De Argán Natural Honey 650 Ml",
+     "description": "",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9e9e2075-bbb9-4479-8ffb-a7c8892a866c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f6bca58a-3c02-4947-87c5-50e85163e07d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206279",
+     "name": "Gel De Ducha Thermal Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.57,
+     "priceText": "1,57 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f0b0535d-3763-4819-944d-ec296ad7e6f1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b2369ccb-5265-4e7a-bf1f-d6f9f5e68d92.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457211630",
+     "name": "Gel De Ducha Oliva Mediterránea Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0594a608-f654-4d29-a98c-91d266160ceb.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/63c8bf26-de78-49cf-af45-27941a01d29e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018895744216",
+     "name": "Gel De Ducha Caribbean Secret Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.74,
+     "priceText": "1,74 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/69e7cb722a02f587bc512d13.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/69e7cb872a02f587bc512dfd.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208816",
+     "name": "Gel De Ducha Glicerina Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b80948b6-96c7-497b-93bd-8fd1a7cda858.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/210b5818-0bc5-4277-8e15-33be7891cb66.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208504",
+     "name": "Gel De Ducha Leche Y Miel Palmolive Nb 600 Ml",
+     "description": "",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/492a5346-9409-4458-9929-4756adfa8260.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a40981f2-bdae-4906-9540-8b61255e865a.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209434",
+     "name": "Gel De Ducha Cuidado Experto Sanex 250 Ml",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0dc818df-688c-42cb-9690-97227f238cb0.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/439ba993-5503-4e8c-aef5-a3f420431e88.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207662",
+     "name": "Gel De Ducha Neutro Sanex 600 Ml",
+     "description": "",
+     "price": 3.98,
+     "priceText": "3,98 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8873bac0-7127-496b-978a-e13c3d30cae7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ccd0c2da-f0bc-43e2-b6f2-5d37e0700ec9.jpg"
+     ],
+     "promotion": "-10%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206336",
+     "name": "Gel De Ducha Clásico Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8df166eb-2e68-4c8a-b75a-b0233155c745.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d00671a7-89d7-4a9f-80e1-0ada8e50d214.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207547",
+     "name": "Gel De Ducha Vainilla Y Macadamia Fruit Revolution Dia Imaqe 750 Ml",
+     "description": "",
+     "price": 1.68,
+     "priceText": "1,68 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/94770c76-48a8-4585-9722-bde631ecf7de.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f26e4ae9-61b1-46bd-a25b-a5af0fdefde4.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208380",
+     "name": "Gel De Ducha Aloe Vera Instituto Español 1.25 L",
+     "description": "",
+     "price": 2.83,
+     "priceText": "2,83 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/7a4794d7-e151-4477-bc27-2dde2630cbad.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/b362adcc-8cfb-45db-9671-9139b707ec78.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018553200924",
+     "name": "Gel De Ducha Aloe Vera La Toja 600 Ml",
+     "description": "El Gel Crema de ducha Aloe Vera con Sales Minerales de Agua Termal aporta el máximo cuidado para todos. Su fórmula con Sales Minerales de La Toja y Aloe Vera mantiene el nivel de hidratación de la piel durante 24h para una piel siempre...",
+     "price": 3.46,
+     "priceText": "3,46 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0c52aa02-3ae5-4cb5-8438-20836932c86c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bc145d7a-555f-4d7b-a2f0-01d8449b0109.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207070",
+     "name": "Gel De Ducha Nutritivo Con Proteínas De Leche Dia Imaqe 1.5 L",
+     "description": "",
+     "price": 2.47,
+     "priceText": "2,47 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/06e42cb0-fda3-447e-b67d-c4fbc37df423.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2a2a39f4-6f4c-4b3b-9c46-1bf07ec7a01c.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 4,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018518609684",
+     "name": "Gel De Ducha Nutritivo Lactovit 750 Ml",
+     "description": "Higiene Geles de Baño - Gel Baño Xxl Nutritv Lactovit 750Ml",
+     "price": 3.46,
+     "priceText": "3,46 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/060ff344-c0bc-4af1-b255-cd19652d8bd7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/04c587f7-1fac-4c02-a9ac-aac4b6361919.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018553200958",
+     "name": "Gel De Ducha Classic Magno 600 Ml",
+     "description": "Higiene Geles de Baño - Gel De Baño Classic Magno 600 Ml",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/08237c4d-a913-4882-a22c-9947dade829c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a11decd2-96bf-4b23-a050-b9cf41dc1c19.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207431",
+     "name": "Gel De Ducha Zero Recambio Dia Imaqe 1 L",
+     "description": "",
+     "price": 1.75,
+     "priceText": "1,75 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/01b4512e-c8c5-4152-b953-25e3bcad2334.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6407dd15-378b-48e9-bd3c-ff964aeefce7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "drogueria-y-limpieza-sc.44463357",
+   "title": "Droguería y Limpieza",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8e5c9b98-222d-4a02-9bf8-1da509245370.png",
+   "products": [
+    {
+     "id": "4611686018457208886",
+     "name": "Papel Higiénico Dia La Llama 12 Unidades",
+     "description": "",
+     "price": 2.58,
+     "priceText": "2,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/922e528b-193a-412c-bfb3-804877e14b41.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a13829e9-fea7-434e-a933-0b030190e1ad.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301043",
+     "name": "Papel Higiénico Húmedo Dia La Llama 80 Unidades",
+     "description": "",
+     "price": 1.67,
+     "priceText": "1,67 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5dd02e5b-5283-4632-9e8a-57258162d217.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bac27e8d-a603-4371-b22d-88a02ce201d7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457209424",
+     "name": "Papel Higiénico Doble Rollo Dia La Llama 6 Unidades",
+     "description": "",
+     "price": 2.58,
+     "priceText": "2,58 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/25d84649-00d9-4962-904f-9dcdb2a87d63.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2fb25a37-5f04-4886-9755-a424d90946b1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207511",
+     "name": "Papel Higiénico Seda Foxy 6 Unidades",
+     "description": "Papel Higiénico",
+     "price": 3.99,
+     "priceText": "3,99 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cdfd58e2-b1c0-4af0-a7f5-04c811b8e3e5.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/86ef02f1-7ace-49e1-bf11-ad5afed35049.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207460",
+     "name": "Papel Higiénico Scottex 12 Unidades",
+     "description": "Papel Higiénico Scottex® Original P12 con 2 capas proporciona el equilibrio perfecto de suavidad y resistencia",
+     "price": 4.4,
+     "priceText": "4,40 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f989fee6-2072-4506-b56b-2ec45b9e54a7.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e9f4e560-c981-4b29-a96e-8d36f4e3eee7.jpg"
+     ],
+     "promotion": "-25%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207534",
+     "name": "Papel Higiénico Doble Rollo Dia La Llama 12 Unidades",
+     "description": "",
+     "price": 4.93,
+     "priceText": "4,93 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2903d0ba-b8fc-4395-bf5a-8e8e7998ac93.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f9bf58bc-9d0a-487a-a223-5971cf9f7f55.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208644",
+     "name": "Papel Higiénico Perfumado 4 Capas Dia La Llama 8 Unidades",
+     "description": "",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5395e743-230d-4bab-91e7-1bea75535808.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ac794f77-dc60-42cf-991e-51c2df923b51.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457207622",
+     "name": "Papel Higiénico Suave 3 Capas Dia La Llama 12 Unidades",
+     "description": "",
+     "price": 5.77,
+     "priceText": "5,77 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ab3d2b6a-99f8-46eb-aa9c-82870f4d868b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2cc40efc-d2c5-497f-ad05-c88a33eb2b50.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457206956",
+     "name": "Papel Higiénico Acolchado 3 Capas Dia La Llama 6 Unidades",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/96552380-6248-4a31-b5ed-87bd800b0e47.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/396aaa70-d997-4f83-bb17-26323254cbe5.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018918828784",
+     "name": "Papel Higiénico Scottex 4+2 Uds",
+     "description": "Scottex Papel Higiénico Seda Acolchado Paquete 6 Rollos",
+     "price": 4.19,
+     "priceText": "4,19 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/69c3a0e5f9fb4842bd97a15d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/69c3a0f7f9fb4842bd97a1c0.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018525871646",
+     "name": "Papel Higiénico Aloe Vera 3 Capas Dia La Llama 6 Unidades",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d71dec86-ff7b-494d-8dfe-db6452b3b392.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bc3ea25c-4172-47b9-ad7d-c1048a92633b.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301117",
+     "name": "Papel Higiénico Húmedo Dia Planeta Junior 100 Unidades",
+     "description": "",
+     "price": 2.21,
+     "priceText": "2,21 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c1ffe2c4-95f1-4fc9-af01-9e33c184e62c.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fa434817-6287-4f79-b201-a1de1d6f4d5f.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ad14727f-4271-45ca-b8fd-dafc4f01472c.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018511559479",
+     "name": "Papel Higiénico Triple Rollo Dia La Llama 4 Unidades",
+     "description": "",
+     "price": 2.79,
+     "priceText": "2,79 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/cbb2da08-612b-4775-8007-a9ab3b0ccb2b.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a2c1b7fb-f375-4b90-9505-0b3262071d82.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457208512",
+     "name": "Papel Higiénico Reciclado Doble Rollo Dia La Llama 6 Unidades",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ec7adfb7-4acf-4f1b-9960-c56f6d6a1926.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/dfd11fe2-e4e5-4473-8012-5566c82d5815.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "bebe-sc.44463129",
+   "title": "Bebé",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e47d2002-4ad6-47f2-881f-c7b9271ff6c1.png",
+   "products": [
+    {
+     "id": "4611686018872096316",
+     "name": "Papilla De 8 Cereales Doble 0% Nestlé 330 G",
+     "description": "Papilla de 8 cereales Nestlé sin azúcares añadidos para bebés desde 6 meses. Rica en hierro, vitaminas y minerales. Sin aceite de palma. 330 g.",
+     "price": 4.3,
+     "priceText": "4,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fb66101b-b515-4fbc-9a3c-355e47b088fa.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/909272ed-292d-4bee-81cc-daaed49b211b.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018488925264",
+     "name": "Papilla Crema De Arroz Sin Azúcares Añadidos Hero 220 G",
+     "description": "Hero",
+     "price": 3.31,
+     "priceText": "3,31 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a4123fc0-472e-4ed8-a995-599914d9cebd.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6e3da006-2534-4787-971c-f9acb97638f1.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018985281113",
+     "name": "Papilla De 8 Cereales Con Miel Nestlé 480 G",
+     "description": "",
+     "price": 5.77,
+     "priceText": "5,77 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6adf7503bcdc8795e83c5426.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6adf754529139051823fdcb2.jpg",
+      "https://glovo.dhmedia.io/image/pim-glovo/6adf754829139051823fdd3d.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "mascotas-sc.44463251",
+   "title": "Mascotas",
+   "cover": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/5b7fc0cb-05a1-4bc9-b609-e4cf026cf252.png",
+   "products": [
+    {
+     "id": "4611686018492301088",
+     "name": "Paté Para Perro Con Pollo Dia Deliperro 300 G",
+     "description": "",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/f5848834-6e7f-4ed0-8997-6ed4d3e81142.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e7a11cc0-1a2a-4b85-82c5-71352591de6e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018642571420",
+     "name": "Alimento Para Perros Bocaditos En Gelatina Dia Deliperro 12 X 100 G",
+     "description": "",
+     "price": 4.61,
+     "priceText": "4,61 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/98b3f4ee-54c5-4499-add7-03844bb52879.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0ac98c7d-a83f-48b6-868a-a92bb5677f7e.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301001",
+     "name": "Paté Para Perros Con Buey Dia Deliperro 150 G",
+     "description": "",
+     "price": 1.04,
+     "priceText": "1,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c7788feb-f8ca-4cc7-aacf-c4c47278dcd1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/4d309b5f-0061-43af-ae66-c30c7fc5aa40.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018491218862",
+     "name": "Alimento Para Perros Adultos Mini Mix Pollo/Buey Ultima 4 X 100 G",
+     "description": "",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/88dd3f4a-6b6f-4a20-bbf3-b1fb1870ca86.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/226a2f37-f37d-4485-ab66-50ba299d6a41.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301125",
+     "name": "Paté Para Perros Senior Con Pollo Dia Deliperro 300 G",
+     "description": "",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/70f65c4d-3b8f-41b0-aa86-fb3fe779a46a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/d52cbd5c-c901-4766-a1da-db4e99c352a2.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457197501",
+     "name": "Alimento Húmedo Para Perros Selección De La Huerta Con Pollo Cesar 150 G",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bd604de5-e880-4be2-a157-44f241bcbdfa.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/88e6a250-266f-4cc0-89d4-926860923701.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301157",
+     "name": "Paté Para Perro Con Ternera Dia Deliperro 300 G",
+     "description": "",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/30d98d9d-d73a-4718-bed3-68cac21d6c04.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/aca8eb28-8060-4bc2-b6f5-862d66bd1dea.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018789917630",
+     "name": "Paté Para Perros Con Buey Ultima 150 G",
+     "description": "Comida Húmeda Perros Mini Buey Ultima 150Gr",
+     "price": 1.33,
+     "priceText": "1,33 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0e747920-54a5-44ee-950b-26673f6475ad.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2760562b-3794-4168-94e7-237c821440a7.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/0e747920-54a5-44ee-950b-26673f6475ad.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/2760562b-3794-4168-94e7-237c821440a7.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018511559405",
+     "name": "Alimento Para Perros Mini Adultos Mix Salmón/Pavo Ultima 4 X 100 G",
+     "description": "",
+     "price": 3.88,
+     "priceText": "3,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/99eb07f8-66f8-41d0-a857-428a7da41bf1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a8db8633-18f7-4474-935b-94ef3293b868.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301002",
+     "name": "Alimento Para Perros Albóndigas Con Salsa De Ave Dia Deliperro 1.2 Kg",
+     "description": "",
+     "price": 2.3,
+     "priceText": "2,30 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/9a5f1392-a9e4-4b19-a0b7-4e1bdcaa274a.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6ef4e76e-33c0-44ee-bbf6-b41d379fb886.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 5,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018488925815",
+     "name": "Salchicha Para Perros Con Cerdo Y Pollo Dia Deliperro 1 Kg",
+     "description": "",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/97eae9b2-af26-4f80-ad59-27c7590242bf.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/a410b267-7ab2-49dd-8cb9-70ddc561eb50.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": 6,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196747",
+     "name": "Alimento Húmedo Para Perros Con Pollo Y Cordero Pedigree 300 G",
+     "description": "",
+     "price": 3.14,
+     "priceText": "3,14 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e11eb134-fb85-4bf2-bddb-19d29eef3f73.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6475fd35-d8a2-4424-8727-ceddad19f360.jpg",
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fc7dc55a-1d3e-43f1-b91d-e86da022a400.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018984196106",
+     "name": "Alimento Para Perros Paté De Ave Dia Deliperro 400 G",
+     "description": "",
+     "price": 1.88,
+     "priceText": "1,88 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/pim-glovo/6ad9d9f2363402f5101fa5d1.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/pim-glovo/6ad9da232d09e462bf2c4220.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301189",
+     "name": "Paté Para Perros Con Pollo Ultima 150 G",
+     "description": "Comida Húmeda Perros Mini Pollo Ultima 150Gr",
+     "price": 1.51,
+     "priceText": "1,51 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/1d35cbde-069b-4f52-8c2b-89a117e0cc4f.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/fe37ae6d-3c49-458a-b6b2-a0afaf2beddd.jpg"
+     ],
+     "promotion": "-15%",
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301094",
+     "name": "Paté Para Perros Cachorros Con Pollo Dia Deliperro 300 G",
+     "description": "",
+     "price": 1.25,
+     "priceText": "1,25 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/8ac864ea-887e-4ba7-bae7-d83aca8a4966.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/783a5283-78e8-4856-a331-c8dd0e43e933.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018492301060",
+     "name": "Paté Para Perros Mini Junior Con Pollo Y Pavo Dia Deliperro 150 G",
+     "description": "",
+     "price": 1.04,
+     "priceText": "1,04 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/6f9158d5-2cd4-431e-9d8c-05c3ef29344d.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e58dd643-97a3-4b52-9013-976ee39181a7.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018457196530",
+     "name": "Paté Para Perros Con Pollo Cesar 150 G",
+     "description": "Deliciosas tarrinas de jugosa comida húmeda sabor pollo en paté, para que tu perro disfrute al máximo de cada comida",
+     "price": 2.09,
+     "priceText": "2,09 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/bf6dae44-480a-4e33-8930-c348f8febff4.jpg",
+     "images": [
+      "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/e9d5a10f-30ca-4fd0-bd9c-27655e71603c.jpg"
+     ],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  },
+  {
+   "id": "bazar-y-hogar-sc.44462933",
+   "title": "Bazar Y Hogar",
+   "cover": "https://glovo.dhmedia.io/image/customer-assets-glovo/product_restriction/Blurredcontent03.png",
+   "products": [
+    {
+     "id": "4611686018803923064",
+     "name": "Pilas Aa Varta 10 Unidades",
+     "description": "",
+     "price": 6.08,
+     "priceText": "6,08 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/c4d7529f-e6f0-4dea-babf-56b707cc49ae.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    },
+    {
+     "id": "4611686018803923327",
+     "name": "Pilas Aaa Varta 10 Unidades",
+     "description": "",
+     "price": 6.08,
+     "priceText": "6,08 €",
+     "currency": "EUR",
+     "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/sw/ec41d3c1-8da6-419b-859f-a1d3c3a09c51.jpg",
+     "images": [],
+     "promotion": null,
+     "customizations": [],
+     "ageRestricted": false,
+     "quantityLimit": null,
+     "soldBy": "piece_piece"
+    }
+   ]
+  }
+ ]
+}

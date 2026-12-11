@@ -229,6 +229,7 @@ export default function App() {
   const [option, setOption] = useState<OptionId>('explorations-1')
   const [useCase, setUseCase] = useState<UseCaseId>('regular')
   const [manyPnas, setManyPnas] = useState(false)
+  const [vertical, setVertical] = useState<'food' | 'qc'>('food') /* Food: Honest Greens, trash icon button on PNA / CNA products. QC (Quick Commerce): Supermercado DIA, 12 products, counter */
   const [scale, setScale] = useState(1)
   const [fullscreen, setFullscreen] = useState(false)
   const [hint, setHint] = useState(false)
@@ -257,6 +258,13 @@ export default function App() {
   const postMany = useCallback((value: boolean) => {
     ;[frameRef, liveRef].forEach((r) =>
       r.current?.contentWindow?.postMessage({ type: 'set-many', value }, window.location.origin),
+    )
+  }, [])
+
+  /* Food / QC applies to both screens (Currently live included). */
+  const postVertical = useCallback((value: 'food' | 'qc') => {
+    ;[frameRef, liveRef].forEach((r) =>
+      r.current?.contentWindow?.postMessage({ type: 'set-vertical', value }, window.location.origin),
     )
   }, [])
 
@@ -458,6 +466,25 @@ export default function App() {
             All products not available
           </label>
         )}
+        <div className="page__select">
+          <span id="vertical-label">Food/QC</span>
+          <div className="page__toggle" role="group" aria-labelledby="vertical-label">
+            {(['food', 'qc'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={vertical === v ? 'page__toggle-btn is-on' : 'page__toggle-btn'}
+                aria-pressed={vertical === v}
+                onClick={() => {
+                  setVertical(v)
+                  postVertical(v)
+                }}
+              >
+                {v === 'food' ? 'Food' : 'QC'}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="page__actions">
           <button type="button" className="page__reset" onClick={() => reset(useCase)}>
             Reset
@@ -485,6 +512,7 @@ export default function App() {
                 onLoad={() => {
                   postOption(option)
                   postMany(manyPnas)
+                  postVertical(vertical)
                   post(useCase)
                 }}
               />
@@ -513,6 +541,7 @@ export default function App() {
                     window.location.origin,
                   )
                   postMany(manyPnas)
+                  postVertical(vertical)
                   post(useCase)
                 }}
               />

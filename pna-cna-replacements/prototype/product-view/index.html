@@ -62,6 +62,9 @@
   <script src="../_base/base.js"></script>
   <script src="../catalog.js"></script>
   <script src="../store-view/store-catalog.js"></script>
+  <script src="../catalog-qc.js"></script>
+  <script src="../store-view/store-catalog-qc.js"></script>
+  <script>if (new URLSearchParams(location.search).get('v') === 'qc') { window.CATALOG = window.CATALOG_QC; window.STORE_CATALOG = window.STORE_CATALOG_QC; }</script>
   <script src="./pv.js"></script>
 </body>
 </html>
