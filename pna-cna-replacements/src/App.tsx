@@ -154,7 +154,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
   const many = manyPnas
     ? [
         'A “Similar stores” carousel appears before “You might also like”.',
-        'When every product is unavailable the copy is shortened to “Replace them with similar items?”.',
+        'When every product is unavailable the banner reads “Your items are not available” / “Replace them or browse similar stores”.',
         'Go to checkout stays enabled when every product is unavailable: it opens a sheet “All items are not available” (“Replace them to continue.”) with a Review items button.',
       ]
     : []

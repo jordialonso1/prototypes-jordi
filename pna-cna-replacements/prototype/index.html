@@ -988,7 +988,7 @@
           <h2 class="pintxo-modal-sheet__title" id="us-title"></h2>
         </div>
         <div class="pintxo-modal-sheet__body">
-          <p class="pintxo-modal-sheet__description">Go back to replace them, or checkout now—you won’t be charged for them.</p>
+          <p class="pintxo-modal-sheet__description">Go back to replace them, or checkout now—you won’t be charged for them</p>
         </div>
         <div class="pintxo-modal-sheet__footer">
           <button type="button" class="pintxo-button pintxo-button--critical pintxo-button--m pintxo-button--block" id="us-continue">Continue to checkout</button>
@@ -1170,7 +1170,7 @@
           var n = (st[oosKey()] || []).length, c = st.items.filter(function (i) { return i.missing; }).length;
           if (n && c) return { title: 'Some items need review', sub: 'Items and customisations are unavailable. Replace or update them before checkout.' };
           if (n) return { title: 'Some items are not available', sub: 'Replace with similar items, or continue without being charged for them' };
-          return { title: 'Update your customisations', sub: 'Choose new customisations to replace unavailable ones' };
+          return { title: 'Update your customisations', sub: 'Replace unavailable customisations to continue' };
         }
         function dropOos(st, oid) {
           if (isExpl()) { var L = st[oosKey()]; if (L) { var k = L.indexOf(oid); if (k >= 0) L.splice(k, 1); } }
@@ -1218,7 +1218,7 @@
         }
         function naSection(ids, allPna) {
           var n = ids.length;
-          return sectionHtml('Some items are not available', allPna ? 'Replace them with similar items?' : 'Replace with similar items, or continue without being charged for them',
+          return sectionHtml(allPna ? 'Your items are not available' : 'Some items are not available', allPna ? 'Replace them or browse similar stores' : 'Replace with similar items, or continue without being charged for them',
             ids.map(function (i) { return oosCard(P[i]); }).join(''), n);
         }
         /* CNA Iteration 2: products with unavailable customisations lead the cart in a carousel section. */
@@ -1249,7 +1249,7 @@
           });
         }
         function cnaSection(items) {
-          return sectionHtml('Update your customisations', 'Choose new customisations to replace unavailable ones', items.map(cnaCard).join(''), items.length, items.every(function (i) { return i.optional; }));
+          return sectionHtml('Update your customisations', items.every(function (i) { return i.optional; }) ? 'Some options are unavailable. Choose new ones to replace them.' : 'Replace unavailable customisations to continue', items.map(cnaCard).join(''), items.length, items.every(function (i) { return i.optional; }));
         }
         /* PNA + CNA Iteration 2: one section, unavailable products first, then the products to review. */
         function bothSection(st) {
@@ -1330,7 +1330,7 @@
             var pnaTitle = el.querySelector('.pintxo-banner__title');
             if (pnaBanner) ['transition','height','opacity','overflow','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function (k) { pnaBanner.style[k] = ''; });
             if (pnaTitle) {
-                            pnaTitle.textContent = 'Some items are not available';
+                            pnaTitle.textContent = isExpl() && !st.items.length ? 'Your items are not available' : 'Some items are not available';
             }
             if (isIter2()) {
               pnaBanner.hidden = true;
@@ -1341,7 +1341,7 @@
               cards.forEach(function (c) { c.style.minHeight = naCardH + 'px'; });
             } else if (pnaBanner) pnaBanner.hidden = document.documentElement.dataset.option === 'explorations-1' ? !(st.oos1 && st.oos1.length) : !st.oos; /* the banner only makes sense while an item is unavailable */
             if (pnaDesc) pnaDesc.textContent = document.documentElement.dataset.option === 'explorations-1'
-              ? (st.items.length ? 'Replace with similar items, or continue without being charged for them' : 'Replace them with similar items?') /* all products are unavailable */
+              ? (st.items.length ? 'Replace with similar items, or continue without being charged for them' : 'Replace them or browse similar stores') /* all products are unavailable */
               : 'You won’t be charged for them';
           }
           if (id === 'both') {
@@ -1392,7 +1392,7 @@
               /* Iteration 1 copy; "Currently live" keeps its own. */
               var bt = banner.querySelector('.pintxo-banner__title'), bd = banner.querySelector('.pintxo-banner__description');
               if (bt) bt.textContent = !isExpl() ? 'Missing selections' : 'Update your customisations';
-              if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Choose new customisations to replace unavailable ones';
+              if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : (id === 'cnaopt' ? 'Some options are unavailable. Choose new ones to replace them.' : 'Replace unavailable customisations to continue');
             }
           }
           /* QC: "If products are not available" preferences row, below the banners / section and above the products (static, not interactive). */
@@ -1626,10 +1626,10 @@
           var n = hasPna(sid) && isExpl() ? (cst[oosKey()] || []).length : 0;
           /* Pending customizations are the most restrictive case (also in PNA + CNA): that sheet wins. */
           if (hasCna(sid) && isExpl() && cst.items.some(function (i) { return i.missing && !i.optional; })) { /* optional customizations never block checkout */
-            if (n) openCs('Check your cart', 'Update your customisations or replace unavailable items to check out.', 'Update cart');
+            if (n) openCs('Check your cart', 'Update your customisations or replace unavailable items to check out', 'Update cart');
             else openCs('Update your customisations', 'Some required customisations aren’t available. Update before you checkout.');
           }
-          else if (n && !cst.items.length) openCs('All items are not available', 'Replace them to continue.', 'Review items');
+          else if (n && !cst.items.length) openCs('You still have unavailable items', 'Replace them or browse similar stores', 'Back to cart');
           else if (n) openUs(n);
           else openCheckout();
         });
