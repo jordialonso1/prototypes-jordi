@@ -95,7 +95,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
           items: [
             'Warning (yellow) banner “Update your customisations” instead of the critical one.',
             'Each affected product shows how many customizations are affected (“Customisations: 1”) with a warning icon and warning text color, and has an Update button.',
-            'An updated product keeps its place and shows a green “Updated” line; the banner collapses when the last one is updated. Removing or updating shows a snackbar with Undo.',
+            'An updated product keeps its place; the banner collapses when the last one is updated. Removing or updating shows a snackbar with Undo.',
             checkout,
           ],
         },
@@ -107,7 +107,7 @@ function changesFor(option: OptionId, useCase: UseCaseId, manyPnas: boolean): Ch
         screen: 'Cart',
         items: [
           'A warning (yellow) section with a carousel at the top of the cart replaces the banner; each card shows “Customisations: N” with warning icon and color and an Update button.',
-          'An updated product leaves the section and fades into the list below with a green “Updated” line; the last one collapses the section.',
+          'An updated product leaves the section and fades into the list below; the last one collapses the section.',
           checkout,
         ],
       },
