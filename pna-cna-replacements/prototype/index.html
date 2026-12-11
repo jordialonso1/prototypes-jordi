@@ -1395,7 +1395,9 @@
           var qcOld = el.querySelector('.qc-pref'); if (qcOld) qcOld.remove();
           if (SHOW_QC_PREF && isQc()) {
             var qcHdr = sub.closest('.section-header'), qcRef = qcHdr && qcHdr.nextElementSibling;
-            while (qcRef && qcRef.matches('.pintxo-banner, .live-cna-banner, .na-section')) qcRef = qcRef.nextElementSibling;
+            /* Iterations: on top of the banner / section. Currently live: below the banners. */
+            if (isExpl()) { if (qcHdr) qcHdr.insertAdjacentHTML('afterend', QC_PREF); qcRef = null; qcHdr = null; }
+            else while (qcRef && qcRef.matches('.pintxo-banner, .live-cna-banner, .na-section')) qcRef = qcRef.nextElementSibling;
             if (qcRef) qcRef.insertAdjacentHTML('beforebegin', QC_PREF); else if (qcHdr) qcHdr.insertAdjacentHTML('afterend', QC_PREF);
           }
           el.querySelector('.footer__cta').disabled = (!count && !(hasPna(id) && isExpl() && (st[oosKey()] || []).length)) || (anyMissing && !(hasCna(id) && isExpl())); /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
