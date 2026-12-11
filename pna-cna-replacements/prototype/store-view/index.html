@@ -146,6 +146,16 @@
   </div>
   <script src="../_base/base.js"></script>
   <script src="./store-catalog.js"></script>
+  <script src="./store-catalog-qc.js"></script>
+  <script>
+    /* ?v=qc: Supermercado DIA (Quick Commerce) instead of Honest Greens. */
+    if (new URLSearchParams(location.search).get('v') === 'qc') {
+      window.STORE_CATALOG = window.STORE_CATALOG_QC;
+      document.querySelector('.sv-hero__bg').src = 'https://glovo.dhmedia.io/image/stores-glovo/stores/9fbc99be593e5d22123ecf4706f332ca44f6f5408092427e5b1c33e8868c70ea';
+      document.querySelector('.sv-logo img').src = 'https://glovo.dhmedia.io/image/customer-assets-glovo/store_logos/315b700c736b61047b5d2c74cb638e98c84463bd2ea0ebac7491a3b3da466464';
+      document.querySelector('.sv-title-text h1').textContent = 'Supermercado DIA';
+    }
+  </script>
   <script src="./sv.js"></script>
 </body>
 </html>

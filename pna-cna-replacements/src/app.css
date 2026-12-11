@@ -72,6 +72,28 @@ body {
   cursor: pointer;
 }
 
+.page__toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.page__toggle-btn {
+  font: inherit;
+  padding: 6px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.page__toggle-btn.is-on {
+  background: var(--text);
+  color: var(--bg, #fff);
+}
+
 .page__actions {
   display: flex;
   gap: 8px;

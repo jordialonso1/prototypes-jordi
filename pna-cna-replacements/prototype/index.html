@@ -304,18 +304,12 @@
     .pintxo-button--critical:active { filter: brightness(.9); }
     /* Expanded replacement sheet keeps a 40px gap above its curved top edge (the curve is 24px above the sheet box). */
     #replace-sheet .pintxo-modal-sheet.is-expanded .pintxo-modal-sheet__scroll { max-height: calc(100svh - 392px); max-height: calc(100cqh - 392px); }
-    .rrow { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 0; cursor: pointer; }
-    .rrow__body { display: flex; align-items: flex-start; gap: var(--spacing-m); }
-    .rrow__img { position: relative; flex: none; width: 112px; height: 112px; border-radius: var(--cornerRadius-m); overflow: hidden; }
-    .rrow__img > img { width: 100%; height: 100%; object-fit: cover; }
-    .rrow__img::after { content: ''; position: absolute; inset: 0; background: var(--elevation-shadow-basic-color); border-radius: inherit; }
-    .rrow.is-selected .rrow__img::after { box-shadow: inset 0 0 0 2px var(--text-color-primary); background: none; }
-    .rrow__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-xs); }
-    .rrow__head { display: flex; gap: var(--spacing-xs); align-items: flex-start; }
-    .rrow__name { flex: 1; min-width: 0; margin: 0; }
-    .rrow__price { flex: none; margin: 0; }
-    .rrow__text { margin: 0; min-height: 60px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-    .rrow__foot { display: flex; justify-content: flex-end; }
+    /* Replacement sheet: itemTileV2 grid (2 columns, floating counter on the photo); a picked tile gets a dark outline. */
+    .rtiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-m) var(--spacing-s); padding: var(--spacing-s) 0 var(--spacing-m); }
+    .rtile { cursor: pointer; }
+    .rtile.is-selected .tile__img::after { background: none; box-shadow: inset 0 0 0 2px var(--text-color-primary); border-radius: inherit; }
+    .rtile .tile__add { display: flex; }
+    .rtile .pintxo-counter { background: var(--background-color-primary); border: 1px solid var(--border-color-primary); }
     .section-header__sub a { cursor: pointer; }
     .item-row__body { display: flex; align-items: flex-start; gap: var(--spacing-m); }
     .thumb { position: relative; flex: none; width: 64px; height: 64px; border-radius: var(--cornerRadius-m); overflow: hidden; }
@@ -403,6 +397,11 @@
     .sim-tile__meta img { width: 16px; height: 16px; }
     .sim-tile__sponsored { font-size: 12px; line-height: 16px; }
 
+    /* QC: "If products are not available" row (not interactive), full width between two light dividers. */
+    .qc-pref { align-self: stretch; margin: 0 calc(-1 * var(--spacing-m)); padding: var(--spacing-m); display: flex; align-items: center; gap: var(--spacing-s); border-block: 2px solid var(--background-color-secondary); pointer-events: none; }
+    .qc-pref__icon, .qc-pref__chev { flex: none; }
+    .qc-pref__text { flex: 1; min-width: 0; }
+    .qc-pref__text p { margin: 0; }
     /* ---- Upsell tiles ---- */
     .tiles { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-s); }
     .tile { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
@@ -1005,6 +1004,8 @@
     <script src="../../shared-design-system/pintxo/modal-sheet.js"></script>
     <script src="catalog.js"></script>
     <script src="store-view/store-catalog.js"></script>
+    <script src="catalog-qc.js"></script>
+    <script src="store-view/store-catalog-qc.js"></script>
     <script>
       /* Cart state + rendering for each version, using real Honest Greens products
          from catalog.js. The static placeholder markup stays as the fallback if the
@@ -1012,8 +1013,44 @@
       (function () {
         var C = window.CATALOG;
         if (!C) return;
+        /* Food = Honest Greens (catalog.js); QC (Quick Commerce) = Supermercado DIA (catalog-qc.js). The Food/QC toggle swaps them. */
+        var C_FOOD = C, SC_FOOD = window.STORE_CATALOG;
         var P = C.products;
-        var TILES = ['42320609711', '42333383578', '42320609716', '42374661323', '42287289486', '42247726007'];
+        var FOOD_TILES = ['42320609711', '42333383578', '42320609716', '42374661323', '42287289486', '42247726007'];
+        var TILES = FOOD_TILES;
+        function isQc() { return document.documentElement.dataset.vertical === 'qc' && !!window.CATALOG_QC; }
+        function vq() { return isQc() ? 'v=qc&' : ''; } /* tells the product / store view iframes which catalog to use */
+        function useCatalog() {
+          C = isQc() ? window.CATALOG_QC : C_FOOD;
+          window.STORE_CATALOG = isQc() ? window.STORE_CATALOG_QC : SC_FOOD;
+          P = C.products;
+          TILES = isQc() ? C.qc.tiles : FOOD_TILES;
+        }
+        /* QC cart (12 products in every use case and version, unavailable ones included). The Dia API has no
+           customisations or availability: the two CNA products and their missing options are made up. */
+        function qcState() {
+          var Q = C.qc;
+          function reg(n) { return Q.regular.slice(0, n).map(function (id) { return { id: id, qty: 1 }; }); }
+          function cna(optional) {
+            var a = { id: Q.cna[0], qty: 1, missing: isExpl() ? (optional ? ['Marinado'] : ['Tipo de corte', 'Envasado']) : true,
+              gone: optional ? { 'Marinado': 'Albahaca' } : { 'Tipo de corte': 'Cortada en dados', 'Envasado': 'Bolsa' },
+              sel: { 'Tipo de corte': optional ? ['Entera'] : [], 'Envasado': optional ? ['Bandeja'] : [], 'Marinado': [] } };
+            var b = { id: Q.cna[1], qty: 1, missing: isExpl() ? (optional ? ['Marinado'] : ['Tipo de corte']) : true,
+              gone: optional ? { 'Marinado': 'Pimienta' } : { 'Tipo de corte': 'Machacado' },
+              sel: { 'Tipo de corte': optional ? ['Entero'] : [], 'Envasado': ['Bandeja'], 'Marinado': [] } };
+            if (optional) { a.optional = true; b.optional = true; }
+            return [a, b];
+          }
+          var oos2 = Q.oos.slice(0, 2); /* Currently live shows a single unavailable product (Q.oos[0]) */
+          var live = !isExpl();
+          return {
+            regular: { items: reg(12), tiles: TILES },
+            cna:     { items: cna(false).concat(reg(10)), tiles: TILES },
+            cnaopt:  { items: cna(true).concat(reg(10)), tiles: TILES },
+            both:    { items: cna(false).concat(reg(live ? 9 : 8)), oos: Q.oos[0], oosMany: oos2.slice(), oos1: oos2.slice(), tiles: TILES },
+            pna:     { items: allNaOn() ? [] : reg(live ? 11 : 10), oos: Q.oos[0], oosMany: oos2.slice(), oos1: oos2.slice(), tiles: TILES }
+          };
+        }
         function isExpl() { return (document.documentElement.dataset.option || '').indexOf('explorations') === 0; }
         /* CNA products shared by the CNA and the PNA + CNA use cases. */
         function cnaItems() {
@@ -1037,6 +1074,7 @@
                 { id: '42274330448', qty: 1 }];
         }
         function initialState() {
+          if (isQc()) return qcState();
           return {
             regular: { items: [{ id: '42274330448', qty: 1 }, { id: '42336174195', qty: 1 }], tiles: TILES },
             /* Two products with unavailable customisations (same in every version): the latte has two (flavour and
@@ -1089,10 +1127,23 @@
             '<div class="item-row__info"><div class="item-row__head">' +
             '<p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(unit(it) * it.qty) + '</p></div>' + info + '</div></div>' +
-            '<div class="item-row__footer"><div class="pintxo-counter">' + left +
+            '<div class="item-row__footer">' + (it.missing && isFood() ? trashBtn('dec') : '<div class="pintxo-counter">' + left +
             '<span class="pintxo-counter__label">' + it.qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more"' + (it.missing ? ' disabled' : '') + '>' + icon('plus-16', 16) + '</button>' +
-            '</div>' + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Update</button>' : '') + '</div></article>';
+            '</div>') + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Update</button>' : '') + '</div></article>';
+        }
+        /* Food vs QC (Quick Commerce): in Food, products with a PNA / CNA issue show a trash icon button instead of the counter. */
+        var SHOW_QC_PREF = false; /* hidden for now: set to true to show the QC "If products are not available" row */
+        var QC_PREF = '<div class="qc-pref" aria-hidden="true"><svg class="qc-pref__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h15M14.5 4.5L18 8l-3.5 3.5M21 16H6M9.5 12.5L6 16l3.5 3.5"/></svg>' +
+          '<div class="qc-pref__text"><p class="pintxo-typography-body1-emphasis">If products are not available</p><p class="pintxo-typography-body2">Choose your preferences</p></div>' +
+          '<svg class="qc-pref__chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>';
+        function isFood() { return document.documentElement.dataset.vertical === 'food'; }
+        function trashBtn(act) { return '<button type="button" class="pintxo-icon-button pintxo-icon-button--s" data-act="' + act + '" aria-label="Remove">' + icon('trash-16', 16) + '</button>'; }
+        function naCtl(act, qty) {
+          if (isFood()) return trashBtn(act);
+          return '<div class="pintxo-counter"><button type="button" class="pintxo-counter__button" data-act="' + act + '" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
+            '<span class="pintxo-counter__label">' + qty + '</span>' +
+            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button></div>';
         }
         function oos(p) {
           return '<article class="item-row item-row--compact item-row--oos" data-id="' + p.id + '"><div class="item-row__body">' +
@@ -1101,11 +1152,7 @@
             '<div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(p.price) + '</p></div>' + desc(p) +
             '</div></div>' +
-            '<div class="item-row__footer"><div class="pintxo-counter">' +
-            '<button type="button" class="pintxo-counter__button" data-act="oos-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
-            '<span class="pintxo-counter__label">1</span>' +
-            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
-            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></article>';
+            '<div class="item-row__footer">' + naCtl('oos-remove', 1) + '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></article>';
         }
         var naCardH = 0;
         function isIter2() { return document.documentElement.dataset.option === 'explorations-2'; }
@@ -1160,11 +1207,7 @@
             '<div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(p.price) + '</p></div>' + desc(p) +
             '</div></div>' +
-            '<div class="item-row__footer"><div class="pintxo-counter">' +
-            '<button type="button" class="pintxo-counter__button" data-act="oos-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
-            '<span class="pintxo-counter__label">1</span>' +
-            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
-            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></div></article>';
+            '<div class="item-row__footer">' + naCtl('oos-remove', 1) + '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s oos-replace">Replace</button></div></div></article>';
         }
         function sectionHtml(title, sub, cards, n, warning) {
           return '<section class="na-section' + (warning ? ' na-section--warning' : '') + '"><img class="na-section__curve na-section__curve--top" src="assets/na-curve-top' + (warning ? '-warning' : '') + '.svg" alt="" />' +
@@ -1186,11 +1229,7 @@
             '<div class="item-row__info"><div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(unit(it) * it.qty) + '</p></div>' +
             (it.missing ? warn(it) : '') + '</div></div>' +
-            '<div class="item-row__footer"><div class="pintxo-counter">' +
-            '<button type="button" class="pintxo-counter__button" data-act="cna-remove" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
-            '<span class="pintxo-counter__label">' + it.qty + '</span>' +
-            '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button>' +
-            '</div><button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s cna-review">Update</button></div></div></article>';
+            '<div class="item-row__footer">' + naCtl('cna-remove', it.qty) + '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s cna-review">Update</button></div></div></article>';
         }
         function pagination(n) {
           n = Math.min(n, 5);
@@ -1251,6 +1290,7 @@
           var sub = el.querySelector('.section-header__sub');
           sub.querySelector('.count').textContent = count + (count === 1 ? ' product from' : ' products from');
           sub.querySelector('a').textContent = C.store;
+          /* QC: "If products are not available" preferences row under the cart header (static, not interactive). */
           addBtn.disabled = false;
           /* Currently live, all products unavailable (Figma 31:10779): only the out-of-stock section, no add more / tiles. */
           var liveAll = id === 'pna' && !isExpl() && allNaOn();
@@ -1355,6 +1395,13 @@
               if (bd) bd.textContent = !isExpl() ? 'Review before checkout' : 'Choose new customisations to replace unavailable ones';
             }
           }
+          /* QC: "If products are not available" preferences row, below the banners / section and above the products (static, not interactive). */
+          var qcOld = el.querySelector('.qc-pref'); if (qcOld) qcOld.remove();
+          if (SHOW_QC_PREF && isQc()) {
+            var qcHdr = sub.closest('.section-header'), qcRef = qcHdr && qcHdr.nextElementSibling;
+            while (qcRef && qcRef.matches('.pintxo-banner, .live-cna-banner, .na-section')) qcRef = qcRef.nextElementSibling;
+            if (qcRef) qcRef.insertAdjacentHTML('beforebegin', QC_PREF); else if (qcHdr) qcHdr.insertAdjacentHTML('afterend', QC_PREF);
+          }
           el.querySelector('.footer__cta').disabled = (!count && !(hasPna(id) && isExpl() && (st[oosKey()] || []).length)) || (anyMissing && !(hasCna(id) && isExpl())); /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
           bindPagination(el);
         }
@@ -1373,7 +1420,7 @@
           storeFor = id;
           var counts = {}, n = 0, t = 0;
           STATE[id].items.forEach(function (i) { counts[i.id] = i.qty; n += i.qty; t += unit(i) * i.qty; });
-          storeFrame.src = 'store-view/index.html?cart=' + encodeURIComponent(JSON.stringify(counts)) + '&n=' + n + '&t=' + t.toFixed(2);
+          storeFrame.src = 'store-view/index.html?' + vq() + 'cart=' + encodeURIComponent(JSON.stringify(counts)) + '&n=' + n + '&t=' + t.toFixed(2);
           storeFrame.hidden = false;
         }
 
@@ -1401,13 +1448,11 @@
             '<div class="item-row__info"><p class="item-row__flag pintxo-typography-caption-emphasis">' + (isExpl() ? 'Not available' : 'Out of stock') + '</p>' +
             '<div class="item-row__head"><p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(bad.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(bad.price) + '</p></div>' + desc(bad) + '</div></div></article>';
-          document.getElementById('rs-list').innerHTML = list.map(function (p) {
-            return '<article class="rrow" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Open ' + esc(p.name) + '"><div class="rrow__body">' +
-              '<div class="rrow__img"><img src="' + esc(p.image) + '" alt="" loading="lazy" /></div>' +
-              '<div class="rrow__info"><div class="rrow__head"><p class="rrow__name pintxo-typography-body1">' + esc(p.name) + '</p><p class="rrow__price pintxo-typography-body2">' + money(p.price) + '</p></div>' +
-              (p.description ? '<p class="rrow__text pintxo-typography-body2">' + esc(p.description) + '</p>' : '') + '</div></div>' +
-              '<div class="rrow__foot"></div></article>';
-          }).join('');
+          document.getElementById('rs-list').innerHTML = '<div class="rtiles">' + list.map(function (p) {
+            return '<article class="tile rtile" data-id="' + p.id + '" role="button" tabindex="0" aria-label="Open ' + esc(p.name) + '"><div class="tile__img"><img src="' + esc(p.image) + '" alt="" loading="lazy" /><div class="tile__add"></div></div>' +
+              '<div class="tile__text"><p class="tile__name pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
+              '<p class="tile__price pintxo-typography-body2">' + money(p.price) + '</p></div></article>';
+          }).join('') + '</div>';
           list.forEach(function (p) { paintRow(p.id); });
           paintConfirm();
           sheet.hidden = false;
@@ -1419,10 +1464,10 @@
            the product view when the product has customisations. Tapping the rest of the row opens the product view. */
         function hasCustomisations(id) { var cp = C.products[id]; return !!(cp && cp.customizations && cp.customizations.length); }
         function paintRow(id) {
-          var n = sheetQty[id] || 0, row = document.querySelector('#rs-list .rrow[data-id="' + id + '"]');
+          var n = sheetQty[id] || 0, row = document.querySelector('#rs-list .rtile[data-id="' + id + '"]');
           if (!row) return;
           row.classList.toggle('is-selected', n > 0);
-          row.querySelector('.rrow__foot').innerHTML = n
+          row.querySelector('.tile__add').innerHTML = n
             ? '<div class="pintxo-counter"><button type="button" class="pintxo-counter__button" data-act="dec" aria-label="' + (n === 1 ? 'Remove' : 'Remove one') + '">' + (n === 1 ? icon('trash-16', 16) : icon('minus-24', 24)) + '</button>' +
               '<span class="pintxo-counter__label">' + n + '</span>' +
               '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more">' + icon('plus-16', 16) + '</button></div>'
@@ -1432,7 +1477,7 @@
           document.getElementById('rs-confirm').disabled = !Object.keys(sheetQty).some(function (k) { return sheetQty[k] > 0; });
         }
         function pickRow(e) {
-          var t = e.target.closest('.rrow');
+          var t = e.target.closest('.rtile');
           if (!t) return;
           var id = t.dataset.id, b = e.target.closest('.pintxo-counter__button');
           if (!b) { if (!e.target.closest('.pintxo-counter')) openReplaceProduct(id); return; }
@@ -1534,7 +1579,7 @@
         }
         function openReplaceProduct(pid) {
           pvMode = 'replace';
-          frame.src = 'product-view/index.html?id=' + encodeURIComponent(pid) + '&cta=' + encodeURIComponent('Replace item');
+          frame.src = 'product-view/index.html?' + vq() + 'id=' + encodeURIComponent(pid) + '&cta=' + encodeURIComponent('Replace item');
           frame.hidden = false;
         }
         /* Explorations - Iterations 1 and 2: Go to checkout with unavailable products opens a modal sheet. */
@@ -1592,7 +1637,7 @@
         var rsUI = PintxoModalSheet.init(sheet.querySelector('.pintxo-modal-sheet'));
         document.getElementById('rs-list').addEventListener('click', pickRow);
         document.getElementById('rs-list').addEventListener('keydown', function (e) {
-          if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rrow')) { e.preventDefault(); openReplaceProduct(e.target.dataset.id); }
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rtile')) { e.preventDefault(); openReplaceProduct(e.target.dataset.id); }
         });
         document.getElementById('rs-confirm').addEventListener('click', function () {
           applyReplacement();
@@ -1606,7 +1651,7 @@
         sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
         function openProduct(it, sid) {
           pvScreen = sid;
-          frame.src = 'product-view/index.html?id=' + encodeURIComponent(it.id) + '&qty=' + (it.qty || 1) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
+          frame.src = 'product-view/index.html?' + vq() + 'id=' + encodeURIComponent(it.id) + '&qty=' + (it.qty || 1) + '&sel=' + encodeURIComponent(JSON.stringify(it.sel || {})) +
             (it.missing ? '&miss=' + encodeURIComponent(JSON.stringify(Array.isArray(it.missing) ? it.missing : Object.keys(it.gone || {}))) + '&gone=' + encodeURIComponent(JSON.stringify(it.gone || {})) + (isExpl() && it.optional ? '&optional=1' : '') + (isExpl() ? '' : '&live=1') : '');
           frame.hidden = false;
           /* The wrapper page mirrors it in the other screen. */
@@ -1727,9 +1772,20 @@
         var cnaExpl = isExpl();
         var lastMany = allNaOn();
         function refreshPna() { var f = initialState().pna; STATE.pna.items = f.items; STATE.pna.oos = f.oos; STATE.pna.oos1 = f.oos1; STATE.pna.oosMany = f.oosMany; naCardH = 0; }
+        /* Food / QC: swap the catalog and start every use case again with that store's cart. */
+        var lastQc = isQc();
+        document.addEventListener('verticalchange', function () {
+          if (isQc() === lastQc) return;
+          lastQc = isQc();
+          useCatalog();
+          var fresh = initialState();
+          Object.keys(STATE).forEach(function (k) { ['items', 'oos', 'oosMany', 'oos1', 'tiles'].forEach(function (f) { STATE[k][f] = fresh[k][f]; }); });
+          naCardH = 0;
+          closeProduct(); closeStore();
+        });
         document.addEventListener('optionchange', function () {
           if (allNaOn() !== lastMany) { lastMany = allNaOn(); refreshPna(); }
-          if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); STATE.cna.items = initialState().cna.items; STATE.both.items = initialState().both.items; STATE.cnaopt.items = initialState().cnaopt.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
+          if (isExpl() !== cnaExpl) { cnaExpl = isExpl(); if (isQc()) { var fq = initialState(); ['pna', 'both'].forEach(function (k) { STATE[k].items = fq[k].items; STATE[k].oos1 = fq[k].oos1; STATE[k].oosMany = fq[k].oosMany; STATE[k].oos = fq[k].oos; }); } STATE.cna.items = initialState().cna.items; STATE.both.items = initialState().both.items; STATE.cnaopt.items = initialState().cnaopt.items; closeProduct(); } /* the CNA cart differs between Currently live and the iterations */
           Object.keys(STATE).forEach(render);
         });
 
@@ -1739,7 +1795,7 @@
           var st = STATE[id];
           function edit(e) {
             var row = e.target.closest('.item-row--action');
-            if (!row || e.target.closest('.pintxo-counter')) return false;
+            if (!row || e.target.closest('.pintxo-counter, .pintxo-icon-button')) return false;
             var it = st.items.filter(function (i) { return i.id === row.dataset.id; })[0];
             if (it) openProduct(it, id);
             return true;
@@ -1834,6 +1890,7 @@
           if (e.origin !== window.location.origin) return;
           if (e.data && e.data.type === 'goto-screen') show(e.data.screen);
           /* Which design option is being shown ("live" = how the app behaves today). Later options hook in here. */
+          if (e.data && e.data.type === 'set-vertical') { document.documentElement.dataset.vertical = e.data.value === 'food' ? 'food' : 'qc'; document.dispatchEvent(new Event('verticalchange')); document.dispatchEvent(new Event('optionchange')); }
           if (e.data && e.data.type === 'set-many') { document.documentElement.dataset.many = e.data.value ? 'true' : 'false'; document.dispatchEvent(new Event('optionchange')); }
           if (e.data && e.data.type === 'goto-option') { document.documentElement.dataset.option = e.data.option; document.dispatchEvent(new Event('optionchange')); }
         });
