@@ -16,8 +16,8 @@ const DEVICES_GAP = 48
 const LIVE_LABEL = 'Currently live'
 /* "Currently live" is not a choice: it is always shown in the second screen, to the right, to compare against. */
 const OPTIONS = [
-  { id: 'explorations-1', label: 'Explorations - Iteration 1' },
-  { id: 'explorations-2', label: 'Explorations - Iteration 2' },
+  { id: 'explorations-1', label: 'New proposal - Iteration 1' },
+  { id: 'explorations-2', label: 'Discarded exploration' },
 ] as const
 
 type OptionId = 'live' | (typeof OPTIONS)[number]['id']
@@ -25,9 +25,9 @@ type OptionId = 'live' | (typeof OPTIONS)[number]['id']
 /* The use cases of the Cart screen that exist in the app today. */
 const USE_CASES = [
   { id: 'regular', label: 'Regular cart' },
+  { id: 'pna', label: 'Out of stock (PNA)' },
   { id: 'cna', label: 'Missing customisation (CNA)' },
   { id: 'cnaopt', label: 'Missing optional customisation (CNA optional)' },
-  { id: 'pna', label: 'Out of stock (PNA)' },
   { id: 'both', label: 'Out of stock + missing customisation (PNA + CNA)' },
 ] as const
 
@@ -419,23 +419,6 @@ export default function App() {
           <h1 className="page__title">PNA / CNA replacements</h1>
         </header>
         <label className="page__select">
-          <span>Version</span>
-          <select
-            value={option}
-            onChange={(e) => {
-              const next = e.target.value as OptionId
-              setOption(next)
-              postOption(next)
-            }}
-          >
-            {OPTIONS.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="page__select">
           <span>Use case</span>
           <select
             value={useCase}
@@ -491,6 +474,23 @@ export default function App() {
           </button>
         </div>
         <div className="page__changes-side">{changesList}</div>
+        <label className="page__select page__select--version">
+          <span>Version</span>
+          <select
+            value={option}
+            onChange={(e) => {
+              const next = e.target.value as OptionId
+              setOption(next)
+              postOption(next)
+            }}
+          >
+            {OPTIONS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </aside>
       <div className="devices">
         <div className="device-col">
