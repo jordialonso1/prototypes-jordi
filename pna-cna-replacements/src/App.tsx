@@ -5,8 +5,8 @@ const PROTOTYPE_URL = './prototype/index.html'
 const DEVICE_WIDTH = 390
 const DEVICE_HEIGHT = 844
 const PAGE_BOTTOM_PADDING = 32
-const PAGE_SIDE_PADDING = 16
 const MIN_SCALE = 0.3
+const MOBILE_DEVICE_WIDTH_RATIO = 0.7 /* narrow screens: the device takes 70% of the screen width */
 const SIDEBAR_WIDTH = 280
 const DEVICES_GAP = 48
 
@@ -25,10 +25,10 @@ type OptionId = 'live' | (typeof OPTIONS)[number]['id']
 /* The use cases of the Cart screen that exist in the app today. */
 const USE_CASES = [
   { id: 'regular', label: 'Regular cart' },
-  { id: 'pna', label: 'Out of stock (PNA)' },
-  { id: 'cna', label: 'Missing customisation (CNA)' },
-  { id: 'cnaopt', label: 'Missing optional customisation (CNA optional)' },
-  { id: 'both', label: 'Out of stock + missing customisation (PNA + CNA)' },
+  { id: 'pna', label: 'Product not available (PNA)' },
+  { id: 'cna', label: 'Customisation not available (CNA)' },
+  { id: 'cnaopt', label: 'Optional customisation not available (CNA optional)' },
+  { id: 'both', label: 'Product + Customisation not available (PNA + CNA)' },
 ] as const
 
 type UseCaseId = (typeof USE_CASES)[number]['id']
@@ -380,7 +380,7 @@ export default function App() {
         : Infinity
       const availableWidth = wide
         ? (window.innerWidth - 96 - SIDEBAR_WIDTH - 48 - DEVICES_GAP) / 2
-        : window.innerWidth - PAGE_SIDE_PADDING * 2
+        : window.innerWidth * MOBILE_DEVICE_WIDTH_RATIO
       const fit = Math.min(availableHeight / DEVICE_HEIGHT, availableWidth / DEVICE_WIDTH)
       setScale(Math.min(1, Math.max(MIN_SCALE, fit)))
     }
@@ -410,6 +410,26 @@ export default function App() {
         </div>
       ))}
     </section>
+  )
+
+  const versionSelect = (extra: string) => (
+    <label className={`page__select page__select--version ${extra}`}>
+      <span>Version</span>
+      <select
+        value={option}
+        onChange={(e) => {
+          const next = e.target.value as OptionId
+          setOption(next)
+          postOption(next)
+        }}
+      >
+        {OPTIONS.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 
   return (
@@ -474,23 +494,7 @@ export default function App() {
           </button>
         </div>
         <div className="page__changes-side">{changesList}</div>
-        <label className="page__select page__select--version">
-          <span>Version</span>
-          <select
-            value={option}
-            onChange={(e) => {
-              const next = e.target.value as OptionId
-              setOption(next)
-              postOption(next)
-            }}
-          >
-            {OPTIONS.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        {versionSelect('page__select--side')}
       </aside>
       <div className="devices">
         <div className="device-col">
@@ -590,6 +594,7 @@ export default function App() {
       )}
 
       <div className="page__changes-below">{changesList}</div>
+      {versionSelect('page__select--bottom')}
     </main>
   )
 }
