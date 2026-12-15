@@ -1123,7 +1123,7 @@
             '<div class="item-row__info"><div class="item-row__head">' +
             '<p class="item-row__name item-row__name--medium pintxo-typography-body1-emphasis">' + esc(p.name) + '</p>' +
             '<p class="item-row__price pintxo-typography-body2">' + money(unit(it) * it.qty) + '</p></div>' + info + '</div></div>' +
-            '<div class="item-row__footer">' + (it.missing && isFood() ? trashBtn('dec') : '<div class="pintxo-counter">' + left +
+            '<div class="item-row__footer">' + (it.missing && isFood() && isExpl() ? trashBtn('dec') : '<div class="pintxo-counter">' + left +
             '<span class="pintxo-counter__label">' + it.qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" data-act="inc" aria-label="Add one more"' + (it.missing ? ' disabled' : '') + '>' + icon('plus-16', 16) + '</button>' +
             '</div>') + (it.missing ? '<button type="button" class="pintxo-button pintxo-button--secondary pintxo-button--s row-review">Update</button>' : '') + '</div></article>';

@@ -398,3 +398,14 @@ body {
     display: none;
   }
 }
+
+/* Version selector: low-key, at the bottom of the sidebar under the changes text. */
+.page__select--version {
+  margin-top: 24px;
+  opacity: 0.7;
+}
+
+.page__select--version:hover,
+.page__select--version:focus-within {
+  opacity: 1;
+}
