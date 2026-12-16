@@ -97,7 +97,7 @@
     if (!optional) {
       var banner = document.createElement('div');
       banner.className = 'pintxo-sticky-banner';
-      banner.innerHTML = '<p class="pintxo-sticky-banner__text">Required ' + (live ? 'customizations' : 'customisations') + ': <b></b></p>';
+      banner.innerHTML = '<p class="pintxo-sticky-banner__text">Required ' + (live ? 'selections' : 'customisations') + ': <b></b></p>';
       bannerN = banner.querySelector('b'); bannerEl = banner;
       foot.insertBefore(banner, foot.firstChild);
     }
@@ -116,19 +116,31 @@
   }
   function pending() { return sections.filter(function (s) { return miss.indexOf(s.title) >= 0 && chosen[s.title].length < Math.max(s.min, 1); }); }
   /* Slower, eased scroll for the first move (the browser's own smooth scroll can't be slowed down). */
+  /* ease-in-out-accent: cubic-bezier(.6, 0, .4, 1), 480ms, for every scroll to a target. */
+  function bez(t) {
+    var x1 = .6, y1 = 0, x2 = .4, y2 = 1, u = t;
+    for (var i = 0; i < 8; i++) {
+      var cx = 3 * x1 * u * (1 - u) * (1 - u) + 3 * x2 * u * u * (1 - u) + u * u * u - t;
+      var dx = 3 * x1 * (1 - u) * (1 - u) - 6 * x1 * u * (1 - u) + 6 * x2 * u * (1 - u) - 3 * x2 * u * u + 3 * u * u;
+      if (Math.abs(dx) < 1e-6) break;
+      u -= cx / dx;
+    }
+    return 3 * y1 * u * (1 - u) * (1 - u) + 3 * y2 * u * u * (1 - u) + u * u * u;
+  }
   function glideTo(target, ms) {
     var from = scroller.scrollTop, start = null;
+    ms = ms || 480;
     function step(t) {
       if (start === null) start = t;
-      var p = Math.min((t - start) / ms, 1), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      scroller.scrollTop = from + (target - from) * e;
+      var p = Math.min((t - start) / ms, 1);
+      scroller.scrollTop = from + (target - from) * bez(p);
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
   function scrollToSection(s) {
     var el = host.querySelector('.cz[data-i="' + sections.indexOf(s) + '"]');
-    scroller.scrollTo({ top: scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, behavior: 'smooth' });
+    glideTo(scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130);
   }
   function sync() {
     host.querySelectorAll('.cz').forEach(function (el) {
@@ -248,7 +260,7 @@
       submitted = true;
       sync();
       var first = host.querySelector('.cz[data-i="' + sections.indexOf(missing[0]) + '"]');
-      if (!live) scroller.scrollTo({ top: scroller.scrollTop + first.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, behavior: 'smooth' });
+      if (!live) glideTo(scroller.scrollTop + first.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130);
       return;
     }
     send({ type: 'pv-confirm', id: P.id, sel: chosen, qty: qty });
@@ -260,6 +272,6 @@
   /* Once the user has landed in the view, glide to the first unavailable section. */
   if (scroller0 && !live) setTimeout(function () {
     var el = host.querySelector('.cz[data-i="' + sections.indexOf(scroller0) + '"]');
-    glideTo(scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130, 300);
+    glideTo(scroller.scrollTop + el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 130);
   }, 450);
 })();

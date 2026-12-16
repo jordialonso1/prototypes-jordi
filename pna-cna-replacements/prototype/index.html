@@ -1400,7 +1400,7 @@
             else while (qcRef && qcRef.matches('.pintxo-banner, .live-cna-banner, .na-section')) qcRef = qcRef.nextElementSibling;
             if (qcRef) qcRef.insertAdjacentHTML('beforebegin', QC_PREF); else if (qcHdr) qcHdr.insertAdjacentHTML('afterend', QC_PREF);
           }
-          el.querySelector('.footer__cta').disabled = (!count && !(hasPna(id) && isExpl() && (st[oosKey()] || []).length)) || (anyMissing && !(hasCna(id) && isExpl())); /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
+          el.querySelector('.footer__cta').disabled = (!count && !(hasPna(id) && isExpl() && (st[oosKey()] || []).length)) || (st.items.some(function (i) { return i.missing && !i.optional; }) && !(hasCna(id) && isExpl())); /* optional customisations never block checkout, also in Currently live */ /* PNA iterations with only unavailable products: enabled too, a sheet asks to replace them */ /* Iterations: enabled, a modal asks to review first */
           bindPagination(el);
         }
 
@@ -1541,7 +1541,7 @@
                   render(sid);
                 } : null);
               }, 250);
-            }, el ? 400 : 0);
+            }, el ? 500 : 0);
           }, 400);
         }
         /* The element that eases out for an unavailable item: its row or card, or the whole section for the last card. */
@@ -1557,6 +1557,8 @@
             if (bn) collapseOut(bn);
           }
         }
+        /* Motion for solved / removed items and scrolling: ease-in-out-accent, 480ms. */
+        var EASE = 'cubic-bezier(.6,0,.4,1)', DUR = '480ms';
         /* Collapses a list row (height) or a carousel card (width) while fading it out. */
         function collapseOut(el) {
           var card = el.classList.contains('na-card'), r = el.getBoundingClientRect();
@@ -1568,7 +1570,7 @@
             el.parentElement.style.scrollSnapType = 'none';
             el.style.minWidth = '0';
           }
-          el.style.transition = 'opacity .35s, ' + (card ? 'width .3s, margin-right .3s, padding .3s' : 'height .35s, margin .35s, padding .35s');
+          el.style.transition = (card ? ['opacity', 'width', 'margin-right', 'padding'] : ['opacity', 'height', 'margin', 'padding']).map(function (k) { return k + ' ' + DUR + ' ' + EASE; }).join(', ');
           if (card) el.style.width = r.width + 'px'; else el.style.height = r.height + 'px';
           void el.offsetHeight;
           el.style.opacity = '0';
@@ -1610,7 +1612,14 @@
           requestAnimationFrame(function () { requestAnimationFrame(function () { csSheet.classList.add('is-open'); }); });
         }
         /* Review items: back to the top of the cart, where the unavailable items are. */
-        function cartTop() { document.querySelectorAll('.screen:not([hidden]) .scroll').forEach(function (sc) { sc.scrollTo({ top: 0, behavior: 'smooth' }); }); }
+        function cartTop() { document.querySelectorAll('.screen:not([hidden]) .scroll').forEach(function (sc) { glideScroll(sc, 0); }); }
+        /* Scrolls with the same ease-in-out-accent curve, 480ms (the browser's smooth scroll cannot be tuned). */
+        function glideScroll(sc, target) {
+          var from = sc.scrollTop, start = null;
+          function bez(t) { var x1 = .6, y1 = 0, x2 = .4, y2 = 1, u = t; for (var i = 0; i < 8; i++) { var cx = 3 * x1 * u * (1 - u) * (1 - u) + 3 * x2 * u * u * (1 - u) + u * u * u - t, dx = 3 * x1 * (1 - u) * (1 - u) - 6 * x1 * u * (1 - u) + 6 * x2 * u * (1 - u) - 3 * x2 * u * u + 3 * u * u; if (Math.abs(dx) < 1e-6) break; u -= cx / dx; } return 3 * y1 * u * (1 - u) * (1 - u) + 3 * y2 * u * u * (1 - u) + u * u * u; }
+          function step(ts) { if (start === null) start = ts; var p = Math.min((ts - start) / 480, 1); sc.scrollTop = from + (target - from) * bez(p); if (p < 1) requestAnimationFrame(step); }
+          requestAnimationFrame(step);
+        }
         document.getElementById('cs-review').addEventListener('click', function () { closeCs(); cartTop(); });
         csSheet.addEventListener('click', function (e) { if (e.target === csSheet) closeCs(); });
         document.getElementById('us-review').addEventListener('click', function () { closeUs(); cartTop(); });
@@ -1690,9 +1699,9 @@
                   cs.items = pend2.concat([it], cs.items.filter(function (i) { return !i.missing && i !== it; }));
                   render(ps);
                   var nr = document.querySelector(scr + ' .item-row[data-id="' + it.id + '"]');
-                  if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity .4s ease, transform .4s ease'; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 450); } /* fades in from the top */
+                  if (nr) { nr.style.opacity = '0'; nr.style.transform = 'translateY(-16px)'; void nr.offsetHeight; nr.style.transition = 'opacity ' + DUR + ' ' + EASE + ', transform ' + DUR + ' ' + EASE; nr.style.opacity = ''; nr.style.transform = ''; setTimeout(function () { nr.style.transition = ''; }, 500); } /* fades in from the top */
                   updatedSnack(150);
-                }, 400);
+                }, 500);
               }, 250);
               return;
             }
@@ -1718,7 +1727,7 @@
                   setTimeout(function () {
                     cnaBanner.hidden = true;
                     ['transition', 'height', 'opacity', 'overflow', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom'].forEach(function (k) { cnaBanner.style[k] = ''; });
-                  }, 450);
+                  }, 500);
                 }, 250);
               }
             }
@@ -1732,8 +1741,8 @@
               if (moved.length) {
                 void document.body.offsetHeight;
                 setTimeout(function () {
-                  moved.forEach(function (r) { r.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1)'; r.style.transform = ''; });
-                  setTimeout(function () { moved.forEach(function (r) { r.style.transition = r.style.position = r.style.zIndex = ''; }); }, 500);
+                  moved.forEach(function (r) { r.style.transition = 'transform ' + DUR + ' ' + EASE; r.style.transform = ''; });
+                  setTimeout(function () { moved.forEach(function (r) { r.style.transition = r.style.position = r.style.zIndex = ''; }); }, 520);
                 }, 250);
               }
             }
@@ -1822,7 +1831,7 @@
                   st.items.splice(st.items.indexOf(rem), 1);
                   render(id);
                   removedSnack(id, snapR);
-                }, 400);
+                }, 500);
                 return;
               }
             }
@@ -1841,14 +1850,14 @@
               cardEl.dataset.leaving = '1';
               var snapC = snapCart(st);
               collapseOut(leaving(cardEl));
-              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); removedSnack(id, snapC); }, 400);
+              setTimeout(function () { st.items = st.items.filter(function (i) { return i.id !== cardEl.dataset.id; }); render(id); removedSnack(id, snapC); }, 500);
               return;
             } else if (act === 'oos-remove') {
               if (article.dataset.leaving) return;
               article.dataset.leaving = '1';
               var snapO = snapCart(st);
               leave(article, st);
-              setTimeout(function () { dropOos(st, article.dataset.id); render(id); removedSnack(id, snapO); }, 400);
+              setTimeout(function () { dropOos(st, article.dataset.id); render(id); removedSnack(id, snapO); }, 500);
               return;
             } else if (act === 'tile-add') {
               addItem(st, article.dataset.id);
