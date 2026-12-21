@@ -33,6 +33,8 @@ Link it after the boilerplate styles (adjust the `../` count to the prototype's 
 | Section header | `pintxo-section-header`, `__text`, `__title`, `__description`, `__trailing` | Description and trailing slot optional; `data-state="error"` reds the description |
 | Status bar | `pintxo-status-bar`, `__time`, `__levels`, `--compact` | 62px iOS bar (54px with `--compact`); icons in `pintxo/assets/status-bar-*.svg` |
 | Progress indicator | `pintxo-progress-indicator[data-size][data-style][data-animated]` | Native `<progress>`; size m (4px, default) or l (8px); positive, warning, critical, persistentLight (white); optional loading shimmer. From Figma `barProgressIndicator` |
+| Pin field | `pintxo-pin-field[data-state]`, `__label`, `__boxes`, `__box`, `__helper`, `__helper-icon` | Verification code boxes (64px). `data-state`: default, loading (skeleton), success (green + Verified), error. `data-filled="true"` on a box gives it the green border. Used by `pin-code-verification` |
+| Skeleton | `pintxo-skeleton` | Loading placeholder from Figma: pulses between #f2f2f3 and #dadbdd (0.8s each way, cubic-bezier(0.6,0,0.4,1), 1.8s cycle), not a shimmer. Set width/height yourself; other components reuse the `pintxo-skeleton-pulse` keyframes while loading (pin field `data-state="loading"`) |
 | Text field | `pintxo-text-field`, `__label`, `__control` | 56px input with label; optional trailing icon; focus border green |
 | Text button | `pintxo-text-button` | Borderless 14/20 secondary action, optional 16px icon |
 | Button group | `pintxo-button-group` | Buttons share the row equally; also icon-only sign-in buttons |

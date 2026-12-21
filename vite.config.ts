@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react'
 const root = import.meta.dirname
 
 /* Every prototype is a folder with its own index.html. Add new ones here. */
-const prototypes = ['ai-label-prototype', 'signup-login-flow', 'pna-cna-replacements', 'screens-library']
+const prototypes = ['ai-label-prototype', 'signup-login-flow', 'pna-cna-replacements', 'screens-library', 'pin-code-verification']
 
 /* Extra bundled HTML entries (React prototypes rendered inside an iframe). */
 const extraInputs = { 'signup-login-flow-prototype': 'signup-login-flow/prototype/index.html' }
@@ -21,6 +21,7 @@ const staticDirs = [
   'ai-label-prototype/prototype',
   'pna-cna-replacements/prototype',
   'pna-cna-replacements/context-slide',
+  'pin-code-verification/prototype',
   // Shared CSS linked by static prototypes (../../shared-design-system/pintxo/pintxo.css).
   'shared-design-system/pintxo',
   'component-library',

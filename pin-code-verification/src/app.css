@@ -1,0 +1,27 @@
+html, body { overscroll-behavior: none; }
+
+.page { display: flex; flex-direction: column; min-height: 100svh; height: 100svh; overflow: hidden; background: var(--bg); }
+.page__header { padding: 32px 48px 24px; border-bottom: 1px solid var(--line); }
+.page__title { margin: 0; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+.page__body { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+
+.page__side { display: flex; flex-direction: column; gap: 20px; padding: 24px 24px 24px 48px; overflow: auto; border-right: 1px solid var(--line); }
+.control { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.control select { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); font: inherit; font-size: 14px; font-weight: 500; color: var(--text); }
+.btn-reset { height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; }
+.btn-reset:hover { background: var(--hover); }
+.page__hint { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+.page__proto { min-width: 0; min-height: 0; padding: 24px; display: flex; align-items: center; justify-content: center; }
+.device-slot { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.device-box { position: relative; flex: none; }
+.device { position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; border-radius: 40px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 12px 40px rgba(22, 23, 23, 0.12); }
+.device__screen { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 900px) {
+  .page { height: auto; overflow: visible; }
+  .page__header { padding: 24px; }
+  .page__body { grid-template-columns: 1fr; }
+  .page__side { padding: 16px 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .page__proto { padding: 24px 0; height: 80svh; }
+}
