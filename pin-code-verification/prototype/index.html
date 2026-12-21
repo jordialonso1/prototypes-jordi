@@ -167,7 +167,6 @@
         boxes.forEach(function (box, i) {
           var input = box.firstElementChild;
           input.value = code.charAt(i);
-          box.dataset.filled = code.charAt(i) ? 'true' : 'false';
           /* The active box is the next one to fill (the last one when complete). */
           var active = state !== 'empty' && state !== 'loading' && state !== 'success' && i === Math.min(code.length, CODE_LENGTH - 1);
           if (active) input.focus({ preventScroll: true }); else if (document.activeElement === input) input.blur();
