@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="core" data-ui-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIN code verification</title>
+  <link rel="stylesheet" href="./_base/base.css" />
+  <link rel="stylesheet" href="../../shared-design-system/pintxo/pintxo.css" />
+  <style>
+    /* Pintxo "Process" transition (uds-react transition-process): 480ms, ease-in-out-accent. */
+    :root { --transition-process-duration: 480ms; --transition-process-easing: cubic-bezier(0.6, 0, 0.4, 1); }
+
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { overflow: hidden; }
+    img { display: block; }
+
+    /* Mobile heading + body sizes of the Figma (the _base typography is the larger scale). */
+    .t-title1 { font-size: 28px; line-height: 32px; font-weight: 700; }
+    .t-body1 { font-size: 16px; line-height: 20px; font-weight: 400; }
+    .link { font-weight: 700; color: var(--component-hyperlink-text-color, #035949); text-decoration: underline; text-decoration-skip-ink: none; }
+
+    /* Screens are stacked and pushed horizontally (iOS navigation): the next screen comes in from the right
+       while the current one slides fully out to the left. Back reverses it. Uses the Pintxo Process transition. */
+    .screen { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--background-color-primary); visibility: hidden; transform: translateX(100%); transition: transform var(--transition-process-duration) var(--transition-process-easing), visibility 0s linear var(--transition-process-duration); }
+    .screen.is-active { visibility: visible; transform: none; transition-delay: 0s; }
+    .screen.is-left { transform: translateX(-100%); }
+    .no-anim .screen { transition: none !important; }
+    .chrome { position: absolute; top: 0; left: 0; right: 0; z-index: 5; pointer-events: none; }
+    .chrome__nav { padding: 0 var(--spacing-m) var(--spacing-m); }
+    .chrome__nav button { pointer-events: auto; }
+    .chrome__home { position: absolute; left: 50%; bottom: 8px; z-index: 5; transform: translateX(-50%); }
+    .nav { flex: none; height: 118px; } /* room for the fixed status bar + back button */
+
+    .content { display: flex; flex-direction: column; gap: var(--spacing-m); padding: var(--spacing-xl) var(--spacing-m) 0; }
+    .heading { display: flex; flex-direction: column; gap: var(--spacing-m); }
+    .content .pintxo-pin-field { margin-top: var(--spacing-xs); }
+    .pintxo-pin-field__helper .pintxo-text-button { padding: 0; }
+    .stack { display: flex; flex-direction: column; gap: var(--spacing-s); }
+    .welcome { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: var(--spacing-xl) var(--spacing-m) var(--spacing-xxxl); }
+    .welcome__main { display: flex; flex-direction: column; gap: var(--spacing-l); }
+
+    /* Keyboard: iOS 26 numeric keypad (Figma 486:5175). Light glass background, white keys, no letters under the digits. */
+    .keyboard { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 8px 7.667px 76px; border-radius: 27px 27px 0 0; background: #e0e3e7; font-family: -apple-system, 'SF Pro', 'SF Compact', system-ui, sans-serif; color: #000; user-select: none; transition: transform var(--transition-process-duration) var(--transition-process-easing); }
+    /* The keyboard is dismissed as soon as the code is complete and verification starts. */
+    .screen[data-state='loading'] .keyboard, .screen[data-state='success'] .keyboard { transform: translateY(100%); }
+    .keyboard__suggestion { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; font-size: 17px; line-height: 22px; letter-spacing: -0.43px; color: #1a1a1a; background: none; border: 0; font-family: inherit; cursor: pointer; }
+    /* The WhatsApp suggestion stays while the user types; it only collapses once verification starts. */
+    .screen[data-state='loading'] .keyboard__suggestion,
+    .screen[data-state='success'] .keyboard__suggestion { min-height: 8px; height: 8px; padding: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+    .keyboard__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .key { display: flex; align-items: center; justify-content: center; height: 50px; padding: 0; border: 0; border-radius: 8.5px; background: #fff; font-family: inherit; color: #000; cursor: pointer; transition: background 0.1s; }
+    .key:active { background: #c6cad1; }
+    .key--empty { background: transparent; cursor: default; }
+    .key--empty:active { background: transparent; }
+    .key[data-delete] { background: transparent; }
+    .key[data-delete]:active { background: rgba(0, 0, 0, 0.08); }
+    .key__digit { font-size: 23px; line-height: 28px; font-weight: 400; }
+    .key svg { width: 24px; height: 24px; }
+    .screen[data-state='loading'] .key, .screen[data-state='success'] .key { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="prototype-viewport" style="height:100%">
+
+  <!-- Fixed chrome: stays in place while only the page content is pushed. -->
+  <div class="chrome">
+    <div class="pintxo-status-bar">
+      <span class="pintxo-status-bar__time">9:41</span>
+      <span class="pintxo-status-bar__levels">
+        <img src="../../shared-design-system/pintxo/assets/status-bar-cell.svg" alt="" /><img src="../../shared-design-system/pintxo/assets/status-bar-wifi.svg" alt="" /><img src="../../shared-design-system/pintxo/assets/status-bar-battery.svg" alt="" />
+      </span>
+    </div>
+    <header class="chrome__nav"><button class="pintxo-icon-button" type="button" aria-label="Back" data-back><img src="assets/icon-arrow-backward.svg" alt="" /></button></header>
+  </div>
+  <div class="pintxo-home-indicator chrome__home"></div>
+
+  <!-- Enter the code (empty > focused > filled > loading > success) -->
+  <section class="screen is-active" data-screen="otp" data-state="empty" aria-label="Enter the code">
+    <div class="nav" aria-hidden="true"></div>
+    <div class="content">
+      <div class="heading">
+        <h1 class="t-title1">Enter the code</h1>
+        <p class="t-body1">Insert the 4-digit verification code that we sent via WhatsApp to +34 634 123 456</p>
+      </div>
+      <div class="pintxo-pin-field" data-state="default" id="pin">
+        <span class="pintxo-pin-field__label">Code</span>
+        <div class="pintxo-pin-field__boxes" role="group" aria-label="Code">
+          <span class="pintxo-pin-field__box"><input inputmode="none" readonly maxlength="1" aria-label="Digit 1" /></span>
+          <span class="pintxo-pin-field__box"><input inputmode="none" readonly maxlength="1" aria-label="Digit 2" /></span>
+          <span class="pintxo-pin-field__box"><input inputmode="none" readonly maxlength="1" aria-label="Digit 3" /></span>
+          <span class="pintxo-pin-field__box"><input inputmode="none" readonly maxlength="1" aria-label="Digit 4" /></span>
+        </div>
+        <span class="pintxo-pin-field__helper" id="pin-helper"></span>
+      </div>
+    </div>
+    <div class="keyboard" id="keyboard"></div>
+  </section>
+
+  <!-- Welcome back -->
+  <section class="screen" data-screen="welcome" aria-label="Welcome back, Jordi">
+    <div class="nav" aria-hidden="true"></div>
+    <div class="welcome">
+      <div class="welcome__main">
+        <div class="heading">
+          <h1 class="t-title1">Welcome back, Jordi</h1>
+          <p class="t-body1">You already have an account.<br />Log in using a previously saved method.</p>
+        </div>
+        <div class="stack">
+          <button class="pintxo-button pintxo-button--m pintxo-button--block" type="button"><img src="../../shared-design-system/pintxo/assets/icon-google-24.svg" alt="" width="24" height="24" />Google</button>
+          <button class="pintxo-button pintxo-button--m pintxo-button--block" type="button"><img src="../../shared-design-system/pintxo/assets/icon-envelope-24.svg" alt="" width="24" height="24" />Email verification</button>
+          <button class="pintxo-button pintxo-button--m pintxo-button--block" type="button">Password</button>
+        </div>
+      </div>
+      <p class="t-body1">This is not you? <a class="link" href="#">Reset your account</a></p>
+    </div>
+  </section>
+
+  </div>
+  <script>
+    (function () {
+      var CODE_LENGTH = 4;
+      var SUGGESTION = '0478';
+      var VERIFY_MS = 1800;   /* skeleton while the code is verified (one full pulse) */
+      var WELCOME_MS = 1800;  /* success is shown for 1.8s before Welcome back (Figma says 2s) */
+      var HELPER = 'Resend code or receive via SMS in 00:26';
+      var CHECK = '<img class="pintxo-pin-field__helper-icon" src="../../shared-design-system/pintxo/assets/icon-check-circle-16.svg" alt="" />Verified';
+
+      var otp = document.querySelector('[data-screen="otp"]');
+      var welcome = document.querySelector('[data-screen="welcome"]');
+      var pin = document.getElementById('pin');
+      var helper = document.getElementById('pin-helper');
+      var boxes = pin.querySelectorAll('.pintxo-pin-field__box');
+      var code = '';
+      var timers = [];
+
+      /* Static iOS numeric keypad (clickable). */
+      var KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ']];
+      var BACKSPACE = '<svg viewBox="0 0 24 24" fill="none" stroke="#595959" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m12.5 9.5 5 5m0-5-5 5"/></svg>';
+      var html = '<button type="button" class="keyboard__suggestion" data-suggestion><span>From WhatsApp app</span><span>' + SUGGESTION + '</span></button><div class="keyboard__keys">';
+      KEYS.forEach(function (k) {
+        html += '<button type="button" class="key" data-digit="' + k[0] + '"><span class="key__digit">' + k[0] + '</span>' + '</button>';
+      });
+      html += '<div class="key key--empty"></div><button type="button" class="key" data-digit="0"><span class="key__digit">0</span></button><button type="button" class="key key--empty" data-delete aria-label="Delete">' + BACKSPACE + '</button></div>';
+      document.getElementById('keyboard').innerHTML = html;
+
+      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+      function notify(id) { if (window.parent !== window) window.parent.postMessage({ type: 'state-changed', screen: id }, window.location.origin); }
+
+      /* animated = push forward / back; otherwise jump (used by the wrapper's State selector). */
+      function setScreen(el, animated) {
+        document.body.classList.toggle('no-anim', !animated);
+        otp.classList.toggle('is-active', el === otp);
+        otp.classList.toggle('is-left', el === welcome);
+        welcome.classList.toggle('is-active', el === welcome);
+        if (!animated) void document.body.offsetWidth; /* apply the jump before animations come back */
+      }
+
+      /* Paint the pin field for the current code and the screen state. */
+      function render(state) {
+        otp.dataset.state = state;
+        pin.dataset.state = state === 'loading' ? 'loading' : state === 'success' ? 'success' : 'default';
+        boxes.forEach(function (box, i) {
+          var input = box.firstElementChild;
+          input.value = code.charAt(i);
+          box.dataset.filled = code.charAt(i) ? 'true' : 'false';
+          /* The active box is the next one to fill (the last one when complete). */
+          var active = state !== 'empty' && state !== 'loading' && state !== 'success' && i === Math.min(code.length, CODE_LENGTH - 1);
+          if (active) input.focus({ preventScroll: true }); else if (document.activeElement === input) input.blur();
+        });
+        if (state === 'success') helper.innerHTML = CHECK;
+        else if (state === 'loading') helper.textContent = 'Verifying';
+        else helper.innerHTML = HELPER;
+        notify(state === 'welcome' ? 'welcome' : state);
+      }
+
+      /* Entering the last digit verifies the code automatically. */
+      function complete() {
+        render('loading');
+        later(function () {
+          render('success');
+          later(function () { setScreen(welcome, true); notify('welcome'); }, WELCOME_MS);
+        }, VERIFY_MS);
+      }
+
+      function setCode(next) {
+        code = next.slice(0, CODE_LENGTH);
+        if (code.length === CODE_LENGTH) complete();
+        else render(code.length ? 'filled' : 'focused');
+      }
+
+      /* Tapping the WhatsApp suggestion types the code in quickly, digit by digit, like a fast typist. */
+      var TYPE_MS = 90;
+      var autofilling = false;
+      function autofill() {
+        autofilling = true;
+        code = '';
+        SUGGESTION.split('').forEach(function (digit, i) {
+          later(function () {
+            setCode(code + digit);
+            if (i === SUGGESTION.length - 1) autofilling = false;
+          }, i * TYPE_MS);
+        });
+      }
+
+      function busy() { var s = otp.dataset.state; return autofilling || s === 'loading' || s === 'success'; }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('button, .pintxo-pin-field__boxes');
+        if (!t) return;
+        if (t.hasAttribute('data-back')) { reset(true); return; }
+        if (!otp.classList.contains('is-active') || busy()) return;
+        if (t.hasAttribute('data-suggestion')) autofill();
+        else if (t.hasAttribute('data-digit')) setCode(code + t.dataset.digit);
+        else if (t.hasAttribute('data-delete')) setCode(code.slice(0, -1));
+        else if (t.classList.contains('pintxo-pin-field__boxes') && otp.dataset.state === 'empty') render('focused');
+      });
+
+      /* Physical keyboard works too. */
+      document.addEventListener('keydown', function (e) {
+        if (!otp.classList.contains('is-active') || busy()) return;
+        if (/^[0-9]$/.test(e.key)) setCode(code + e.key);
+        else if (e.key === 'Backspace') setCode(code.slice(0, -1));
+      });
+
+      function reset(animated) {
+        clearTimers();
+        autofilling = false;
+        code = '';
+        setScreen(otp, animated);
+        render('empty');
+      }
+
+      /* Static snapshots for the wrapper's State selector. */
+      var SNAPSHOTS = {
+        empty: function () { reset(); },
+        focused: function () { reset(); render('focused'); },
+        filled: function () { reset(); code = '1657'; render('filled'); },
+        loading: function () { reset(); code = '1657'; render('loading'); },
+        success: function () { reset(); code = SUGGESTION; render('success'); },
+        welcome: function () { reset(); setScreen(welcome, false); notify('welcome'); }
+      };
+
+      window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin) return;
+        var data = event.data;
+        if (!data) return;
+        if (data.type === 'goto-screen' && SNAPSHOTS[data.screen]) SNAPSHOTS[data.screen]();
+        if (data.type === 'reset-screen') reset();
+      });
+
+      var initial = new URLSearchParams(window.location.search).get('screen');
+      reset();
+      if (initial && SNAPSHOTS[initial]) SNAPSHOTS[initial]();
+    })();
+  </script>
+</body>
+</html>
