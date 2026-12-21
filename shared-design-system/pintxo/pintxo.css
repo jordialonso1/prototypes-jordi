@@ -945,9 +945,9 @@ button.pintxo-card, .pintxo-card[role='radio'] { width: 100%; border: 0; font: i
      <span class="pintxo-pin-field__helper">Resend code or receive via SMS in 00:26</span>
    </div>
    Verification code boxes (64 x 64, 8px gap). data-state: default, loading (skeleton:
-   grey shimmering boxes, helper hidden), success (green borders; put the check +
+   grey shimmering boxes, helper hidden), success (2px green borders; put the check +
    "Verified" in __helper with __helper-icon), error (red borders + red helper).
-   A box with focus or a value gets the green border; the prototype handles the typing. */
+   The focused box gets the bolder (2px) border; the prototype handles the typing and focus. */
 .pintxo-pin-field { display: flex; flex-direction: column; gap: var(--spacing-xxs); min-width: 0; }
 .pintxo-pin-field__label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-color-secondary); }
 .pintxo-pin-field__boxes { display: flex; gap: var(--spacing-xs); padding-top: var(--spacing-xxs); }
@@ -962,8 +962,8 @@ button.pintxo-card, .pintxo-card[role='radio'] { width: 100%; border: 0; font: i
   background: transparent; text-align: center; font: inherit; font-size: 21px; line-height: 24px; font-weight: 700; color: var(--text-color-primary);
   caret-color: var(--component-formfield-focus, rgba(1, 121, 99, 1));
 }
-.pintxo-pin-field__box:focus-within,
-.pintxo-pin-field__box[data-filled='true'] { border-color: var(--component-formfield-focus, rgba(1, 121, 99, 1)); box-shadow: 0 0 0 1px var(--component-formfield-focus, rgba(1, 121, 99, 1)); }
+/* Only the focused box gets the bolder border (2px inside, green); filled boxes keep the 1px neutral one (Figma pinField, state=active). */
+.pintxo-pin-field__box:focus-within { border-color: var(--component-formfield-focus, rgba(1, 121, 99, 1)); box-shadow: inset 0 0 0 1px var(--component-formfield-focus, rgba(1, 121, 99, 1)); }
 .pintxo-pin-field__helper { display: flex; align-items: center; gap: 4px; min-height: 16px; font-size: 12px; line-height: 16px; color: var(--text-color-secondary); }
 .pintxo-pin-field__helper-icon { width: 16px; height: 16px; flex: none; }
 .pintxo-pin-field[data-state='loading'] .pintxo-pin-field__helper { visibility: hidden; }
@@ -974,8 +974,10 @@ button.pintxo-card, .pintxo-card[role='radio'] { width: 100%; border: 0; font: i
 .pintxo-pin-field[data-state='loading'] .pintxo-pin-field__box input { visibility: hidden; }
 .pintxo-pin-field[data-state='success'] .pintxo-pin-field__label,
 .pintxo-pin-field[data-state='success'] .pintxo-pin-field__helper { color: var(--component-formfield-focus, rgba(1, 121, 99, 1)); }
-.pintxo-pin-field[data-state='success'] .pintxo-pin-field__box { border-color: var(--component-formfield-focus, rgba(1, 121, 99, 1)); box-shadow: 0 0 0 1px var(--component-formfield-focus, rgba(1, 121, 99, 1)); pointer-events: none; }
-.pintxo-pin-field[data-state='error'] .pintxo-pin-field__box { border-color: rgba(212, 22, 22, 1); box-shadow: 0 0 0 1px rgba(212, 22, 22, 1); }
+/* Success + filled: every box has the 2px border in the positive colour (Figma .pinInput, positive/enabled #009e81). */
+.pintxo-pin-field[data-state='success'] .pintxo-pin-field__box { border-color: rgba(0, 158, 129, 1); box-shadow: inset 0 0 0 1px rgba(0, 158, 129, 1); pointer-events: none; }
+.pintxo-pin-field[data-state='error'] .pintxo-pin-field__box { border-color: rgba(213, 22, 22, 1); }
+.pintxo-pin-field[data-state='error'] .pintxo-pin-field__box:focus-within { box-shadow: inset 0 0 0 1px rgba(213, 22, 22, 1); }
 .pintxo-pin-field[data-state='error'] .pintxo-pin-field__helper { color: rgba(212, 22, 22, 1); }
 
 /* ---- Skeleton ----------------------------------------------------------
