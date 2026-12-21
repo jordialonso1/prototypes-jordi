@@ -10,6 +10,8 @@
   <style>
     /* Pintxo "Process" transition (uds-react transition-process): 480ms, ease-in-out-accent. */
     :root { --transition-process-duration: 480ms; --transition-process-easing: cubic-bezier(0.6, 0, 0.4, 1); }
+    /* Pintxo "Response" transition (transition-response): 240ms, cubic-bezier(0.4, 0.14, 0.3, 1). For small feedback: key presses, field states. */
+    :root { --transition-response-duration: 240ms; --transition-response-easing: cubic-bezier(0.4, 0.14, 0.3, 1); }
 
     * { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
@@ -50,7 +52,7 @@
     .screen[data-state='loading'] .keyboard__suggestion,
     .screen[data-state='success'] .keyboard__suggestion { min-height: 8px; height: 8px; padding: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
     .keyboard__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .key { display: flex; align-items: center; justify-content: center; height: 50px; padding: 0; border: 0; border-radius: 8.5px; background: #fff; font-family: inherit; color: #000; cursor: pointer; transition: background 0.1s; }
+    .key { display: flex; align-items: center; justify-content: center; height: 50px; padding: 0; border: 0; border-radius: 8.5px; background: #fff; font-family: inherit; color: #000; cursor: pointer; transition: background-color var(--transition-response-duration) var(--transition-response-easing); }
     .key:active { background: #c6cad1; }
     .key--empty { background: transparent; cursor: default; }
     .key--empty:active { background: transparent; }
@@ -176,13 +178,18 @@
         notify(state === 'welcome' ? 'welcome' : state);
       }
 
-      /* Entering the last digit verifies the code automatically. */
+      /* Entering the last digit verifies the code automatically. The last digit is shown for a beat first
+         (Figma step 3), then the skeleton takes over. */
+      var LAST_DIGIT_MS = 400;
       function complete() {
-        render('loading');
+        render('filled');
         later(function () {
-          render('success');
-          later(function () { setScreen(welcome, true); notify('welcome'); }, WELCOME_MS);
-        }, VERIFY_MS);
+          render('loading');
+          later(function () {
+            render('success');
+            later(function () { setScreen(welcome, true); notify('welcome'); }, WELCOME_MS);
+          }, VERIFY_MS);
+        }, LAST_DIGIT_MS);
       }
 
       function setCode(next) {
@@ -192,7 +199,7 @@
       }
 
       /* Tapping the WhatsApp suggestion types the code in quickly, digit by digit, like a fast typist. */
-      var TYPE_MS = 90;
+      var TYPE_MS = 160;
       var autofilling = false;
       function autofill() {
         autofilling = true;
@@ -205,7 +212,7 @@
         });
       }
 
-      function busy() { var s = otp.dataset.state; return autofilling || s === 'loading' || s === 'success'; }
+      function busy() { var s = otp.dataset.state; return autofilling || code.length === CODE_LENGTH || s === 'loading' || s === 'success'; }
 
       document.addEventListener('click', function (e) {
         var t = e.target.closest('button, .pintxo-pin-field__boxes');
