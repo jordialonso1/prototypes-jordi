@@ -1156,7 +1156,7 @@
         function isFood() { return document.documentElement.dataset.vertical === 'food'; }
         function trashBtn(act) { return '<button type="button" class="pintxo-icon-button pintxo-icon-button--s" data-act="' + act + '" aria-label="Remove">' + icon('trash-16', 16) + '</button>'; }
         function naCtl(act, qty) {
-          if (isFood()) return trashBtn(act);
+          if (isFood() || (isQc() && isExpl() && !isIter2() && act === 'oos-remove')) return trashBtn(act); /* QC PNA: trash icon button in Iteration 1 only */
           return '<div class="pintxo-counter"><button type="button" class="pintxo-counter__button" data-act="' + act + '" aria-label="Remove">' + icon('trash-16', 16) + '</button>' +
             '<span class="pintxo-counter__label">' + qty + '</span>' +
             '<button type="button" class="pintxo-counter__button" aria-label="Add one more" disabled>' + icon('plus-16', 16) + '</button></div>';
