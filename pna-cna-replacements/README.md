@@ -1,4 +1,4 @@
-# Browse similar in Cart prototype
+# PNA / CNA replacements prototype
 
 Prototype of the Glovo Cart when a product is not available (PNA) or its customisations are not available (CNA). It uses a real Honest Greens catalog. Plain-HTML screens in an iframe, wrapped by a small React page.
 

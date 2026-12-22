@@ -436,8 +436,7 @@ export default function App() {
     <main className="page">
       <aside className="page__side" ref={sideRef}>
         <header className="page__header">
-          <h1 className="page__title">Browse similar in Cart</h1>
-          <p className="page__subtitle">Solving active PNA and CNA in the Cart</p>
+          <h1 className="page__title">Replace items in Cart</h1>
         </header>
         <label className="page__select">
           <span>Use case</span>
