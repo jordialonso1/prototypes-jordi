@@ -302,6 +302,10 @@
     /* Explorations - Iterations 1 and 2: "continue without them" modal when going to checkout with unavailable items. Critical button is local until Pintxo has one. */
     .pintxo-button--critical { background: var(--text-color-critical); color: var(--text-color-persistentLight); }
     .pintxo-button--critical:active { filter: brightness(.9); }
+    /* Remove product confirmation: illustration on top, centered title. */
+    .rm-sheet__art { display: block; width: 128px; height: 128px; margin: 24px auto 8px; }
+    #remove-sheet .pintxo-modal-sheet__header { justify-content: center; text-align: center; }
+    #remove-sheet .pintxo-modal-sheet__title { flex: 0 1 auto; }
     /* Expanded replacement sheet keeps a 40px gap above its curved top edge (the curve is 24px above the sheet box). */
     #replace-sheet .pintxo-modal-sheet.is-expanded .pintxo-modal-sheet__scroll { max-height: calc(100svh - 392px); max-height: calc(100cqh - 392px); }
     /* Replacement sheet: itemTileV2 grid (2 columns, floating counter on the photo); a picked tile gets a dark outline. */
@@ -627,8 +631,8 @@
                   <p class="item-row__name pintxo-typography-body1">Gyozas de salmón</p>
                   <p class="item-row__price pintxo-typography-body2">9,99€</p>
                 </div>
-                <div class="item-row__warning pintxo-typography-body2">
-                  <img src="assets/icon-warning-critical.svg" width="16" height="14.6" alt="" />
+                <div class="item-row__warning item-row__warning--warning pintxo-typography-body2">
+                  <img src="assets/icon-warning.svg" width="16" height="14.6" alt="" />
                   <p>Action required</p>
                 </div>
               </div>
@@ -993,6 +997,22 @@
       </div>
     </div>
 
+    <div class="pintxo-modal msheet" id="remove-sheet" hidden>
+      <div class="pintxo-modal-sheet msheet__sheet" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+        <img class="rm-sheet__art" src="assets/illustration-remove-product.svg" alt="" />
+        <div class="pintxo-modal-sheet__header">
+          <h2 class="pintxo-modal-sheet__title" id="rm-title">Remove product</h2>
+        </div>
+        <div class="pintxo-modal-sheet__body">
+          <p class="pintxo-modal-sheet__description">Do you want to remove this product from your order?</p>
+        </div>
+        <div class="pintxo-modal-sheet__footer">
+          <button type="button" class="pintxo-button pintxo-button--critical pintxo-button--m pintxo-button--block" id="rm-confirm">Confirm</button>
+          <button type="button" class="pintxo-button pintxo-button--m pintxo-button--block" id="rm-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
     <iframe class="pv-frame" id="co-frame" title="Checkout" hidden></iframe>
     <iframe class="pv-frame" id="pv-frame" title="Product view" hidden></iframe>
     <iframe class="pv-frame" id="sv-frame" title="Store view" hidden></iframe>
@@ -1107,7 +1127,7 @@
         /* "N selections missing" line (Explorations) or "Action required" (Currently live). */
         function warn(it) {
           var n = Array.isArray(it.missing) ? it.missing.length : 1;
-          var opt = isExpl() && it.optional;
+          var opt = !!it.optional;
           return '<div class="item-row__warning pintxo-typography-body2' + (opt ? ' item-row__warning--warning' : '') + '"><img src="assets/icon-' + (opt ? 'warning' : 'warning-critical') + '.svg" width="16" height="14.6" alt="" /><p>' + (isExpl() ? 'Customisations: ' + n : 'Action required') + '</p></div>';
         }
         function row(it, compact) {
@@ -1583,6 +1603,19 @@
           frame.hidden = false;
         }
         /* Explorations - Iterations 1 and 2: Go to checkout with unavailable products opens a modal sheet. */
+        /* Remove-product confirmation: Confirm re-fires the original click with data-confirmed set. */
+        var rmSheet = document.getElementById('remove-sheet'), rmBtn = null;
+        function closeRm() { rmSheet.classList.remove('is-open'); setTimeout(function () { if (!rmSheet.classList.contains('is-open')) rmSheet.hidden = true; }, 200); }
+        function askRemove(btn) {
+          rmBtn = btn;
+          rmSheet.hidden = false;
+          requestAnimationFrame(function () { requestAnimationFrame(function () { rmSheet.classList.add('is-open'); }); });
+        }
+        document.getElementById('rm-cancel').addEventListener('click', function () { rmBtn = null; closeRm(); });
+        document.getElementById('rm-confirm').addEventListener('click', function () {
+          var b = rmBtn; rmBtn = null; closeRm();
+          if (b && b.isConnected) { b.dataset.confirmed = '1'; b.click(); }
+        });
         var usSheet = document.getElementById('unavailable-sheet');
         function closeUs() { usSheet.classList.remove('is-open'); setTimeout(function () { if (!usSheet.classList.contains('is-open')) usSheet.hidden = true; }, 200); }
         function openUs(n) {
@@ -1818,6 +1851,10 @@
             if (!b || b.disabled) return;
             var article = b.closest('[data-id]');
             var act = b.dataset.act;
+            /* Removing a product (trash button on the last unit, or either unavailable-item remove) asks for confirmation first. */
+            var rmItem = act === 'dec' && article ? st.items.filter(function (i) { return i.id === article.dataset.id; })[0] : null;
+            if (!b.dataset.confirmed && ((rmItem && rmItem.qty < 2) || act === 'cna-remove' || act === 'oos-remove')) { askRemove(b); return; }
+            delete b.dataset.confirmed;
             if (act === 'dec' && hasCna(id) && isExpl() && !isIter2()) {
               /* Iteration 1: removing a product that needs review eases out; the last one also takes the banner and confirms with the snackbar. */
               var rem = st.items.filter(function (i) { return i.id === article.dataset.id; })[0];
